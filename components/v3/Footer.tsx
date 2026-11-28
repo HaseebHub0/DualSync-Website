@@ -5,9 +5,9 @@ import Icon from './Icon';
 const SERVICES = ['AI agents', 'Voice AI', 'Custom SaaS', 'ERP & enterprise', 'Mobile apps'];
 
 const SOCIAL: [string, string][] = [
-  ['Instagram', 'https://instagram.com/dualsyncagency'],
+  ['Instagram', 'https://www.instagram.com/dualsync.agency/'],
   ['Behance', 'https://www.behance.net/muhammadhaseeb162'],
-  ['LinkedIn', 'https://www.linkedin.com/company/dualsync'],
+  ['LinkedIn', 'https://www.linkedin.com/company/dualsync-agency/'],
 ];
 
 /** Site footer, shared by every page including Home. */

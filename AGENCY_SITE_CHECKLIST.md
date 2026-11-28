@@ -94,7 +94,7 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 2. In Netlify env vars, set **`ADMIN_TOTP_SECRET`** (enforces MFA on `/admin`).
 3. Archive the old **Google Apps Script** deployment and delete `VITE_GOOGLE_SCRIPT_URL` from Netlify.
 4. Submit the sitemap in Search Console, and run the Rich Results Test and a link-preview check on the live site.
-5. Confirm the social links (Instagram, Behance, LinkedIn company page), confirm client consent to show the ERP and PaFood screenshots, and have the Privacy Policy and Terms reviewed.
+5. Social links confirmed by the owner on 2026-11-29 (Instagram dualsync.agency, LinkedIn company dualsync-agency; Behance is a personal profile, confirm or remove). Confirm client consent to show the ERP and PaFood screenshots, and have the Privacy Policy and Terms reviewed.
 
 ---
 
