@@ -24,7 +24,7 @@ const PafoodCaseStudy: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">Case study · Pak Asian Foods</div>
           <h1 className="sx-ph-title">From paper and WhatsApp to <span className="sx-green">one system.</span></h1>
-          <p className="sx-ph-lead">How a 4-year partnership replaced scattered order slips with an ERP, a field app and a verification desk that all speak the same language.</p>
+          <p className="sx-ph-lead">How a 2-year partnership replaced scattered order slips with an ERP, a field app and a verification desk that all speak the same language.</p>
           <div className="sx-meta">
             <div className="sx-meta-i">
               <div className="sx-meta-l">Client</div>
@@ -32,7 +32,7 @@ const PafoodCaseStudy: React.FC = () => {
             </div>
             <div className="sx-meta-i">
               <div className="sx-meta-l">Since</div>
-              <div className="sx-meta-v">2022 — ongoing</div>
+              <div className="sx-meta-v">2025 — ongoing</div>
             </div>
             <div className="sx-meta-i">
               <div className="sx-meta-l">Built</div>
@@ -108,7 +108,7 @@ const PafoodCaseStudy: React.FC = () => {
             </div>
             <div className="sx-num">
               <div className="sx-num-mask">
-                <div className="sx-num-v">4<span className="sx-num-u">yrs</span></div>
+                <div className="sx-num-v">2<span className="sx-num-u">yrs</span></div>
               </div>
               <div className="sx-num-l">Continuous partnership</div>
             </div>

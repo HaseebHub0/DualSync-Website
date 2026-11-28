@@ -133,7 +133,7 @@ Contact: contact@dualsyncagency.com · ${SITE}/contact
 
 ## For businesses in Pakistan
 
-DualSync is a software house in Rawalpindi, Pakistan that builds custom ERP software, field sales and order booking apps, and AI automation for Pakistani companies, especially FMCG, distribution, manufacturing and retail. Its systems have been in production at Pak Asian Foods, an FMCG company in Multan, since 2022: Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system (an offline-first Android order app for order bookers and salesmen, a web admin, and a KPO desk that verifies every order). It works remotely with companies across Pakistan and worldwide.
+DualSync is a software house in Rawalpindi, Pakistan that builds custom ERP software, field sales and order booking apps, and AI automation for Pakistani companies, especially FMCG, distribution, manufacturing and retail. Its systems have been in production at Pak Asian Foods, an FMCG company in Multan, since 2025: Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system (an offline-first Android order app for order bookers and salesmen, a web admin, and a KPO desk that verifies every order). It works remotely with companies across Pakistan and worldwide.
 
 Details: ${SITE}/erp-software-pakistan
 
