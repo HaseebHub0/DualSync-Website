@@ -192,6 +192,7 @@ export async function askAssistant(opts: { persona: Persona; channel: Channel; h
         console.error('save_lead failed', e);
         return 'Could not save. Ask the visitor to message WhatsApp +92 310 7951063 instead.';
       });
+      console.log('save_lead called on', opts.channel, '->', result);
       contents.push({ role: 'model', parts });
       contents.push({ role: 'user', parts: [{ functionResponse: { name: 'save_lead', response: { result } } }] });
       continue;
