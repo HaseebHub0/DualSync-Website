@@ -89,7 +89,7 @@ const VoiceDemo: React.FC<{ agentId: string; label: string }> = ({ agentId, labe
       <div className="v3-voice-status" role="status" aria-live="polite">
         {phase === 'idle' && 'Ready. Press start and say hello.'}
         {phase === 'connecting' && 'Connecting… allow the microphone if your browser asks.'}
-        {phase === 'live' && `Live call · ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} of 2:00`}
+        {phase === 'live' && `Live call · ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`}
         {phase === 'ended' && 'Call ended. You can start another.'}
         {phase === 'error' && error}
       </div>
@@ -119,7 +119,7 @@ const VoiceDemo: React.FC<{ agentId: string; label: string }> = ({ agentId, labe
         )}
       </div>
       <p className="v3-voice-note">
-        This is a demo with a made-up clinic. Your voice goes to Retell AI, which runs the call and may keep a recording and transcript. Calls last two minutes at most. Please do not share personal details.
+        This is a demo with a made-up clinic. Your voice goes to Retell AI, which runs the call and may keep a recording and transcript. Calls last about two minutes at most. Please do not share personal details.
       </p>
     </div>
   );
