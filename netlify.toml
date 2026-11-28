@@ -12,6 +12,18 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/whatsapp"
+  to = "/.netlify/functions/whatsapp"
+  status = 200
+  force = true
+
 # Old URLs from the previous site.
 [[redirects]]
   from = "/work"
