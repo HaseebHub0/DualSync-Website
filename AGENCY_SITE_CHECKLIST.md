@@ -9,7 +9,7 @@
 ## Site Metadata
 - **Website:** `dualsyncagency.com`
 - **Owner:** Muhammad Haseeb
-- **Current Status:** `BLOCKED FOR LAUNCH`. Every code-side item is verified. The items still open need the owner (the SMTP password, account 2FA, Search Console sitemap and field INP data). They are listed under [What only the owner can do](#what-only-the-owner-can-do).
+- **Current Status:** `BLOCKED FOR LAUNCH`. Every code-side item is verified. The items still open need the owner (account 2FA, Search Console sitemap and field INP data). They are listed under [What only the owner can do](#what-only-the-owner-can-do).
 - **Audited:** 28 November 2026, branch `feat/mobile-pk-seo` (PR #5), staging `https://deploy-preview-5--dualsyncagency.netlify.app`, production `https://dualsyncagency.com`.
 
 Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` output in `dist/` · **[staging]** live request to the deploy preview · **[prod]** live request to dualsyncagency.com · **[lab]** headless Chrome / Lighthouse 13.6 run.
@@ -79,7 +79,7 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 ---
 
 ## 5. Analytics, Lead Delivery & Operations (`BLOCKER`)
-- [x] **Reliable Lead Notification & Storage:** Each submission is **stored first** in Netlify Blobs (`messages`) and then emailed as an alert over Hostinger SMTP to `NOTIFY_TO` (contact@), with Reply-To set to the lead. A mail failure can't lose the lead, and the inbox at `/admin` shows every message. **[code]** *Alerts start once `SMTP_PASS` is set in Netlify; host, port, user and `NOTIFY_TO` are already set.*
+- [x] **Reliable Lead Notification & Storage:** Each submission is **stored first** in Netlify Blobs (`messages`) and then emailed as an alert over Hostinger SMTP to `NOTIFY_TO` (contact@), with Reply-To set to the lead. A mail failure can't lose the lead, and the inbox at `/admin` shows every message. **[code]** **[prod]** Verified 28 Nov 2026: a test lead on the live form was stored and its alert email arrived in the contact@ inbox.
 - [x] **Analytics & Conversion Tracking:** First-party and cookie-free. The site counts page views, CTA clicks (contact links and mailto), form submissions and outbound clicks into daily totals, with no IP or identifier. Do Not Track and Global Privacy Control are respected. The `/admin` stats panel shows the last 7 and 30 days and top pages. **[code]** `lib/analytics.ts` · **[staging]** `?a=event` returns 204 and `?a=stats` returns 401 without a token.
 - [x] **Uptime & Error Monitoring:**
   - [x] Runtime error logging: browser errors and unhandled rejections are beaconed to the function and appear as `[client-error]` in Netlify function logs (at most 5 per page, deduplicated). **[code]** `lib/errorReporter.ts`
@@ -90,12 +90,11 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 
 ## What only the owner can do
 
-1. Set **`SMTP_PASS`** (the contact@ mailbox password) in Netlify env vars, then redeploy, so lead alerts and admin replies send.
-2. Turn on **2FA** for the Hostinger account and mailbox, Netlify, GitHub and the domain registrar.
-3. In Netlify env vars, set **`ADMIN_TOTP_SECRET`** (enforces MFA on `/admin`).
-4. Archive the old **Google Apps Script** deployment and delete `VITE_GOOGLE_SCRIPT_URL` from Netlify.
-5. Submit the sitemap in Search Console, and run the Rich Results Test and a link-preview check on the live site.
-6. Confirm the social links (Instagram, Behance, LinkedIn company page), confirm client consent to show the ERP and PaFood screenshots, and have the Privacy Policy and Terms reviewed.
+1. Turn on **2FA** for the Hostinger account and mailbox, Netlify, GitHub and the domain registrar.
+2. In Netlify env vars, set **`ADMIN_TOTP_SECRET`** (enforces MFA on `/admin`).
+3. Archive the old **Google Apps Script** deployment and delete `VITE_GOOGLE_SCRIPT_URL` from Netlify.
+4. Submit the sitemap in Search Console, and run the Rich Results Test and a link-preview check on the live site.
+5. Confirm the social links (Instagram, Behance, LinkedIn company page), confirm client consent to show the ERP and PaFood screenshots, and have the Privacy Policy and Terms reviewed.
 
 ---
 
@@ -107,7 +106,7 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 | 2. Security & Infrastructure | `FAIL` | Headers, HTTPS, rate limits, validation, honeypot, MFA-ready admin and npm audit all verified on staging. MX, SPF, DKIM and DMARC live for Hostinger Mail. Account 2FA unverified. | Claude Code | 28 Nov 2026 |
 | 3. Technical & On-Page SEO | `PASS` | 18 routes with unique titles and descriptions in range, one h1 each, canonical, OG and JSON-LD, real 404, 0 broken links, sitemap and robots. | Claude Code | 28 Nov 2026 |
 | 4. Performance & Web Vitals | `FAIL` (pending field data) | Lighthouse 100/100/100/100 on mobile and desktop; lab LCP 0.8 s, CLS 0. INP needs real-user data. | Claude Code | 28 Nov 2026 |
-| 5. Analytics & Lead Ops | `FAIL` | Store-then-alert, cookie-free analytics and error logging verified. Uptime check live and passing. The sitemap still needs submitting in Search Console. | Claude Code | 28 Nov 2026 |
+| 5. Analytics & Lead Ops | `FAIL` | Store-then-alert verified end to end on production (alert received), cookie-free analytics and error logging verified. Uptime check live and passing. The sitemap still needs submitting in Search Console. | Claude Code | 28 Nov 2026 |
 
 ### Final Verdict
-- [ ] **ALL `BLOCKER` ITEMS VERIFIED — APPROVED FOR PUBLIC LAUNCH**: not yet. Remaining: the owner items above (the SMTP password, 2FA), the Search Console sitemap and field INP data.
+- [ ] **ALL `BLOCKER` ITEMS VERIFIED — APPROVED FOR PUBLIC LAUNCH**: not yet. Remaining: the owner items above (2FA), the Search Console sitemap and field INP data.
