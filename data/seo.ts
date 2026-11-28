@@ -77,6 +77,25 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   { q: 'Can I message you on WhatsApp?', a: 'Yes. Message us on WhatsApp at +92 310 7951063, use the contact form, or email contact@dualsyncagency.com. A founder replies within one business day.' },
 ];
 
+/** FAQs for /order-booker-app (also the FAQPage JSON-LD). Nothing here promises a price or a result. */
+export const ORDER_FAQ: { q: string; a: string }[] = [
+  { q: 'What is an order booker app?', a: 'An order booker app is a mobile app that FMCG field staff use to take shop orders on their phone instead of on paper. It saves orders offline, sends them to the office when signal returns, and shows routes and targets.' },
+  { q: 'Should a distributor buy an order booking app or build a custom one?', a: 'A ready-made app suits a small distributor with a standard workflow. A custom build makes sense when you have your own approval desk, your own rules, an ERP to connect to, or you want to own the code. That is DualSync’s view, and if a ready-made app is enough for you we will say so.' },
+  { q: 'Does an order booker app work without internet?', a: 'Yes, if it is built offline-first. The PaFood app saves each visit and order on the phone first and delivers each record to the server exactly once when the network returns.' },
+  { q: 'Can the office check orders before they are dispatched?', a: 'Yes. In PaFood a verification desk (KPO) reviews every order before it reaches dispatch. We build the same kind of check around your own approval process.' },
+  { q: 'Who owns the code and the data?', a: 'You do. The client owns the code and the data.' },
+  { q: 'How does a project start and how long does it take?', a: 'In week one we map how your distribution runs and give you a written scope and a fixed quote. Week two is clickable screens and a build plan, and from week three you get a working build to try every Friday. We do not promise a delivery date before the scope is written.' },
+  { q: 'How much does it cost?', a: 'A fixed quote after week one, before any build starts. The price depends on the size of your team and what the app must connect to, so we do not publish a price list.' },
+];
+
+/** FAQs for /erp-software-price-pakistan. */
+export const PRICE_FAQ: { q: string; a: string }[] = [
+  { q: 'How much does ERP software cost in Pakistan?', a: 'There is no single price. A subscription ERP is charged monthly, a custom ERP is a one-time build plus yearly support, and an international ERP adds a partner’s setup. Ask each vendor for a written quote and compare the total over three years, including setup, support, FBR integration, data migration and hosting.' },
+  { q: 'Is a custom ERP cheaper than a subscription in the long run?', a: 'It depends on how many users and modules you need and how long you keep it. Put each quote into the three-year calculator on this page: setup or build plus 36 months of subscription, against build plus three years of support.' },
+  { q: 'Does ERP pricing in Pakistan include FBR digital invoicing?', a: 'Not always. Some vendors include it, others sell it as an add-on or through an integrator, so ask for it as its own line in the quote and ask who maintains it.' },
+  { q: 'What does DualSync charge?', a: 'A fixed quote after the first week, before any build starts. The scope decides the price, so we do not publish a price list.' },
+];
+
 export const SERVICES: [string, string][] = [
   ['AI agents', 'Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.'],
   ['Voice AI', 'Phone agents that answer every call, qualify, book and write it all back to your systems.'],
@@ -270,11 +289,63 @@ const STATIC: Seo[] = [
     ],
   },
   {
+    path: '/order-booker-app',
+    title: 'Order Booker App for FMCG Distributors | DualSync',
+    description: 'An offline-first order booker app built around how your distribution runs: GPS routes, an order check before dispatch and reports. You own the code.',
+    schema: [
+      webPage('/order-booker-app', 'Order booker app for FMCG distributors', 'An offline-first order booker app built around how your distribution runs: GPS routes, an order check before dispatch and reports. You own the code.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Custom order booker app and order booking software',
+        serviceType: 'Field sales and order booking software for FMCG distributors',
+        description: 'An offline-first order booker app, web admin and order verification desk, built around how a distributor already works. The client owns the code and data.',
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'Pakistan' },
+        subjectOf: { '@type': 'CreativeWork', name: 'PaFood case study', url: 'https://dualsyncagency.com/pafood-case-study' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: ORDER_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['Order booker app', '/order-booker-app']]),
+    ],
+  },
+  {
+    path: '/erp-software-price-pakistan',
+    title: 'ERP Software Price in Pakistan (2026) | DualSync',
+    description: 'What affects ERP software prices in Pakistan: subscription vs custom, FBR invoicing, users and modules. A builder’s guide for FMCG distributors.',
+    schema: [
+      webPage('/erp-software-price-pakistan', 'ERP software price in Pakistan', 'What affects ERP software prices in Pakistan: subscription vs custom, FBR invoicing, users and modules. A builder’s guide for FMCG distributors.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': `${SITE}/erp-software-price-pakistan#article`,
+        headline: 'ERP software price in Pakistan: what an FMCG ERP really costs',
+        description: 'What affects ERP software prices in Pakistan: subscription vs custom, FBR invoicing, users and modules. A builder’s guide for FMCG distributors.',
+        articleSection: 'Guide',
+        datePublished: '2026-11-29',
+        dateModified: '2026-11-29',
+        inLanguage: 'en',
+        mainEntityOfPage: `${SITE}/erp-software-price-pakistan`,
+        author: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: PRICE_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['ERP software price in Pakistan', '/erp-software-price-pakistan']]),
+    ],
+  },
+  {
     path: '/ai-automations',
     title: 'AI Agents and n8n Automation Services in Pakistan | DualSync',
-    description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.',
+    description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.',
     schema: [
-      webPage('/ai-automations', 'AI agents and n8n automation', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.'),
+      webPage('/ai-automations', 'AI agents and n8n automation', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -288,7 +359,7 @@ const STATIC: Seo[] = [
     ],
   },
   ...OFFERS.map((o): Seo => {
-    const title = `${o.name} for Your Business | DualSync`;
+    const title = `${o.name} | DualSync`;
     const description = o.meta;
     return {
       path: o.path,
@@ -361,7 +432,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/pafood-case-study': [
     'PaFood Case Study: Paper Orders to One System | DualSync',
-    'How DualSync replaced paper and WhatsApp orders at Pak Asian Foods in Multan with an offline-first order app, a web admin and a KPO desk that checks orders.'
+    'How DualSync replaced paper and WhatsApp orders at Pak Asian Foods in Multan with an offline-first order app, a web admin and a KPO desk.'
   ],
   '/process': [
     'Our Process: Listen, Architect, Build and Run | DualSync',
@@ -377,11 +448,11 @@ const META: Record<string, [string, string]> = {
   ],
   '/careers': [
     'Careers at DualSync: Join a Small Remote Software Studio',
-    'DualSync hires rarely. We look for people who finish things, write clearly and own the outcome. Show us something you built and a founder will reply to you.'
+    'DualSync hires rarely. We look for people who finish things, write clearly and own the outcome. Show us something you built and the founder will reply.'
   ],
   '/contact': [
     'Contact DualSync: a founder replies within one business day',
-    'Tell us what is breaking: two questions and your email. A founder at DualSync replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
+    'Tell us what is breaking: two questions and your email. A founder replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
   ],
   '/erp-software-pakistan': [
     'Custom ERP software company in Pakistan | DualSync',
@@ -389,7 +460,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/ai-automations': [
     'AI Agents and n8n Automation Services in Pakistan | DualSync',
-    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.'
+    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',

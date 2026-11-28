@@ -118,7 +118,7 @@ const ErpPakistan: React.FC = () => {
           <div>
             <div className="sx-label">Questions from Pakistani companies</div>
             <h2 className="sx-h2" id="pk-faq-h">Before you <Em>call us.</Em></h2>
-            <p className="v3-faq-lead">Anything else? <Link to="/contact">Ask us directly</Link>. A founder replies within one business day.</p>
+            <p className="v3-faq-lead">Anything else? <Link to="/contact">Ask us directly</Link>. A founder replies within one business day. Wondering what it costs? Read the <Link to="/erp-software-price-pakistan">ERP price guide</Link>, or see the <Link to="/order-booker-app">order booker app</Link>.</p>
           </div>
           <div className="v3-faq">
             {PK_FAQ.map(({ q, a }, i) => (

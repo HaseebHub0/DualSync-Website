@@ -215,13 +215,13 @@ const Home: React.FC = () => {
             <div className="ds-svc-desc">Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.</div>
             <div className="ds-svc-arrow">→</div>
           </Link>
-          <Link to="/services" className="ds-svc">
+          <Link to="/erp-software-pakistan" className="ds-svc">
             <div className="ds-svc-n">04</div>
             <div className="ds-svc-name">ERP &amp; enterprise</div>
             <div className="ds-svc-desc">Inventory, production, sales and finance in one system your whole team actually uses.</div>
             <div className="ds-svc-arrow">→</div>
           </Link>
-          <Link to="/services" className="ds-svc">
+          <Link to="/order-booker-app" className="ds-svc">
             <div className="ds-svc-n">05</div>
             <div className="ds-svc-name">Mobile apps</div>
             <div className="ds-svc-desc">React Native and Flutter apps that work offline and sync when the signal comes back.</div>
@@ -308,7 +308,7 @@ const Home: React.FC = () => {
             <div className="ds-eyebrow">FAQ</div>
             <h2 className="ds-h2" id="home-faq-h">Questions people <Em>ask first</Em></h2>
             <p className="v3-faq-lead">
-              Still unsure? <Link to="/contact">Ask us directly</Link> or message us on WhatsApp. A founder replies within one business day.
+              Still unsure? <Link to="/contact">Ask us directly</Link> or message us on WhatsApp. A founder replies within one business day. How is the price decided? <Link to="/erp-software-price-pakistan">Read the ERP price guide</Link>.
             </p>
           </div>
           <FaqList items={HOME_FAQ} />

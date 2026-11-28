@@ -96,6 +96,85 @@ const PafoodCaseStudy: React.FC = () => {
           </figure>
         </div>
       </section>
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <div className="sx-label">Who uses it</div>
+          <h2 className="sx-h2">Four roles, <Hl>one source of truth.</Hl></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-k">Order bookers</div>
+              <p className="v3-cell-p">See the day&rsquo;s route and target, check in at each shop using GPS, and book the order on the phone. Everything is saved on the phone first, so a dead zone never costs an order.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-k">Salesmen</div>
+              <p className="v3-cell-p">Work from the same app and the same data, so the field team and the office never argue about which version is right.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-k">The KPO desk</div>
+              <p className="v3-cell-p">Reviews each order before it reaches dispatch. A wrong shop, a missing item or an unusual discount is caught at the desk, not at the customer&rsquo;s door.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-k">Head office</div>
+              <p className="v3-cell-p">A web admin for orders, routes, targets and team performance, filtered by region, branch or salesman, with reports that can be exported.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">Built for the field</div>
+          <h2 className="sx-h2">Where the signal <Em>comes and goes.</Em></h2>
+          <p className="v3-prose">
+            Order bookers work in markets, side streets and towns where the network is unreliable, so the app follows one
+            rule: the phone is the first place a record lives, and the network is just how it travels. Visits and orders
+            are written on the device before any network call is attempted. Each record carries an ID created on the
+            handset, and the server accepts it exactly once, so a retry can never create a duplicate order.
+          </p>
+          <p className="v3-prose">
+            Money is handled more carefully still. If the office has already closed the day, a payment entry is never
+            dropped and never re-dated: it is held with its original time and shown to the booker, until a person at the
+            office releases it. The full engineering story is in{' '}
+            <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">how we made PaFood work with no signal</Link>.
+          </p>
+        </div>
+      </section>
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <div className="sx-label">How we worked</div>
+          <h2 className="sx-h2">A partnership, <Hl>not a handover.</Hl></h2>
+          <p className="v3-prose">
+            We have worked with Pak Asian Foods since 2025, and the systems are still in daily use and still being
+            improved. The pieces were built on one shared core: the ERP, the field app, the web admin and the KPO desk
+            all read the same records, which is why they stay consistent when a rule changes. We start every project
+            the same way: a written scope and a fixed quote in week one, clickable screens in week two, and a working
+            build to try every Friday from week three.
+          </p>
+        </div>
+      </section>
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">What we learned</div>
+          <h2 className="sx-h2">Three lessons <Em>from the field.</Em></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <div className="v3-cell-t">An offline detector can cause an outage</div>
+              <p className="v3-cell-p">A connectivity check that gave up too quickly on a weak network made the app believe it was offline, so bookers stayed &ldquo;offline&rdquo; until they signed in again. Longer timeouts fixed it.</p>
+            </div>
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <div className="v3-cell-t">Retries must be harmless</div>
+              <p className="v3-cell-p">When a retry can never duplicate an order, the app can retry forever, and a whole class of &ldquo;did it send?&rdquo; bugs disappears.</p>
+            </div>
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <div className="v3-cell-t">Show what is not sent yet</div>
+              <p className="v3-cell-p">A shop created with no signal must stay visible on the phone. Otherwise the booker cannot book the order they are standing there to take.</p>
+            </div>
+          </div>
+          <p className="v3-prose">
+            Want the same for your distribution? See the <Link to="/order-booker-app" className="v3-inline-link">order booker app</Link>,
+            or <Link to="/contact" className="v3-inline-link">tell us how orders reach you today</Link>.
+          </p>
+        </div>
+      </section>
       <section className="sx-paper">
         <div className="sx-wrap">
           <div className="sx-label">Outcomes</div>

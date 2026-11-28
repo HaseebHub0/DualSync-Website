@@ -145,7 +145,7 @@ ${SERVICES.map(([n, d]) => `- ${n}: ${d}`).join('\n')}
 
 ## Key pages
 
-${['/', '/services', '/erp-software-pakistan', '/projects', '/pafood-case-study', '/process', '/about', '/journal', '/contact']
+${['/', '/services', '/erp-software-pakistan', '/order-booker-app', '/erp-software-price-pakistan', '/projects', '/pafood-case-study', '/process', '/about', '/journal', '/contact']
   .map((p) => `- [${page(p).title}](${SITE}${p === '/' ? '/' : p}): ${page(p).description}`)
   .join('\n')}
 
@@ -153,7 +153,7 @@ ${['/', '/services', '/erp-software-pakistan', '/projects', '/pafood-case-study'
 
 - PaFood (Pak Asian Foods, Multan): an Android order app for order bookers and salesmen that works offline and syncs when signal returns, a web admin for orders, routes, targets and team performance, and a KPO desk that verifies every order before dispatch. Case study: ${SITE}/pafood-case-study
 - Pakasian ERP: procurement, inventory, warehouse, sales, manufacturing and finance for Pak Asian Foods, Multan.
-- AI dental receptionist: a phone agent that answers, books appointments and syncs every call through n8n.
+- AI dental receptionist (demo, not client work): a phone agent you can call from the website. It answers, books appointments and logs the call.
 - HiTasky: a task manager you buy once, on Google Play.
 - FilingKeeper: statutory deadline tracking for UK accounting practices (early access).
 
