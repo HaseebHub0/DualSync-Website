@@ -21,6 +21,7 @@ import Careers from './pages/v3/Careers';
 import Contact from './pages/v3/Contact';
 import ErpPakistan from './pages/v3/ErpPakistan';
 import Automations from './pages/v3/Automations';
+import OfferPage from './pages/v3/OfferPage';
 import NotFound from './pages/v3/NotFound';
 import { Privacy, Terms } from './pages/v3/Legal';
 import { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES } from './data/seo';
@@ -47,6 +48,8 @@ export function render(url: string): string {
           <Route path="/careers" element={<Careers />} />
           <Route path="/erp-software-pakistan" element={<ErpPakistan />} />
           <Route path="/ai-automations" element={<Automations />} />
+          <Route path="/ai-voice-agent" element={<OfferPage path="/ai-voice-agent" />} />
+          <Route path="/whatsapp-automation" element={<OfferPage path="/whatsapp-automation" />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

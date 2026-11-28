@@ -7,6 +7,7 @@
  * the pages do not make.
  */
 import { POSTS, POST_AUTHORS, getPost, type Post } from './journal';
+import { OFFERS, usd } from './offers';
 
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -286,6 +287,39 @@ const STATIC: Seo[] = [
       crumbs([['AI agents and automation', '/ai-automations']]),
     ],
   },
+  ...OFFERS.map((o): Seo => {
+    const title = `${o.name}: from ${usd(o.setup)} setup and ${usd(o.monthly)}/month | DualSync`;
+    const description = `${o.lead.replace(/’/g, "'").split('. ')[0]}. ${usd(o.setup)} setup, ${usd(o.monthly)} a month, no contract.`;
+    return {
+      path: o.path,
+      title,
+      description,
+      schema: [
+        webPage(o.path, o.name, description),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: o.name,
+          serviceType: o.eyebrow,
+          description: o.lead,
+          provider: { '@id': ORG_ID },
+          areaServed: { '@type': 'Place', name: 'Worldwide' },
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'USD',
+            price: String(o.monthly),
+            description: `${usd(o.setup)} one-time setup, then ${usd(o.monthly)} per month. Includes ${o.included}.`,
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: o.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        },
+        crumbs([[o.name, o.path]]),
+      ],
+    };
+  }),
   {
     path: '/privacy',
     title: 'Privacy Policy | DualSync',
