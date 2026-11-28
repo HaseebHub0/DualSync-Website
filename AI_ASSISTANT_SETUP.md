@@ -14,7 +14,7 @@ The assistant answers only from the facts in its prompt, never quotes a price, a
 1. Get a free key at https://aistudio.google.com/apikey (the same key n8n uses is fine, but a separate key is cleaner).
 2. Netlify -> Site settings -> Environment variables -> add:
    - `GEMINI_API_KEY` = the key
-   - optional `GEMINI_MODEL` (default `gemini-2.5-flash-lite`)
+   - optional `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
    - optional `CHAT_DAILY_CAP` (default 400 AI replies a day across the site; protects the free quota)
 3. Redeploy. Open the site, click the green chat button, "Ask our AI".
 

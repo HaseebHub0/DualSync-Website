@@ -9,7 +9,7 @@ import nodemailer from 'nodemailer';
  *
  * Model: Google Gemini over its REST API. Env:
  *   GEMINI_API_KEY  required
- *   GEMINI_MODEL    optional, default gemini-2.5-flash-lite
+ *   GEMINI_MODEL    optional, default gemini-3.5-flash-lite
  *   CHAT_DAILY_CAP  optional, max AI replies per day across all channels (default 400)
  *
  * The free Gemini tier may use prompts to improve Google products, so the
@@ -157,7 +157,7 @@ export async function askAssistant(opts: { persona: Persona; channel: Channel; h
   const daily = Number(process.env.CHAT_DAILY_CAP ?? 400);
   if (!(await allow('assistant-daily', daily, 86400))) throw new Error('daily-cap');
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const system = (opts.persona === 'shop' ? SHOP_PROMPT : DUALSYNC_PROMPT) + channelNote(opts.channel);
   const canSave = opts.persona === 'dualsync';
 
