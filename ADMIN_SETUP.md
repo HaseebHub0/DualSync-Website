@@ -37,15 +37,17 @@ The inbox can send a reply straight from the page. That needs mail
 credentials — without them the Send button returns a clear "Email is not
 configured" error rather than pretending the message went out.
 
-Using your existing Zoho mailbox (see `ZOHO_APP_PASSWORD_GUIDE.md` for
-generating an app password — use that, not your login password):
+Using the Hostinger mailbox `contact@dualsyncagency.com` (Hostinger → Emails →
+Mailboxes). If you turn on 2FA for the mailbox, Hostinger keeps SMTP working
+with the mailbox password; if it ever rejects the login, reset the mailbox
+password and update `SMTP_PASS`:
 
 | Key | Value |
 | --- | --- |
-| `SMTP_HOST` | `smtp.zoho.com` |
+| `SMTP_HOST` | `smtp.hostinger.com` |
 | `SMTP_PORT` | `465` |
-| `SMTP_USER` | `info@dualsyncagency.com` |
-| `SMTP_PASS` | the Zoho **app password** |
+| `SMTP_USER` | `contact@dualsyncagency.com` |
+| `SMTP_PASS` | the mailbox password (set it yourself; never commit it) |
 | `REPLY_FROM` | optional — defaults to `SMTP_USER` |
 
 Port `465` uses implicit TLS. If your provider wants STARTTLS instead, set

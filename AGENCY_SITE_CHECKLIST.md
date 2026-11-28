@@ -9,7 +9,7 @@
 ## Site Metadata
 - **Website:** `dualsyncagency.com`
 - **Owner:** Muhammad Haseeb
-- **Current Status:** `BLOCKED FOR LAUNCH`. Every code-side item is verified. The items still open need the owner (DNS records, account 2FA, Search Console sitemap and field INP data). They are listed under [What only the owner can do](#what-only-the-owner-can-do).
+- **Current Status:** `BLOCKED FOR LAUNCH`. Every code-side item is verified. The items still open need the owner (the SMTP password, account 2FA, Search Console sitemap and field INP data). They are listed under [What only the owner can do](#what-only-the-owner-can-do).
 - **Audited:** 28 November 2026, branch `feat/mobile-pk-seo` (PR #5), staging `https://deploy-preview-5--dualsyncagency.netlify.app`, production `https://dualsyncagency.com`.
 
 Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` output in `dist/` · **[staging]** live request to the deploy preview · **[prod]** live request to dualsyncagency.com · **[lab]** headless Chrome / Lighthouse 13.6 run.
@@ -26,8 +26,8 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
   - [x] Full keyboard navigation works: a skip link to `<main>`, visible `:focus-visible` rings (white on blue sections), and a menu focus trap with Tab/Shift+Tab and Escape to close. **[code]** `components/v3/MobileMenu.tsx`, `App.tsx`
 - [x] **Frictionless Lead Capture:**
   - [x] The contact form works end to end. Required fields block an empty submit (4 required). The API returns clear errors (`400 "A valid email is required."`) and the page shows a confirmation state. A live test message was received earlier. **[staging]** **[lab]**
-  - [x] Direct fallback contact options: a `mailto:contact@dualsyncagency.com` link and a **WhatsApp link (+92 310 7951063, `wa.me` with a pre-filled message)** on the contact page and in every footer. The number is also the `telephone` in the Organization schema. **[build]** *Email only works once the MX records are added (see section 2, DNS).*
-- [x] **Legal & Trust Pages:** `/privacy` and `/terms` are linked from every footer and describe what the site actually does: form data, rate-limit IPs, error reports, cookie-free counts, Netlify and Zoho as processors, deletion on request, Pakistani law. The footer shows the Rawalpindi, Pakistan address and the email. **[code]** `pages/v3/Legal.tsx` · **[staging]** both return 200. *A lawyer has not reviewed them.*
+  - [x] Direct fallback contact options: a `mailto:contact@dualsyncagency.com` link and a **WhatsApp link (+92 310 7951063, `wa.me` with a pre-filled message)** on the contact page and in every footer. The number is also the `telephone` in the Organization schema. **[build]** contact@ now receives mail through Hostinger Mail.
+- [x] **Legal & Trust Pages:** `/privacy` and `/terms` are linked from every footer and describe what the site actually does: form data, rate-limit IPs, error reports, cookie-free counts, Netlify, Hostinger Mail and WhatsApp as processors, deletion on request, Pakistani law. The footer shows the Rawalpindi, Pakistan address and the email. **[code]** `pages/v3/Legal.tsx` · **[staging]** both return 200. *A lawyer has not reviewed them.*
 
 ---
 
@@ -50,7 +50,7 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
   - [x] The admin inbox (`/admin`) has its password only on the server (timing-safe compare, HMAC session tokens with a 12 h expiry) and is login rate limited. **TOTP MFA is built in** and turns on when `ADMIN_TOTP_SECRET` is set (setup in `ADMIN_SETUP.md`). It is `noindex` and `no-store`. *The owner should set that variable to enforce MFA.*
 - [ ] **Domain & Email Security (DNS):**
   - [ ] Registrar and Netlify accounts secured with 2FA. **Owner action:** this can't be verified from code.
-  - [ ] `SPF`, `DKIM` and `DMARC`. **Missing.** Checked via dns.google on 28 Nov 2026: **no MX, no SPF, no DMARC, no `zmail._domainkey`**. DNS is on Netlify DNS (nsone.net). Records to add are listed at the end of this file.
+  - [x] `MX`, `SPF`, `DKIM` and `DMARC` for Hostinger Mail, added in Netlify DNS on 28 Nov 2026: MX `mx1.hostinger.com` (5) and `mx2.hostinger.com` (10); SPF `v=spf1 include:_spf.mail.hostinger.com ~all`; DKIM CNAMEs `hostingermail-a/b/c._domainkey`; DMARC `v=DMARC1; p=none`. **[prod]** All resolve via dns.google, and Hostinger's own check shows MX, SPF, DKIM and DMARC green. Raise DMARC to `p=quarantine` after two clean weeks.
 
 ---
 
@@ -79,7 +79,7 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 ---
 
 ## 5. Analytics, Lead Delivery & Operations (`BLOCKER`)
-- [x] **Reliable Lead Notification & Storage:** Each submission is **stored first** in Netlify Blobs (`messages`) and then emailed as an alert over Zoho SMTP to `NOTIFY_TO`, with Reply-To set to the lead. A mail failure can't lose the lead, and the inbox at `/admin` shows every message. **[code]** *Alerts only arrive once the mailbox can receive mail: see the MX records under DNS.*
+- [x] **Reliable Lead Notification & Storage:** Each submission is **stored first** in Netlify Blobs (`messages`) and then emailed as an alert over Hostinger SMTP to `NOTIFY_TO` (contact@), with Reply-To set to the lead. A mail failure can't lose the lead, and the inbox at `/admin` shows every message. **[code]** *Alerts start once `SMTP_PASS` is set in Netlify; host, port, user and `NOTIFY_TO` are already set.*
 - [x] **Analytics & Conversion Tracking:** First-party and cookie-free. The site counts page views, CTA clicks (contact links and mailto), form submissions and outbound clicks into daily totals, with no IP or identifier. Do Not Track and Global Privacy Control are respected. The `/admin` stats panel shows the last 7 and 30 days and top pages. **[code]** `lib/analytics.ts` · **[staging]** `?a=event` returns 204 and `?a=stats` returns 401 without a token.
 - [x] **Uptime & Error Monitoring:**
   - [x] Runtime error logging: browser errors and unhandled rejections are beaconed to the function and appear as `[client-error]` in Netlify function logs (at most 5 per page, deduplicated). **[code]** `lib/errorReporter.ts`
@@ -90,13 +90,9 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 
 ## What only the owner can do
 
-1. **Email DNS (urgent: contact@ cannot receive mail today).** In Netlify → Domains → dualsyncagency.com → DNS records, add the values from Zoho Mail Admin → Domains → Email configuration:
-   - MX `@` → `mx.zoho.com` (10), `mx2.zoho.com` (20), `mx3.zoho.com` (50). Use the `.eu`/`.in` hosts if your Zoho account is in that region.
-   - SPF TXT `@` → `v=spf1 include:zohomail.com ~all`
-   - DKIM TXT: the selector and key Zoho generates (for example `zmail._domainkey`).
-   - DMARC TXT `_dmarc` → `v=DMARC1; p=none; rua=mailto:contact@dualsyncagency.com`. Raise it to `p=quarantine` after two clean weeks.
-2. Turn on **2FA** at the domain registrar, Netlify, GitHub and Zoho.
-3. In Netlify env vars, set **`ADMIN_TOTP_SECRET`** (enforces MFA on `/admin`) and **`NOTIFY_TO`**.
+1. Set **`SMTP_PASS`** (the contact@ mailbox password) in Netlify env vars, then redeploy, so lead alerts and admin replies send.
+2. Turn on **2FA** for the Hostinger account and mailbox, Netlify, GitHub and the domain registrar.
+3. In Netlify env vars, set **`ADMIN_TOTP_SECRET`** (enforces MFA on `/admin`).
 4. Archive the old **Google Apps Script** deployment and delete `VITE_GOOGLE_SCRIPT_URL` from Netlify.
 5. Submit the sitemap in Search Console, and run the Rich Results Test and a link-preview check on the live site.
 6. Confirm the social links (Instagram, Behance, LinkedIn company page), confirm client consent to show the ERP and PaFood screenshots, and have the Privacy Policy and Terms reviewed.
@@ -107,11 +103,11 @@ Evidence tags: **[code]** a file in this repo · **[build]** `npm run build` out
 
 | Audit Area | Status (`PASS` / `FAIL`) | Evidence / Notes | Checked By | Date |
 | :--- | :--- | :--- | :--- | :--- |
-| 1. Design, UX & Conversion | `FAIL` | Code side passes (a11y 100, 0 overflow at 360–1024 px, legal pages). WhatsApp fallback added; needs MX records so the email fallback works. | Claude Code | 28 Nov 2026 |
-| 2. Security & Infrastructure | `FAIL` | Headers, HTTPS, rate limits, validation, honeypot, MFA-ready admin and npm audit all verified on staging. **SPF/DKIM/DMARC/MX missing**; account 2FA unverified. | Claude Code | 28 Nov 2026 |
+| 1. Design, UX & Conversion | `PASS` | Code side passes (a11y 100, 0 overflow at 360–1024 px, legal pages). WhatsApp and email fallbacks both work (Hostinger Mail). | Claude Code | 28 Nov 2026 |
+| 2. Security & Infrastructure | `FAIL` | Headers, HTTPS, rate limits, validation, honeypot, MFA-ready admin and npm audit all verified on staging. MX, SPF, DKIM and DMARC live for Hostinger Mail. Account 2FA unverified. | Claude Code | 28 Nov 2026 |
 | 3. Technical & On-Page SEO | `PASS` | 18 routes with unique titles and descriptions in range, one h1 each, canonical, OG and JSON-LD, real 404, 0 broken links, sitemap and robots. | Claude Code | 28 Nov 2026 |
 | 4. Performance & Web Vitals | `FAIL` (pending field data) | Lighthouse 100/100/100/100 on mobile and desktop; lab LCP 0.8 s, CLS 0. INP needs real-user data. | Claude Code | 28 Nov 2026 |
 | 5. Analytics & Lead Ops | `FAIL` | Store-then-alert, cookie-free analytics and error logging verified. Uptime check live and passing. The sitemap still needs submitting in Search Console. | Claude Code | 28 Nov 2026 |
 
 ### Final Verdict
-- [ ] **ALL `BLOCKER` ITEMS VERIFIED — APPROVED FOR PUBLIC LAUNCH**: not yet. Remaining: the owner items above (DNS email records, 2FA), the Search Console sitemap and field INP data.
+- [ ] **ALL `BLOCKER` ITEMS VERIFIED — APPROVED FOR PUBLIC LAUNCH**: not yet. Remaining: the owner items above (the SMTP password, 2FA), the Search Console sitemap and field INP data.
