@@ -38,6 +38,7 @@ const PRIVACY: Section[] = [
     'Netlify hosts the website, runs the contact form and stores messages. Its servers may be outside Pakistan.',
     'Hostinger Mail sends and receives our email, including replies to your message and our internal alert that a message arrived.',
     'If you message us on WhatsApp, that conversation is handled by WhatsApp (Meta) under its own privacy policy.',
+    'If you press Start on the live voice demo, your microphone audio goes to Retell AI, which runs the demo call and may keep a recording and transcript. The microphone is used only for that call and only after you allow it in your browser.',
     'If you use the AI chat on this website or the AI assistant on our WhatsApp, your messages are sent to Google (Gemini) to write the reply. On the free Gemini plan Google may use those messages to improve its products, so please do not share passwords, card numbers or other sensitive information. If you give your name and contact details, we store them as an enquiry, the same as the contact form.',
   ] },
   { h: 'How long we keep it', p: ['Messages are kept while we are discussing your enquiry and for as long as we work together, then deleted when no longer needed. Rate-limit counters are deleted within minutes. Error reports are kept in our host’s logs for its standard log period. You can ask us to delete your message at any time.'] },
