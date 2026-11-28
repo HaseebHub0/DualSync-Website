@@ -53,6 +53,11 @@ export const PK_FAQ: { q: string; a: string }[] = [
   { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan and worldwide. Our longest-running client is in Multan.' },
   { q: 'Is it an off-the-shelf ERP?', a: 'No. Each system is designed around how your business already runs, and you own the source code, infrastructure, accounts and data from day one.' },
   { q: 'How do we start?', a: 'Send two questions and your email through the contact page. A founder replies within one business day. In the first week we map how your business runs and give you a written scope and a fixed quote.' },
+  { q: 'How much does a custom ERP cost in Pakistan?', a: 'There is no list price: the scope decides it. Users, modules, a field app, FBR invoicing, data migration and support all change the total. We give a fixed quote in week one, before any build starts, and our ERP price guide explains what to compare.' },
+  { q: 'How long does a custom ERP take to build?', a: 'After a one-week scope, you get a working build to try every Friday from week three. A full ERP is delivered module by module, so the first modules are in use before the last are finished. We do not promise a date before the scope is written.' },
+  { q: 'Should we choose a custom ERP, Odoo or SAP?', a: 'Choose a ready-made product if your workflow is standard and your team is small. Choose a custom ERP when you have your own approvals or field booking, need offline apps built in, or want to own the code. If a ready-made product is enough for you, we will say so.' },
+  { q: 'Can the ERP handle FBR invoicing?', a: 'FBR digital invoicing applies to some businesses. Where it applies to yours, it can be scoped with your tax advisor and built as a module of your system. Ask any vendor, us included, to quote it as its own line.' },
+  { q: 'Can you move our existing data into the new system?', a: 'Moving data from Excel sheets and older software is planned in the week-one scope: what moves, what is cleaned, and how the totals are checked against your books before go-live.' },
 ];
 
 export const FAQ: { q: string; a: string }[] = [
@@ -265,16 +270,16 @@ const STATIC: Seo[] = [
   },
   {
     path: '/erp-software-pakistan',
-    title: 'Custom ERP software company in Pakistan | DualSync',
-    description: 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.',
+    title: 'Custom ERP Software in Pakistan | DualSync',
+    description: 'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.',
     schema: [
-      webPage('/erp-software-pakistan', 'Custom ERP software in Pakistan', 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.'),
+      webPage('/erp-software-pakistan', 'Custom ERP software in Pakistan', 'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: 'Custom ERP software development in Pakistan',
         serviceType: 'Custom ERP and business software development',
-        description: 'ERP systems, offline-first field sales apps and AI automation designed around how Pakistani businesses run, built and run by a founder-led team.',
+        description: 'Custom ERP systems for Pakistani manufacturers, distributors and retailers: inventory, warehouse, production, sales, finance and an offline field app for order bookers. Fixed quote after a one-week scope. The client owns the code and data.',
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'Pakistan' },
         audience: { '@type': 'BusinessAudience', audienceType: 'FMCG, distribution, manufacturing and retail companies' },
@@ -455,8 +460,8 @@ const META: Record<string, [string, string]> = {
     'Tell us what is breaking: two questions and your email. A founder replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
   ],
   '/erp-software-pakistan': [
-    'Custom ERP software company in Pakistan | DualSync',
-    'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.'
+    'Custom ERP Software in Pakistan | DualSync',
+    'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.'
   ],
   '/ai-automations': [
     'AI Agents and n8n Automation Services in Pakistan | DualSync',
