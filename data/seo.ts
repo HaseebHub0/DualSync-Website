@@ -56,7 +56,7 @@ export const PK_FAQ: { q: string; a: string }[] = [
   { q: 'How much does a custom ERP cost in Pakistan?', a: 'There is no list price: the scope decides it. Users, modules, a field app, FBR invoicing, data migration and support all change the total. We give a fixed quote in week one, before any build starts, and our ERP price guide explains what to compare.' },
   { q: 'How long does a custom ERP take to build?', a: 'After a one-week scope, you get a working build to try every Friday from week three. A full ERP is delivered module by module, so the first modules are in use before the last are finished. We do not promise a date before the scope is written.' },
   { q: 'Should we choose a custom ERP, Odoo or SAP?', a: 'Choose a ready-made product if your workflow is standard and your team is small. Choose a custom ERP when you have your own approvals or field booking, need offline apps built in, or want to own the code. If a ready-made product is enough for you, we will say so.' },
-  { q: 'Can the ERP handle FBR invoicing?', a: 'FBR digital invoicing applies to some businesses. Where it applies to yours, it can be scoped with your tax advisor and built as a module of your system. Ask any vendor, us included, to quote it as its own line.' },
+  { q: 'Can the ERP handle FBR invoicing?', a: 'FBR digital invoicing applies to some businesses. We have not built an FBR integration yet, so if you need one we scope it as separate custom work with your tax advisor and quote it as its own line before anything is built. Ask any vendor the same question.' },
   { q: 'Can you move our existing data into the new system?', a: 'Moving data from Excel sheets and older software is planned in the week-one scope: what moves, what is cleaned, and how the totals are checked against your books before go-live.' },
 ];
 
@@ -67,7 +67,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: 'Who owns the code and the data?', a: 'You do. Source code, infrastructure, accounts and data are yours from day one.' },
   { q: 'What happens after launch?', a: 'We host, monitor and improve the system as your team grows, so it keeps up with the business.' },
   { q: 'How quickly do you reply?', a: 'A founder replies to every message within one business day.' },
-  { q: 'Where are you based?', a: 'In Rawalpindi, Pakistan, working with clients worldwide since 2022.' },
+  { q: 'Where are you based?', a: 'In Rawalpindi, Pakistan, working with clients worldwide since 2025.' },
 ];
 
 /** Questions answered on the home page (visible there, mirrored as FAQPage). */

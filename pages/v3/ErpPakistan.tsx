@@ -82,15 +82,15 @@ const ErpPakistan: React.FC = () => {
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-cell-white">
               <div className="v3-cell-t">Tax and FBR</div>
-              <p className="v3-cell-p">Sales tax on invoices and the customer and supplier tax numbers (NTN, STRN) are designed with your accountant. FBR digital invoicing applies to some businesses; where it applies to yours, it can be scoped and built as a module. Check the rules for your business on the official <a className="v3-inline-link" href="https://www.fbr.gov.pk" target="_blank" rel="noopener noreferrer">FBR site</a> and with your tax advisor.</p>
+              <p className="v3-cell-p">FBR digital invoicing applies to some businesses. We have not built an FBR integration yet, so if you need one we scope it as separate custom work with your tax advisor and quote it as its own line before anything is built. Check the rules for your business on the official <a className="v3-inline-link" href="https://www.fbr.gov.pk" target="_blank" rel="noopener noreferrer">FBR site</a> and with your tax advisor.</p>
             </div>
             <div className="v3-cell v3-c-6 v3-cell-white">
               <div className="v3-cell-t">Many branches, one company</div>
               <p className="v3-cell-p">Branches, warehouses and regions in one database, with access limited by role and by branch.</p>
             </div>
             <div className="v3-cell v3-c-6 v3-cell-white">
-              <div className="v3-cell-t">Payroll and HR</div>
-              <p className="v3-cell-p">Attendance, payroll runs, loans and advances can be built as a module when you need them, instead of paying for a bundle you do not use.</p>
+              <div className="v3-cell-t">Roles and approvals</div>
+              <p className="v3-cell-p">Order bookers, salesmen, a verification desk and admins each see and do only their part, with an order check before dispatch.</p>
             </div>
             <div className="v3-cell v3-c-6 v3-cell-white">
               <div className="v3-cell-t">Moving your existing data</div>
@@ -145,6 +145,7 @@ const ErpPakistan: React.FC = () => {
               <p className="v3-cell-p">Routes, targets, cash and team performance by region, branch and salesman.</p>
             </div>
           </div>
+          <p className="v3-flow-note">Built with: Pakasian ERP uses Django (Python), React, PostgreSQL and Docker. The PaFood field app uses React Native, Node and PostgreSQL. Workflows and AI agents run on n8n.</p>
           <Link to="/pafood-case-study" className="sx-btn-ink">Read the full case study<span className="sx-btn-dot-g" /></Link>
         </div>
       </section>
