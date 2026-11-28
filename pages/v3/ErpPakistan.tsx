@@ -29,7 +29,7 @@ const ErpPakistan: React.FC = () => {
           <h1 className="sx-ph-title">Custom ERP, built in Pakistan <span className="sx-green">for how you actually work.</span></h1>
           <p className="sx-ph-lead">
             DualSync is a two-founder software studio in Rawalpindi. We build ERP systems, field sales apps and AI
-            automation for Pakistani companies, and we have run Pak Asian Foods’ systems in Multan since 2022.
+            automation for Pakistani companies, and we have run Pak Asian Foods’ systems in Multan since 2025.
           </p>
         </div>
       </section>
@@ -37,7 +37,7 @@ const ErpPakistan: React.FC = () => {
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">In production in Multan</div>
-          <h2 className="sx-h2">Four years with <Hl>Pak Asian Foods.</Hl><Note>Since 2022</Note></h2>
+          <h2 className="sx-h2">Two years with <Hl>Pak Asian Foods.</Hl><Note>Since 2025</Note></h2>
           <div className="v3-bento">
             <Link to="/pafood-case-study" className="v3-cell v3-c-8 v3-r-2 v3-cell-big v3-cell-white v3-pk-shot">
               <figure className="sx-dash v3-shot">
@@ -58,7 +58,7 @@ const ErpPakistan: React.FC = () => {
               <p className="v3-cell-p">An ERP, a field order app and a web admin with a KPO desk.</p>
             </div>
             <div className="v3-cell v3-c-4 v3-cell-sky">
-              <div className="v3-pk-num">4<span>yrs</span></div>
+              <div className="v3-pk-num">2<span>yrs</span></div>
               <div className="v3-cell-t">continuous partnership</div>
               <p className="v3-cell-p">We still run, monitor and improve every system we shipped.</p>
             </div>

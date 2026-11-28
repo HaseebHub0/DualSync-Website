@@ -39,7 +39,7 @@ const Projects: React.FC = () => {
                   <div className="sx-fm-l">systems in production</div>
                 </div>
                 <div className="sx-fm">
-                  <div className="sx-fm-v">4 yrs</div>
+                  <div className="sx-fm-v">2 yrs</div>
                   <div className="sx-fm-l">partnership</div>
                 </div>
               </div>

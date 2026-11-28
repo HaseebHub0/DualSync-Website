@@ -46,8 +46,8 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 /** Questions answered on /process (visible on the page, mirrored here). */
 /** Questions answered on /erp-software-pakistan (visible there, mirrored as FAQPage). */
 export const PK_FAQ: { q: string; a: string }[] = [
-  { q: 'Who builds custom ERP software for companies in Pakistan?', a: 'DualSync, a two-founder software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2022.' },
-  { q: 'Have you built an ERP for a Pakistani company before?', a: 'Yes. For Pak Asian Foods, an FMCG company in Multan, we built Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system: an Android order app for order bookers and salesmen, a web admin and a KPO desk that verifies every order before dispatch. Three systems are in production and the partnership has run for four years.' },
+  { q: 'Who builds custom ERP software for companies in Pakistan?', a: 'DualSync, a two-founder software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025.' },
+  { q: 'Have you built an ERP for a Pakistani company before?', a: 'Yes. For Pak Asian Foods, an FMCG company in Multan, we built Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system: an Android order app for order bookers and salesmen, a web admin and a KPO desk that verifies every order before dispatch. Three systems are in production and the partnership has run since 2025.' },
   { q: 'Can the app work where mobile signal is weak?', a: 'Yes. The PaFood order app is offline-first: orders, visits and payments are saved on the phone and sent when the network returns, and each record reaches the server exactly once.' },
   { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan and worldwide. Our longest-running client is in Multan.' },
   { q: 'Is it an off-the-shelf ERP?', a: 'No. Each system is designed around how your business already runs, and you own the source code, infrastructure, accounts and data from day one.' },
@@ -246,9 +246,9 @@ const STATIC: Seo[] = [
   {
     path: '/erp-software-pakistan',
     title: 'Custom ERP software company in Pakistan | DualSync',
-    description: 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2022.',
+    description: 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.',
     schema: [
-      webPage('/erp-software-pakistan', 'Custom ERP software in Pakistan', 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2022.'),
+      webPage('/erp-software-pakistan', 'Custom ERP software in Pakistan', 'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -339,7 +339,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/erp-software-pakistan': [
     'Custom ERP software company in Pakistan | DualSync',
-    'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2022.'
+    'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.'
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',

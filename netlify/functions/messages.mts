@@ -56,6 +56,11 @@ type Reply = {
 
 type DayStats = { pageviews: Record<string, number>; events: Record<string, number> };
 
+/** Sales pipeline stages for a lead. Missing stage means "new". */
+const STAGES = ['new', 'contacted', 'call', 'proposal', 'won', 'lost'] as const;
+type Stage = (typeof STAGES)[number];
+const SOURCES = ['contact', 'whatsapp', 'email', 'referral', 'linkedin', 'other'] as const;
+
 type Message = {
   id: string;
   name: string;
@@ -67,6 +72,12 @@ type Message = {
   source: string;
   ip?: string;
   replies?: Reply[];
+  /** Pipeline fields, set from the admin inbox. */
+  stage?: Stage;
+  notes?: string;
+  /** Next follow-up date, YYYY-MM-DD. */
+  followUp?: string;
+  phone?: string;
 };
 
 const json = (body: unknown, status = 200) =>
@@ -316,8 +327,36 @@ export default async function handler(req: Request, context: Context) {
     }
 
     const replies = [...(original.replies ?? []), { body: replyBody, sentAt: new Date().toISOString() }];
-    await store.setJSON(original.id, { ...original, replies, read: true });
+    const stage: Stage = !original.stage || original.stage === 'new' ? 'contacted' : original.stage;
+    await store.setJSON(original.id, { ...original, replies, read: true, stage });
     return json({ ok: true, replies });
+  }
+
+  // ── Add a lead by hand (admin): WhatsApp, referral, LinkedIn… ───────────
+  if (req.method === 'POST' && url.searchParams.get('a') === 'add') {
+    if (!authed()) return json({ error: 'Unauthorized.' }, 401);
+    const body = (await readJson(req)) ?? {};
+    const name = clean(body.name, 120);
+    const email = clean(body.email, 254);
+    const phone = clean(body.phone, 40);
+    if (!name) return json({ error: 'A name is required.' }, 400);
+    if (email && !EMAIL_RE.test(email)) return json({ error: 'That email address is not valid.' }, 400);
+    if (!email && !phone) return json({ error: 'Add an email or a phone number.' }, 400);
+    const source = (SOURCES as readonly string[]).includes(String(body.source)) ? String(body.source) : 'other';
+    const record: Message = {
+      id: randomUUID(),
+      name,
+      email,
+      phone: phone || undefined,
+      projectType: clean(body.projectType, 80) || 'Unspecified',
+      message: clean(body.message, 5000),
+      createdAt: new Date().toISOString(),
+      read: true,
+      source,
+      stage: 'new',
+    };
+    await store.setJSON(record.id, record);
+    return json({ ok: true, id: record.id });
   }
 
   // ── Submit (public) ─────────────────────────────────────────────────────
@@ -391,8 +430,20 @@ export default async function handler(req: Request, context: Context) {
   if (req.method === 'PATCH') {
     const existing = (await store.get(id, { type: 'json' })) as Message | null;
     if (!existing) return json({ error: 'Not found.' }, 404);
-    const { read = true } = (await readJson(req)) ?? {};
-    await store.setJSON(id, { ...existing, read: Boolean(read) });
+    const body = (await readJson(req)) ?? {};
+    const next: Message = { ...existing };
+    if ('read' in body) next.read = Boolean(body.read);
+    if ('stage' in body) {
+      if (!(STAGES as readonly string[]).includes(String(body.stage))) return json({ error: 'Unknown stage.' }, 400);
+      next.stage = body.stage as Stage;
+    }
+    if ('notes' in body) next.notes = clean(body.notes, 5000) || undefined;
+    if ('followUp' in body) {
+      const d = clean(body.followUp, 10);
+      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return json({ error: 'Follow-up must be a date.' }, 400);
+      next.followUp = d || undefined;
+    }
+    await store.setJSON(id, next);
     return json({ ok: true });
   }
 
