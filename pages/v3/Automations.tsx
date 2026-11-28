@@ -87,7 +87,7 @@ const Automations: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Try it live</div>
           <h2 className="sx-h2">Call it, chat with it, <Hl>then judge.</Hl></h2>
-          <LiveDemos />
+          <LiveDemos skip="/ai-automations" />
         </div>
       </section>
 

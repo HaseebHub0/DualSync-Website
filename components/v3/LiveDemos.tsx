@@ -30,11 +30,13 @@ const DEMOS: { to: string; tag: string; title: string; p: string; cta: string }[
   },
 ];
 
-const LiveDemos: React.FC<{ heading?: React.ReactNode; className?: string }> = ({ heading, className }) => (
+/** `skip` hides the card that points at the page it is shown on. */
+const LiveDemos: React.FC<{ skip?: string; className?: string }> = ({ skip, className }) => {
+  const items = DEMOS.filter((d) => d.to !== skip);
+  return (
   <div className={`v3-live${className ? ` ${className}` : ''}`}>
-    {heading}
-    <div className="v3-live-grid">
-      {DEMOS.map((d) => (
+    <div className={`v3-live-grid${items.length === 2 ? ' v3-live-two' : ''}`}>
+      {items.map((d) => (
         <Link key={d.to} to={d.to} className="v3-live-card">
           <span className="v3-live-tag"><span className="v3-live-dot" aria-hidden="true" />{d.tag}</span>
           <span className="v3-live-title">{d.title}</span>
@@ -44,6 +46,7 @@ const LiveDemos: React.FC<{ heading?: React.ReactNode; className?: string }> = (
       ))}
     </div>
   </div>
-);
+  );
+};
 
 export default LiveDemos;
