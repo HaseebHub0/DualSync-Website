@@ -7,7 +7,7 @@ import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
-import { offerFor, usd, WA_NUMBER, type Offer } from '../../data/offers';
+import { offerFor, WA_NUMBER, type Offer } from '../../data/offers';
 import { track } from '../../lib/analytics';
 
 /**
@@ -69,21 +69,22 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
 
       <section className="v3-sec" id="pricing">
         <div className="sx-wrap">
-          <div className="sx-label">Pricing in USD</div>
-          <h2 className="sx-h2">Two numbers. <Hl>No surprises.</Hl></h2>
+          <div className="sx-label">Pricing</div>
+          <h2 className="sx-h2">A fixed quote, <Hl>before we start.</Hl></h2>
           <div className="v3-offer-price">
             <div className="v3-offer-price-box">
               <div className="v3-offer-price-k">One-time setup</div>
-              <div className="v3-offer-price-n">{usd(o.setup)}</div>
-              <p>We build, connect and test it with you.</p>
+              <p>We build, connect and test it with you. The cost depends on what it has to connect to.</p>
             </div>
             <div className="v3-offer-price-box v3-offer-price-main">
               <div className="v3-offer-price-k">Monthly</div>
-              <div className="v3-offer-price-n">{usd(o.monthly)}<span>/month</span></div>
               <p>Includes {o.included}. {o.overage}</p>
             </div>
           </div>
           <p className="v3-flow-note">Not included: {o.extras.join('. ')}. No contract: cancel the monthly plan any time.</p>
+          <a href={wa} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', `Offer quote: ${o.slug}`)}>
+            Get a quote on WhatsApp<span className="sx-btn-dot-g" />
+          </a>
         </div>
       </section>
 
