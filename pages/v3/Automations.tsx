@@ -12,7 +12,7 @@ import { useV3Motion } from '../../hooks/useV3Motion';
 /**
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
  * the real workflows DualSync built for its own lead pipeline
- * (n8n-local/workflows in the founders' workspace). Keep them in step.
+ * (n8n-local/workflows in the DualSync workspace). Keep them in step.
  */
 type FlowStep = { k: string; t: string; ai?: boolean };
 const FLOWS: { name: string; what: string; steps: FlowStep[] }[] = [

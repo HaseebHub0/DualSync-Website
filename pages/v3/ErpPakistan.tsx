@@ -28,7 +28,7 @@ const ErpPakistan: React.FC = () => {
           <div className="sx-ph-label">ERP and business software in Pakistan</div>
           <h1 className="sx-ph-title">Custom ERP, built in Pakistan <span className="sx-green">for how you actually work.</span></h1>
           <p className="sx-ph-lead">
-            DualSync is a two-founder software studio in Rawalpindi. We build ERP systems, field sales apps and AI
+            DualSync is a founder-led software studio in Rawalpindi. We build ERP systems, field sales apps and AI
             automation for Pakistani companies, and we have run Pak Asian Foods’ systems in Multan since 2025.
           </p>
         </div>

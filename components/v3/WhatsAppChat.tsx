@@ -95,7 +95,7 @@ const WhatsAppChat: React.FC = () => {
             <>
           <div className="v3-wa-body">
             <div className="v3-wa-bubble">
-              Assalam o Alaikum! Tell us what you need built and send it straight to our WhatsApp. Haseeb or Siddique will reply there.
+              Assalam o Alaikum! Tell us what you need built and send it straight to our WhatsApp. Haseeb will reply there.
             </div>
             <div className="v3-wa-quick" aria-label="Quick messages">
               {QUICK.map((q) => (
