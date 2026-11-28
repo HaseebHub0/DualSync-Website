@@ -23,6 +23,119 @@ type Message = {
   read: boolean;
   source: string;
   replies?: Reply[];
+  stage?: Stage;
+  notes?: string;
+  followUp?: string;
+  phone?: string;
+};
+
+/* ── Sales pipeline ──────────────────────────────────────────────────── */
+type Stage = 'new' | 'contacted' | 'call' | 'proposal' | 'won' | 'lost';
+const STAGES: [Stage, string][] = [
+  ['new', 'New'],
+  ['contacted', 'Contacted'],
+  ['call', 'Call booked'],
+  ['proposal', 'Proposal sent'],
+  ['won', 'Won'],
+  ['lost', 'Lost'],
+];
+const stageLabel = (s?: Stage) => STAGES.find(([k]) => k === (s ?? 'new'))?.[1] ?? 'New';
+const isOpen = (m: Message) => m.stage !== 'won' && m.stage !== 'lost';
+const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
+const isDue = (m: Message) => isOpen(m) && !!m.followUp && m.followUp <= today();
+const inputCls =
+  'w-full bg-transparent border border-rule/15 p-3 text-ink text-base focus:outline-none focus:border-primary transition-colors placeholder:text-ink/25';
+
+/** Stage, follow-up date and private notes for one lead. */
+const LeadEditor: React.FC<{ m: Message; onSave: (patch: Partial<Message>) => Promise<void> }> = ({ m, onSave }) => {
+  const [stage, setStage] = useState<Stage>(m.stage ?? 'new');
+  const [followUp, setFollowUp] = useState(m.followUp ?? '');
+  const [notes, setNotes] = useState(m.notes ?? '');
+  const [saving, setSaving] = useState(false);
+  const dirty = stage !== (m.stage ?? 'new') || followUp !== (m.followUp ?? '') || notes !== (m.notes ?? '');
+  return (
+    <div className="mt-8 max-w-3xl grid gap-4 md:grid-cols-[1fr_1fr] border border-rule/10 rounded-2xl p-5">
+      <label className="block">
+        <span className="mono-label text-ink/60 block mb-2">Stage</span>
+        <select value={stage} onChange={(e) => setStage(e.target.value as Stage)} className={inputCls}>
+          {STAGES.map(([k, l]) => (
+            <option key={k} value={k}>{l}</option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <span className="mono-label text-ink/60 block mb-2">Next follow-up</span>
+        <input type="date" value={followUp} onChange={(e) => setFollowUp(e.target.value)} className={inputCls} />
+      </label>
+      <label className="block md:col-span-2">
+        <span className="mono-label text-ink/60 block mb-2">Private notes</span>
+        <textarea
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Budget, decision maker, what was promised, next step…"
+          className={`${inputCls} resize-y`}
+        />
+      </label>
+      <div className="md:col-span-2">
+        <Button
+          size="sm"
+          arrow={false}
+          disabled={!dirty || saving}
+          onClick={async () => {
+            setSaving(true);
+            await onSave({ stage, followUp, notes });
+            setSaving(false);
+          }}
+        >
+          {saving ? 'Saving…' : dirty ? 'Save lead' : 'Saved'}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+/** Log a lead that came in by WhatsApp, phone, referral or LinkedIn. */
+const AddLead: React.FC<{ token: string; onDone: () => void }> = ({ token, onDone }) => {
+  const [f, setF] = useState({ name: '', email: '', phone: '', projectType: '', source: 'whatsapp', message: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setF((p) => ({ ...p, [k]: e.target.value }));
+  return (
+    <form
+      className="mt-8 grid gap-4 md:grid-cols-3 border border-rule/10 rounded-2xl p-5"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setErr('');
+        const res = await fetch(`${API}?a=add`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+          body: JSON.stringify(f),
+        });
+        setBusy(false);
+        if (!res.ok) return setErr((await res.json().catch(() => ({}))).error ?? 'Could not add the lead.');
+        onDone();
+      }}
+    >
+      <input required placeholder="Name *" value={f.name} onChange={set('name')} className={inputCls} />
+      <input type="email" placeholder="Email" value={f.email} onChange={set('email')} className={inputCls} />
+      <input placeholder="Phone / WhatsApp" value={f.phone} onChange={set('phone')} className={inputCls} />
+      <input placeholder="What they need (e.g. ERP)" value={f.projectType} onChange={set('projectType')} className={inputCls} />
+      <select value={f.source} onChange={set('source')} className={inputCls}>
+        {['whatsapp', 'email', 'referral', 'linkedin', 'other'].map((s) => (
+          <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>
+        ))}
+      </select>
+      <div />
+      <textarea rows={3} placeholder="What they said" value={f.message} onChange={set('message')} className={`${inputCls} md:col-span-3 resize-y`} />
+      <div className="md:col-span-3 flex items-center gap-5">
+        <Button type="submit" size="sm" arrow={false} disabled={busy}>{busy ? 'Adding…' : 'Add lead'}</Button>
+        {err && <span role="alert" className="text-red-400 text-sm">{err}</span>}
+      </div>
+    </form>
+  );
 };
 
 /** Per-message reply composer state, keyed by message id. */
@@ -93,6 +206,16 @@ const StatsPanel: React.FC<{ token: string }> = ({ token }) => {
   );
 };
 
+type Filter = 'all' | 'unread' | 'due' | 'open' | 'won' | 'lost';
+const FILTERS: [Filter, (m: Message) => boolean][] = [
+  ['all', () => true],
+  ['unread', (m) => !m.read],
+  ['due', isDue],
+  ['open', isOpen],
+  ['won', (m) => m.stage === 'won'],
+  ['lost', (m) => m.stage === 'lost'],
+];
+
 const Admin: React.FC = () => {
   useSEO({
     title: 'Inbox | DualSync',
@@ -108,7 +231,8 @@ const Admin: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState<'all' | 'unread'>('all');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [adding, setAdding] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [replies, setReplies] = useState<Record<string, ReplyState>>({});
 
@@ -260,8 +384,9 @@ const Admin: React.FC = () => {
   }
 
   /* ── Inbox ──────────────────────────────────────────────────────────── */
-  const shown = filter === 'unread' ? messages.filter((m) => !m.read) : messages;
+  const shown = messages.filter(FILTERS.find(([k]) => k === filter)![1]);
   const unread = messages.filter((m) => !m.read).length;
+  const due = messages.filter(isDue).length;
 
   return (
     <section className="min-h-screen px-6 sm:px-10 pt-28 md:pt-32 pb-24">
@@ -272,10 +397,14 @@ const Admin: React.FC = () => {
             <h1 className="font-display font-black tracking-tighter text-ink text-3xl md:text-5xl">
               {messages.length} message{messages.length === 1 ? '' : 's'}
               {unread > 0 && <span className="text-accent"> · {unread} new</span>}
+              {due > 0 && <span className="text-red-400"> · {due} follow-up{due === 1 ? '' : 's'} due</span>}
             </h1>
           </div>
-          <div className="flex items-center gap-6">
-            {(['all', 'unread'] as const).map((f) => (
+          <div className="flex flex-wrap items-center gap-6">
+            <button onClick={() => setAdding((a) => !a)} className="mono-label text-accent hover:text-ink transition-colors">
+              {adding ? 'Cancel' : '+ Add lead'}
+            </button>
+            {FILTERS.map(([f]) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
@@ -295,7 +424,28 @@ const Admin: React.FC = () => {
           </div>
         </div>
 
+        {adding && (
+          <AddLead
+            token={token}
+            onDone={() => {
+              setAdding(false);
+              load(token);
+            }}
+          />
+        )}
+
         <StatsPanel token={token} />
+
+        {messages.length > 0 && (
+          <div className="mt-8 grid grid-cols-3 md:grid-cols-6 gap-3">
+            {STAGES.map(([k, l]) => (
+              <div key={k} className="border border-rule/10 rounded-xl px-4 py-3">
+                <div className="text-ink/50 text-xs">{l}</div>
+                <div className="text-ink text-2xl font-bold">{messages.filter((m) => (m.stage ?? 'new') === k).length}</div>
+              </div>
+            ))}
+          </div>
+        )}
 
         {error && (
           <p role="alert" className="text-red-400 text-sm mt-6 border-l-2 border-red-400/50 pl-4">
@@ -307,7 +457,7 @@ const Admin: React.FC = () => {
 
         {status !== 'loading' && shown.length === 0 && (
           <p className="text-ink/50 mt-16">
-            {filter === 'unread' ? 'Nothing unread.' : 'No messages yet.'}
+            {filter === 'all' ? 'No messages yet.' : 'Nothing here.'}
           </p>
         )}
 
@@ -333,9 +483,16 @@ const Admin: React.FC = () => {
                       <span className={`font-display tracking-tight text-lg md:text-xl ${m.read ? 'text-ink/70' : 'text-ink font-bold'} group-hover:text-accent transition-colors`}>
                         {m.name}
                       </span>
-                      <span className="mono-label text-ink/50">{m.email}</span>
+                      <span className="mono-label text-ink/50">{m.email}{m.phone ? `${m.email ? ' · ' : ''}${m.phone}` : ''}</span>
                     </span>
                     <span className="flex flex-wrap gap-x-4 mt-2">
+                      <span className={`mono-label ${m.stage === 'won' ? 'text-accent' : m.stage === 'lost' ? 'text-ink/40' : 'text-ink'}`}>
+                        {stageLabel(m.stage)}
+                      </span>
+                      {m.followUp && isOpen(m) && (
+                        <span className={`mono-label ${isDue(m) ? 'text-red-400' : 'text-ink/50'}`}>Follow up {m.followUp}</span>
+                      )}
+                      {m.source !== 'contact' && <span className="mono-label text-ink/40">via {m.source}</span>}
                       <span className="mono-label text-accent">{m.projectType}</span>
                       <span className="mono-label text-ink/40">{fmt(m.createdAt)}</span>
                       {m.replies && m.replies.length > 0 && (
@@ -357,6 +514,12 @@ const Admin: React.FC = () => {
                       {m.message}
                     </p>
 
+                    <LeadEditor
+                      key={`${m.id}-${m.stage}-${m.followUp}-${m.notes}`}
+                      m={m}
+                      onSave={(patch) => mutate(m.id, 'PATCH', patch)}
+                    />
+
                     {/* Replies already sent */}
                     {m.replies && m.replies.length > 0 && (
                       <div className="mt-8 max-w-3xl border-l-2 border-primary/40 pl-5">
@@ -373,7 +536,8 @@ const Admin: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Composer */}
+                    {/* Composer (only when we have an email address) */}
+                    {m.email && (
                     <div className="mt-8 max-w-3xl">
                       <label htmlFor={`reply-${m.id}`} className="mono-label text-ink/60 block mb-3">
                         Reply to {m.email}
@@ -420,6 +584,17 @@ const Admin: React.FC = () => {
                         </a>
                       </div>
                     </div>
+                    )}
+                    {m.phone && (
+                      <a
+                        href={`https://wa.me/${m.phone.replace(/\D/g, '').replace(/^0/, '92')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mono-label text-accent hover:text-ink transition-colors inline-block mt-6"
+                      >
+                        Open WhatsApp chat with {m.phone}
+                      </a>
+                    )}
 
                     <div className="flex flex-wrap gap-6 mt-8 pt-6 border-t border-rule/10">
                       <button
