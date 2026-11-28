@@ -17,7 +17,12 @@ export default async function handler(req: Request, context: Context) {
   if (req.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
 
   const origin = req.headers.get('origin') ?? '';
-  const okOrigin = origin === SITE || origin === 'https://www.dualsyncagency.com' || /^http:\/\/localhost:\d+$/.test(origin);
+  const okOrigin =
+    origin === SITE ||
+    origin === 'https://www.dualsyncagency.com' ||
+    /^http:\/\/localhost:\d+$/.test(origin) ||
+    // this site's own Netlify deploy previews, so a change can be tested before it goes live
+    /^https:\/\/deploy-preview-\d+--dualsyncagency\.netlify\.app$/.test(origin);
   if (!okOrigin) return json({ error: 'Not allowed.' }, 403);
 
   const text = await req.text().catch(() => '');
