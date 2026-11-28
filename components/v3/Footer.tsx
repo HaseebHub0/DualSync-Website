@@ -41,6 +41,7 @@ const Footer: React.FC = () => (
           <Link to="/projects">All work</Link>
           <Link to="/pafood-case-study">PaFood case study</Link>
           <Link to="/erp-software-pakistan">ERP software in Pakistan</Link>
+          <Link to="/ai-automations">AI agents &amp; automation</Link>
           <Link to="/process">How we work</Link>
         </div>
         <div>

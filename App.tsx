@@ -14,6 +14,7 @@ const Journal = React.lazy(() => import('./pages/v3/Journal'));
 const JournalPost = React.lazy(() => import('./pages/v3/JournalPost'));
 const Careers = React.lazy(() => import('./pages/v3/Careers'));
 const ErpPakistan = React.lazy(() => import('./pages/v3/ErpPakistan'));
+const Automations = React.lazy(() => import('./pages/v3/Automations'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
@@ -52,6 +53,7 @@ const App: React.FC = () => (
           <Route path="/journal/:slug" element={<JournalPost />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/erp-software-pakistan" element={<ErpPakistan />} />
+          <Route path="/ai-automations" element={<Automations />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

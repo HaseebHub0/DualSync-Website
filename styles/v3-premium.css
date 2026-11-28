@@ -693,3 +693,31 @@ main:focus { outline: none; }
 .v3-wa-foot { padding: 0 14px 12px; font-size: 12px; color: #4d5650; text-align: center; background: #f4f6f2; }
 .v3-lock .v3-wa { display: none; }
 @media (max-width: 479px) { .v3-wa { right: 14px; bottom: 14px; } .v3-wa-toggle { width: 54px; height: 54px; } .v3-wa-panel { width: calc(100vw - 28px); } }
+
+/* ---- Workflow diagrams (/ai-automations) ---- */
+.v3-flows { display: grid; gap: 20px; margin-top: 40px; }
+.v3-flow-card { border: 1px solid rgba(8, 20, 13, 0.1); border-radius: 24px; padding: 28px; background: #fff; }
+.v3-flow-head { display: flex; align-items: baseline; gap: 14px; }
+.v3-flow-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: #1a8f4c; }
+.v3-flow-name { font-family: "Inter Tight", sans-serif; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #08140d; margin: 0; }
+.v3-flow-what { margin: 10px 0 22px; max-width: 62ch; color: #4d5650; font-size: 16px; line-height: 1.55; }
+.v3-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; position: relative; }
+.v3-flow-node { position: relative; border: 1px solid rgba(8, 20, 13, 0.14); border-radius: 14px; padding: 12px 14px; background: #f4f6f2; min-height: 72px; display: flex; flex-direction: column; justify-content: center; }
+.v3-flow-ai { background: #e3f4e7; border-color: rgba(26, 143, 76, 0.45); }
+.v3-flow-k { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5d665f; }
+.v3-flow-ai .v3-flow-k { color: #1a8f4c; }
+.v3-flow-t { margin-top: 4px; font-size: 15px; line-height: 1.3; font-weight: 500; color: #08140d; }
+/* connector + a pulse travelling along it */
+.v3-flow-node:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 28px; height: 2px; background: rgba(8, 20, 13, 0.18); }
+.v3-flow-node:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 3px); left: 100%; width: 8px; height: 8px; border-radius: 50%; background: #25b35a; z-index: 1; animation: v3-flow-pulse 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); opacity: 0; }
+@keyframes v3-flow-pulse { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(20px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .v3-flow-node::before { animation: none !important; opacity: 0 !important; } }
+.v3-flow-note { margin-top: 18px; font-size: 14px; color: #5d665f; }
+@media (max-width: 767px) {
+  .v3-flow-card { padding: 22px 18px; }
+  .v3-flow { grid-template-columns: 1fr; gap: 18px; }
+  .v3-flow-node { min-height: 0; }
+  .v3-flow-node:not(:last-child)::after { top: 100%; left: 24px; width: 2px; height: 18px; }
+  .v3-flow-node:not(:last-child)::before { top: 100%; left: 21px; animation-name: v3-flow-pulse-y; }
+  @keyframes v3-flow-pulse-y { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+}

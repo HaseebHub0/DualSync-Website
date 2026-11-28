@@ -269,6 +269,24 @@ const STATIC: Seo[] = [
     ],
   },
   {
+    path: '/ai-automations',
+    title: 'AI Agents and n8n Automation Services in Pakistan | DualSync',
+    description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.',
+    schema: [
+      webPage('/ai-automations', 'AI agents and n8n automation', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AI agents and n8n workflow automation',
+        serviceType: 'AI agent development and business process automation',
+        description: 'AI agents and n8n workflows for lead triage, WhatsApp order updates, AI phone receptionists, reporting and data entry, with human approval for anything that goes out.',
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
+      },
+      crumbs([['AI agents and automation', '/ai-automations']]),
+    ],
+  },
+  {
     path: '/privacy',
     title: 'Privacy Policy | DualSync',
     description: 'What DualSync collects when you use this website, why, who processes it and how to have it deleted. No tracking cookies and no third-party scripts.',
@@ -340,6 +358,10 @@ const META: Record<string, [string, string]> = {
   '/erp-software-pakistan': [
     'Custom ERP software company in Pakistan | DualSync',
     'DualSync builds custom ERP, field sales apps and AI automation for businesses in Pakistan. In production at Pak Asian Foods, Multan, since 2025.'
+  ],
+  '/ai-automations': [
+    'AI Agents and n8n Automation Services in Pakistan | DualSync',
+    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and daily reports, people in control.'
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',

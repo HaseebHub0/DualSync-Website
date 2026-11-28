@@ -20,6 +20,7 @@ import JournalPost from './pages/v3/JournalPost';
 import Careers from './pages/v3/Careers';
 import Contact from './pages/v3/Contact';
 import ErpPakistan from './pages/v3/ErpPakistan';
+import Automations from './pages/v3/Automations';
 import NotFound from './pages/v3/NotFound';
 import { Privacy, Terms } from './pages/v3/Legal';
 import { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES } from './data/seo';
@@ -45,6 +46,7 @@ export function render(url: string): string {
           <Route path="/journal/:slug" element={<JournalPost />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/erp-software-pakistan" element={<ErpPakistan />} />
+          <Route path="/ai-automations" element={<Automations />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
