@@ -774,3 +774,16 @@ main:focus { outline: none; }
 .v3-voice-end { background: var(--v3-ink); color: var(--v3-paper); }
 .v3-voice-ghost { background: var(--v3-mist); color: var(--v3-ink); }
 .v3-voice-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--v3-muted); max-width: 46ch; }
+
+/* ── "Try it live" cards (Home, Work, AI agents) ───────────────────────────── */
+.v3-live { max-width: 1176px; margin: 0 auto; }
+.v3-live-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.v3-live-card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 24px; background: var(--v3-white); box-shadow: inset 0 0 0 1px var(--v3-line); color: var(--v3-ink); text-decoration: none; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; }
+.v3-live-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--v3-signal); }
+.v3-live-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v3-deep); font-weight: 600; }
+.v3-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--v3-signal); box-shadow: 0 0 0 4px var(--v3-mist); }
+.v3-live-title { font-family: "Inter Tight", sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.v3-live-p { font-size: 16px; line-height: 1.55; color: var(--v3-muted); flex: 1; }
+.v3-live-cta { font-weight: 600; font-size: 16px; }
+.v3-live-head { margin-bottom: 32px; }
+@media (max-width: 900px) { .v3-live-grid { grid-template-columns: 1fr; } .v3-live-card { padding: 24px; } }
