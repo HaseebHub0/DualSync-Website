@@ -6,6 +6,7 @@ import { Hl, Em, Note } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { HOME_FAQ, seoProps } from '../../data/seo';
 import FaqList from '../../components/v3/FaqList';
+import LiveDemos from '../../components/v3/LiveDemos';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/"]). */
@@ -27,6 +28,7 @@ const Home: React.FC = () => {
           <nav className="ds-nav-links" aria-label="Main">
             <Link to="/services" className="ds-nav-link">Services</Link>
             <Link to="/projects" className="ds-nav-link">Work</Link>
+            <Link to="/ai-automations" className="ds-nav-link">AI demos</Link>
             <Link to="/process" className="ds-nav-link">Process</Link>
             <Link to="/about" className="ds-nav-link">Team</Link>
             <Link to="/journal" className="ds-nav-link">Journal</Link>
@@ -195,13 +197,13 @@ const Home: React.FC = () => {
           <Link to="/services" className="ds-btn-green">All services</Link>
         </div>
         <div className="ds-svc-list">
-          <Link to="/services" className="ds-svc">
+          <Link to="/ai-automations" className="ds-svc">
             <div className="ds-svc-n">01</div>
             <div className="ds-svc-name">AI agents</div>
             <div className="ds-svc-desc">Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.</div>
             <div className="ds-svc-arrow">→</div>
           </Link>
-          <Link to="/services" className="ds-svc">
+          <Link to="/ai-voice-agent" className="ds-svc">
             <div className="ds-svc-n">02</div>
             <div className="ds-svc-name">Voice AI</div>
             <div className="ds-svc-desc">Phone agents that answer every call, qualify, book and write it all back to your systems.</div>
@@ -227,6 +229,16 @@ const Home: React.FC = () => {
           </Link>
         </div>
       </section>
+      <section className="ds-sec" id="live-demos">
+        <div className="ds-sec-head">
+          <div>
+            <div className="ds-eyebrow">AI you can try</div>
+            <h2 className="ds-h2">Talk to our <Hl>AI agents</Hl> now</h2>
+          </div>
+          <Link to="/ai-automations" className="ds-btn-green">All AI demos</Link>
+        </div>
+        <LiveDemos />
+      </section>
       <section className="ds-sec">
         <div className="ds-sec-head">
           <div>
@@ -247,8 +259,8 @@ const Home: React.FC = () => {
               <div className="ds-work-name">FMCG manufacturing ERP</div>
               <p className="ds-work-p">Inventory and production for a Pakistani manufacturer, built on the same core as PaFood.</p>
             </Link>
-            <Link to="/projects" className="ds-work-card">
-              <div className="ds-eyebrow">Voice AI</div>
+            <Link to="/ai-voice-agent#demo" className="ds-work-card">
+              <div className="ds-eyebrow">Voice AI · try it live</div>
               <div className="ds-work-name">AI dental receptionist</div>
               <p className="ds-work-p">A phone agent that answers, books appointments and syncs every call through n8n.</p>
             </Link>

@@ -4,6 +4,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 export const NAV_LINKS: [string, string][] = [
   ['/services', 'Services'],
   ['/projects', 'Work'],
+  ['/ai-automations', 'AI demos'],
   ['/process', 'Process'],
   ['/about', 'Team'],
   ['/journal', 'Journal'],

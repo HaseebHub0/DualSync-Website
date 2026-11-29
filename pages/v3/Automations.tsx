@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import LiveDemos from '../../components/v3/LiveDemos';
 import Icon from '../../components/v3/Icon';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
@@ -79,6 +80,14 @@ const Automations: React.FC = () => {
             We build AI agents and n8n workflows that answer, sort, draft and remind, and hand every decision that
             matters to a person. Here are the three we built for our own sales pipeline.
           </p>
+        </div>
+      </section>
+
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">Try it live</div>
+          <h2 className="sx-h2">Call it, chat with it, <Hl>then judge.</Hl></h2>
+          <LiveDemos skip="/ai-automations" />
         </div>
       </section>
 

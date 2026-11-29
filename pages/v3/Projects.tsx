@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import CreativeVideo from '../../components/v3/CreativeVideo';
 import Footer from '../../components/v3/Footer';
+import LiveDemos from '../../components/v3/LiveDemos';
 import { Em } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
@@ -157,6 +158,13 @@ const Projects: React.FC = () => {
               <p className="sx-mini-p">A brand storefront for the “Asli Crunch” snack line.</p>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="v3-sec" id="ai-demos">
+        <div className="sx-wrap">
+          <div className="sx-label">AI agents</div>
+          <h2 className="sx-h2 sx-h2-gap">Try the agents <Em>yourself.</Em></h2>
+          <LiveDemos />
         </div>
       </section>
       <section className="sx-paper">
