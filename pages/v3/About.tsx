@@ -90,7 +90,7 @@ const About: React.FC = () => {
             <div className="v3-cell v3-c-7 v3-cell-mist">
               <span className="v3-cell-ic"><Icon name="globe" /></span>
               <div className="v3-cell-t">Remote, and deliberate about it.</div>
-              <p className="v3-cell-p">Based in Rawalpindi, working with clients worldwide since 2022. Long stretches of deep work, short sharp calls, everything written down.</p>
+              <p className="v3-cell-p">Based in Rawalpindi, working with clients worldwide since 2025. Long stretches of deep work, short sharp calls, everything written down.</p>
             </div>
           </div>
         </div>

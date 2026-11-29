@@ -80,6 +80,9 @@ const Services: React.FC = () => {
               <div>
                 <h2 className="sx-svc-title">Enterprise systems</h2>
                 <p className="sx-svc-desc">ERP and CRM that match how your team actually works, not how a template thinks it should.</p>
+                <Link to="/erp-software-pakistan" className="v3-inline-link">ERP in production</Link>
+                {' · '}
+                <Link to="/erp-software-price-pakistan" className="v3-inline-link">What an ERP costs</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">Logistics and distribution ERP</li>
@@ -93,6 +96,7 @@ const Services: React.FC = () => {
               <div>
                 <h2 className="sx-svc-title">Web &amp; mobile</h2>
                 <p className="sx-svc-desc">Field apps that work without signal and web front ends that load before your client blinks.</p>
+                <Link to="/order-booker-app" className="v3-inline-link">Order booker app</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">Offline-first mobile apps</li>

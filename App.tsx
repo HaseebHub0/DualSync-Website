@@ -16,6 +16,8 @@ const Careers = React.lazy(() => import('./pages/v3/Careers'));
 const ErpPakistan = React.lazy(() => import('./pages/v3/ErpPakistan'));
 const Automations = React.lazy(() => import('./pages/v3/Automations'));
 const OfferPage = React.lazy(() => import('./pages/v3/OfferPage'));
+const OrderBooker = React.lazy(() => import('./pages/v3/OrderBooker'));
+const ErpPrice = React.lazy(() => import('./pages/v3/ErpPrice'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
@@ -55,6 +57,8 @@ const App: React.FC = () => (
           <Route path="/careers" element={<Careers />} />
           <Route path="/erp-software-pakistan" element={<ErpPakistan />} />
           <Route path="/ai-automations" element={<Automations />} />
+          <Route path="/order-booker-app" element={<OrderBooker />} />
+          <Route path="/erp-software-price-pakistan" element={<ErpPrice />} />
           <Route path="/ai-voice-agent" element={<OfferPage path="/ai-voice-agent" />} />
           <Route path="/whatsapp-automation" element={<OfferPage path="/whatsapp-automation" />} />
           <Route path="/contact" element={<Contact />} />

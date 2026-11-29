@@ -26,11 +26,81 @@ const ErpPakistan: React.FC = () => {
         <div className="sx-ph-ring sx-ph-ring-b" />
         <div className="sx-ph-inner">
           <div className="sx-ph-label">ERP and business software in Pakistan</div>
-          <h1 className="sx-ph-title">Custom ERP, built in Pakistan <span className="sx-green">for how you actually work.</span></h1>
+          <h1 className="sx-ph-title">Custom ERP development in Pakistan, <span className="sx-green">built around how you actually work.</span></h1>
           <p className="sx-ph-lead">
             DualSync is a founder-led software studio in Rawalpindi. We build ERP systems, field sales apps and AI
             automation for Pakistani companies, and we have run Pak Asian Foods’ systems in Multan since 2025.
           </p>
+        </div>
+      </section>
+
+      <section className="sx-paper">
+        <div className="sx-wrap sx-split">
+          <div className="sx-label">In short</div>
+          <h2 className="sx-statement">DualSync builds <Hl>custom ERP systems</Hl> for manufacturers, distributors and retailers: inventory, warehouse, production, sales, finance and an offline field app for order bookers. Our ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025. You own the code and the data.</h2>
+        </div>
+      </section>
+
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">What a custom ERP covers</div>
+          <h2 className="sx-h2">One system for <Hl>stock, sales and money.</Hl></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <span className="v3-cell-ic"><Icon name="layers" /></span>
+              <div className="v3-cell-t">Multi-branch inventory and warehouses</div>
+              <p className="v3-cell-p">Stock by branch and warehouse, transfers between them, and reports that roll up by region and branch without special cases.</p>
+            </div>
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <span className="v3-cell-ic"><Icon name="person" /></span>
+              <div className="v3-cell-t">Sales, order booking and distribution</div>
+              <p className="v3-cell-p">Field orders from order bookers and salesmen, an order check before dispatch, and shop ledgers for cash, credit and recoveries.</p>
+            </div>
+            <div className="v3-cell v3-c-4 v3-cell-white">
+              <span className="v3-cell-ic"><Icon name="flow" /></span>
+              <div className="v3-cell-t">Procurement and production</div>
+              <p className="v3-cell-p">From purchase requests to goods received, and manufacturing that follows how your plant really runs.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <span className="v3-cell-ic"><Icon name="monitor" /></span>
+              <div className="v3-cell-t">Finance and reporting</div>
+              <p className="v3-cell-p">Receivables, payables and ledgers, with reports by region, branch and salesman that can be exported.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <span className="v3-cell-ic"><Icon name="phone" /></span>
+              <div className="v3-cell-t">Offline-first field apps</div>
+              <p className="v3-cell-p">Orders and visits are saved on the phone first and reach the server exactly once when signal returns. See the <Link to="/order-booker-app" className="v3-inline-link">order booker app</Link>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <div className="sx-label">Pakistan-specific requirements</div>
+          <h2 className="sx-h2">What we plan for <Em>from week one.</Em></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-t">Tax and FBR</div>
+              <p className="v3-cell-p">FBR digital invoicing applies to some businesses. We have not built an FBR integration yet, so if you need one we scope it as separate custom work with your tax advisor and quote it as its own line before anything is built. Check the rules for your business on the official <a className="v3-inline-link" href="https://www.fbr.gov.pk" target="_blank" rel="noopener noreferrer">FBR site</a> and with your tax advisor.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-t">Many branches, one company</div>
+              <p className="v3-cell-p">Branches, warehouses and regions in one database, with access limited by role and by branch.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-t">Roles and approvals</div>
+              <p className="v3-cell-p">Order bookers, salesmen, a verification desk and admins each see and do only their part, with an order check before dispatch.</p>
+            </div>
+            <div className="v3-cell v3-c-6 v3-cell-white">
+              <div className="v3-cell-t">Moving your existing data</div>
+              <p className="v3-cell-p">Excel sheets and older software are planned in the week-one scope: what moves, what is cleaned, and how totals are checked against your books before go-live.</p>
+            </div>
+            <div className="v3-cell v3-c-12 v3-cell-white">
+              <div className="v3-cell-t">Hosting and ownership</div>
+              <p className="v3-cell-p">Cloud or your own server. The source code, the database and the accounts are yours from day one, so you are never locked in.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -75,6 +145,7 @@ const ErpPakistan: React.FC = () => {
               <p className="v3-cell-p">Routes, targets, cash and team performance by region, branch and salesman.</p>
             </div>
           </div>
+          <p className="v3-flow-note">Built with: Pakasian ERP uses Django (Python), React, PostgreSQL and Docker. The PaFood field app uses React Native, Node and PostgreSQL. Workflows and AI agents run on n8n.</p>
           <Link to="/pafood-case-study" className="sx-btn-ink">Read the full case study<span className="sx-btn-dot-g" /></Link>
         </div>
       </section>
@@ -113,12 +184,44 @@ const ErpPakistan: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">Custom, Odoo or SAP?</div>
+          <h2 className="sx-h2">How to <Hl>choose.</Hl></h2>
+          <div className="v3-table-wrap">
+            <table className="v3-table">
+              <thead>
+                <tr><th scope="col"> </th><th scope="col">Ready-made (Odoo, local SaaS)</th><th scope="col">Large ERP (SAP Business One and similar)</th><th scope="col">Custom (DualSync)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Best when</th><td>A standard workflow and a small team.</td><td>A larger company with a partner and a budget for it.</td><td>Your own rules, field booking, approval desks, or you want to own the code.</td></tr>
+                <tr><th scope="row">How you pay</th><td>A subscription.</td><td>Licences plus the partner&rsquo;s setup and support.</td><td>A one-time build plus yearly support, on a fixed quote.</td></tr>
+                <tr><th scope="row">Watch out for</th><td>Add-ons and per-user growth.</td><td>Local needs such as FBR and field apps quoted as extras.</td><td>Scope. Insist on a written scope and a fixed quote first.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="v3-flow-note">If a ready-made product is enough for you, we will say so. How to compare quotes: <Link to="/erp-software-price-pakistan" className="v3-inline-link">the ERP price guide</Link>.</p>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <div className="sx-label">How a project runs</div>
+          <h2 className="sx-h2">A fixed quote <Em>before we build.</Em></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Week 1</div><p className="v3-cell-p">We map how your business runs and give a written scope and a fixed quote.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Week 2</div><p className="v3-cell-p">Clickable screens and a build plan, so you see it before it is built.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">From week 3</div><p className="v3-cell-p">A working build to try every Friday, module by module. <Link to="/process" className="v3-inline-link">The full process</Link>.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section className="v3-sec v3-faq-sec" aria-labelledby="pk-faq-h">
         <div className="sx-wrap v3-faq-wrap">
           <div>
             <div className="sx-label">Questions from Pakistani companies</div>
             <h2 className="sx-h2" id="pk-faq-h">Before you <Em>call us.</Em></h2>
-            <p className="v3-faq-lead">Anything else? <Link to="/contact">Ask us directly</Link>. A founder replies within one business day.</p>
+            <p className="v3-faq-lead">Anything else? <Link to="/contact">Ask us directly</Link>. A founder replies within one business day. Wondering what it costs? Read the <Link to="/erp-software-price-pakistan">ERP price guide</Link>, or see the <Link to="/order-booker-app">order booker app</Link>.</p>
           </div>
           <div className="v3-faq">
             {PK_FAQ.map(({ q, a }, i) => (
