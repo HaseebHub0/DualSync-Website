@@ -37,6 +37,10 @@ const Services: React.FC = () => {
                 <h2 className="sx-svc-title">AI agents</h2>
                 <p className="sx-svc-desc">Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.</p>
                 <Link to="/ai-automations" className="v3-inline-link">See the workflows we built</Link>
+                {' · '}
+                <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>
+                {' · '}
+                <Link to="/whatsapp-automation" className="v3-inline-link">WhatsApp AI assistant</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">LLM fine-tuning and retrieval on your data</li>

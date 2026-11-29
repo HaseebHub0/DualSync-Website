@@ -7,6 +7,7 @@
  * the pages do not make.
  */
 import { POSTS, POST_AUTHORS, getPost, type Post } from './journal';
+import { OFFERS } from './offers';
 
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -286,6 +287,33 @@ const STATIC: Seo[] = [
       crumbs([['AI agents and automation', '/ai-automations']]),
     ],
   },
+  ...OFFERS.map((o): Seo => {
+    const title = `${o.name} for Your Business | DualSync`;
+    const description = `${o.lead.replace(/’/g, "'").split('. ')[0]}. Fixed quote after a short call, no contract.`;
+    return {
+      path: o.path,
+      title,
+      description,
+      schema: [
+        webPage(o.path, o.name, description),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: o.name,
+          serviceType: o.eyebrow,
+          description: o.lead,
+          provider: { '@id': ORG_ID },
+          areaServed: { '@type': 'Place', name: 'Worldwide' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: o.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        },
+        crumbs([[o.name, o.path]]),
+      ],
+    };
+  }),
   {
     path: '/privacy',
     title: 'Privacy Policy | DualSync',
