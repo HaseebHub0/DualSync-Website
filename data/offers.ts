@@ -20,6 +20,10 @@ export type Offer = {
   steps: { t: string; p: string }[];
   faq: { q: string; a: string }[];
   waText: string; // prefilled WhatsApp text
+  /** Live chat demo shown on the page (persona is defined in netlify/lib/assistant.ts). */
+  chatDemo?: { title: string; p: string[]; intro: string; starters: string[] };
+  /** Live voice call demo (Retell agent id; the public key comes from VITE_RETELL_PUBLIC_KEY). */
+  voiceDemo?: { title: string; p: string[]; agentId: string };
 };
 
 export const WA_NUMBER = '923107951063';
@@ -58,6 +62,14 @@ export const OFFERS: Offer[] = [
       { q: 'Can I cancel?', a: 'Yes. The monthly plan has no contract. You keep the accounts and the agent configuration because they are in your name.' },
     ],
     waText: 'Hi DualSync, I would like to hear a demo of the AI Voice Receptionist.',
+    voiceDemo: {
+      title: 'Call the demo receptionist',
+      p: [
+        'This is a live AI receptionist for Smile Dental Clinic, a made-up clinic. Press start, allow your microphone and talk to it like a patient: book a cleaning, ask the Saturday timings, or ask for a price.',
+        'Your own receptionist would use your services, hours and rules, and would send every booking to you.',
+      ],
+      agentId: 'agent_85792a22d6b914d49b5b365e2f',
+    },
   },
   {
     path: '/whatsapp-automation',
@@ -92,6 +104,15 @@ export const OFFERS: Offer[] = [
       { q: 'Can I cancel?', a: 'Yes. The monthly plan has no contract.' },
     ],
     waText: 'Hi DualSync, I would like to know more about the WhatsApp AI assistant.',
+    chatDemo: {
+      title: 'Chat with the demo assistant',
+      p: [
+        'This is a live AI assistant for Noor Boutique, a made-up clothing shop. Ask about timings, delivery or sizes, or try placing an order, in English or Roman Urdu.',
+        'Your own assistant would know your products and rules, and would send every order or lead to you.',
+      ],
+      intro: 'Assalam o Alaikum! Welcome to Noor Boutique (demo). How can I help you today?',
+      starters: ['Sunday ko shop khuli hai?', 'Do you deliver to Lahore?', 'I want to order a lawn suit'],
+    },
   },
 ];
 

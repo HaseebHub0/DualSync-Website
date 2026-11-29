@@ -9,6 +9,8 @@ import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { offerFor, WA_NUMBER, type Offer } from '../../data/offers';
 import { track } from '../../lib/analytics';
+import LiveChat from '../../components/v3/LiveChat';
+import VoiceDemo from '../../components/v3/VoiceDemo';
 
 /**
  * Landing page for one productised offer. Content and prices come from
@@ -55,7 +57,41 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
         </div>
       </section>
 
-      <section className="v3-sec v3-sec-paper">
+      {o.voiceDemo && (
+        <section className="v3-sec v3-sec-paper" id="demo">
+          <div className="sx-wrap">
+            <div className="sx-label">Live demo</div>
+            <h2 className="sx-h2">{o.voiceDemo.title}, <Em>right here.</Em></h2>
+            <div className="v3-demo-grid">
+              <div className="v3-demo-copy">
+                {o.voiceDemo.p.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+              <VoiceDemo agentId={o.voiceDemo.agentId} label={o.slug} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {o.chatDemo && (
+        <section className="v3-sec v3-sec-paper" id="demo">
+          <div className="sx-wrap">
+            <div className="sx-label">Live demo</div>
+            <h2 className="sx-h2">{o.chatDemo.title}, <Em>right here.</Em></h2>
+            <div className="v3-demo-grid">
+              <div className="v3-demo-copy">
+                {o.chatDemo.p.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+              <LiveChat persona="shop" label={o.slug} intro={o.chatDemo.intro} starters={o.chatDemo.starters} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">Who it is for</div>
           <h2 className="sx-h2">Built for businesses that <Em>live on enquiries.</Em></h2>

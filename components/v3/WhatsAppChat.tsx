@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { track } from '../../lib/analytics';
+import LiveChat from './LiveChat';
 
 /** International format, digits only, for wa.me links. */
 export const WHATSAPP_NUMBER = '923107951063';
@@ -32,6 +33,7 @@ const WhatsAppChat: React.FC = () => {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
+  const [mode, setMode] = useState<'ai' | 'wa'>('ai');
   const { pathname } = useLocation();
   const panelId = useId();
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -65,18 +67,32 @@ const WhatsAppChat: React.FC = () => {
   return (
     <div className="v3-wa">
       {open && (
-        <div className="v3-wa-panel" id={panelId} role="dialog" aria-label="Chat with DualSync on WhatsApp">
+        <div className="v3-wa-panel" id={panelId} role="dialog" aria-label="Chat with DualSync">
           <div className="v3-wa-head">
             <span className="v3-wa-avatar" aria-hidden="true">DS</span>
             <div>
               <div className="v3-wa-name">DualSync</div>
-              <div className="v3-wa-status"><span className="v3-wa-dot" />A founder replies on WhatsApp</div>
+              <div className="v3-wa-status"><span className="v3-wa-dot" />AI answers now, a founder follows up</div>
             </div>
             <button type="button" className="v3-wa-close" aria-label="Close chat" onClick={() => { setOpen(false); toggleRef.current?.focus(); }}>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             </button>
           </div>
 
+          <div className="v3-wa-tabs" role="tablist" aria-label="How to chat">
+            <button type="button" role="tab" className="v3-wa-tab" aria-selected={mode === 'ai'} onClick={() => setMode('ai')}>Ask our AI</button>
+            <button type="button" role="tab" className="v3-wa-tab" aria-selected={mode === 'wa'} onClick={() => setMode('wa')}>WhatsApp a founder</button>
+          </div>
+
+          {mode === 'ai' ? (
+            <LiveChat
+              persona="dualsync"
+              label="widget"
+              intro="Assalam o Alaikum! I am DualSync's AI assistant. Tell me what you need built, or ask about our work."
+              starters={['What do you build?', 'I need an ERP for my business', 'I want an AI agent or chatbot']}
+            />
+          ) : (
+            <>
           <div className="v3-wa-body">
             <div className="v3-wa-bubble">
               Assalam o Alaikum! Tell us what you need built and send it straight to our WhatsApp. Haseeb or Siddique will reply there.
@@ -120,6 +136,8 @@ const WhatsAppChat: React.FC = () => {
             </button>
           </form>
           <div className="v3-wa-foot">Opens WhatsApp to {WHATSAPP_DISPLAY}</div>
+            </>
+          )}
         </div>
       )}
 
