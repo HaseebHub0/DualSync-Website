@@ -24,7 +24,7 @@ const Services: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">Services</div>
           <h1 className="sx-ph-title">Nine ways we make your business <span className="sx-green">run itself.</span></h1>
-          <p className="sx-ph-lead">Five core engineering services, four supporting crafts. Every one is scoped and built by the two founders you talk to.</p>
+          <p className="sx-ph-lead">Five core engineering services, four supporting crafts. Every one is scoped and built by the founder you talk to.</p>
         </div>
       </section>
       <section className="sx-paper">

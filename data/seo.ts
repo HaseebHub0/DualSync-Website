@@ -47,7 +47,7 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 /** Questions answered on /process (visible on the page, mirrored here). */
 /** Questions answered on /erp-software-pakistan (visible there, mirrored as FAQPage). */
 export const PK_FAQ: { q: string; a: string }[] = [
-  { q: 'Who builds custom ERP software for companies in Pakistan?', a: 'DualSync, a two-founder software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025.' },
+  { q: 'Who builds custom ERP software for companies in Pakistan?', a: 'DualSync, a founder-led software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025.' },
   { q: 'Have you built an ERP for a Pakistani company before?', a: 'Yes. For Pak Asian Foods, an FMCG company in Multan, we built Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system: an Android order app for order bookers and salesmen, a web admin and a KPO desk that verifies every order before dispatch. Three systems are in production and the partnership has run since 2025.' },
   { q: 'Can the app work where mobile signal is weak?', a: 'Yes. The PaFood order app is offline-first: orders, visits and payments are saved on the phone and sent when the network returns, and each record reaches the server exactly once.' },
   { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan and worldwide. Our longest-running client is in Multan.' },
@@ -56,7 +56,7 @@ export const PK_FAQ: { q: string; a: string }[] = [
 ];
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: 'Who will I actually work with?', a: 'The two founders, Muhammad Haseeb and Muhammad Siddique. There are no account managers: you talk to the people writing the code, from the first call to launch day and after.' },
+  { q: 'Who will I actually work with?', a: 'Muhammad Haseeb, the founder, and Muhammad Siddique, the backend developer. There are no account managers: you talk to the people writing the code, from the first call to launch day and after.' },
   { q: 'How soon will I see working software?', a: 'In week one we map how your business runs and give you a written scope and a fixed quote. In week two you get clickable screens and a build plan. From week three you get a working build you can try every Friday.' },
   { q: 'How is the price decided?', a: 'After the first week. Once the scope is written down you get a fixed quote, so you know the cost before the build starts.' },
   { q: 'Who owns the code and the data?', a: 'You do. Source code, infrastructure, accounts and data are yours from day one.' },
@@ -67,7 +67,7 @@ export const FAQ: { q: string; a: string }[] = [
 
 /** Questions answered on the home page (visible there, mirrored as FAQPage). */
 export const HOME_FAQ: { q: string; a: string }[] = [
-  { q: 'What does DualSync build?', a: 'Custom ERP systems, AI agents and Voice AI, SaaS platforms, and mobile apps for businesses. Each system is designed and engineered end to end by the two founders, Muhammad Haseeb and Muhammad Siddique.' },
+  { q: 'What does DualSync build?', a: 'Custom ERP systems, AI agents and Voice AI, SaaS platforms, and mobile apps for businesses. Each system is designed and engineered end to end by a founder-led team: Muhammad Haseeb, the founder, and Muhammad Siddique, the backend developer.' },
   PK_FAQ[1],
   FAQ[0],
   FAQ[1],
@@ -121,10 +121,10 @@ const postSchema = (p: Post) => [
 const STATIC: Seo[] = [
   {
     path: '/',
-    title: 'DualSync | Custom ERP, AI agents and SaaS, built by two founders in Pakistan',
-    description: 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the two founders you actually talk to.',
+    title: 'DualSync | Custom ERP, AI agents and SaaS, built by a founder-led team in Pakistan',
+    description: 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.',
     schema: [
-      webPage('/', 'DualSync — AI & SaaS engineering studio', 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the two founders you actually talk to.'),
+      webPage('/', 'DualSync — AI & SaaS engineering studio', 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.'),
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -135,9 +135,9 @@ const STATIC: Seo[] = [
   {
     path: '/services',
     title: 'Services: AI agents, Voice AI, custom SaaS and ERP | DualSync',
-    description: 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the two founders you talk to.',
+    description: 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the founder you talk to.',
     schema: [
-      webPage('/services', 'Services', 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the two founders you talk to.'),
+      webPage('/services', 'Services', 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the founder you talk to.'),
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -201,17 +201,17 @@ const STATIC: Seo[] = [
   },
   {
     path: '/about',
-    title: 'Team: two founders, zero handoffs | DualSync',
-    description: 'Two founders, zero handoffs. Meet the DualSync team.',
+    title: 'Team: founder-led, zero handoffs | DualSync',
+    description: 'Founder-led, zero handoffs. Meet the DualSync team.',
     schema: [
       {
-        ...webPage('/about', 'Team', 'Two founders, zero handoffs. Meet the DualSync team.', 'AboutPage'),
+        ...webPage('/about', 'Team', 'Founder-led, zero handoffs. Meet the DualSync team.', 'AboutPage'),
         mainEntity: {
           '@id': ORG_ID,
           '@type': 'Organization',
           employee: [
             person('Muhammad Haseeb', 'Founder', '/assets/haseeb-720.webp'),
-            person('Muhammad Siddique', 'Co-founder', '/assets/siddique-720.webp'),
+            person('Muhammad Siddique', 'Backend Developer', '/assets/siddique-720.webp'),
             person('Kiran Haroon', 'Video and social', '/assets/kiran-400.webp'),
             person('Sajid Rahim', '3D artist and animator', '/assets/sajid-400.webp'),
           ],
@@ -255,7 +255,7 @@ const STATIC: Seo[] = [
         '@type': 'Service',
         name: 'Custom ERP software development in Pakistan',
         serviceType: 'Custom ERP and business software development',
-        description: 'ERP systems, offline-first field sales apps and AI automation designed around how Pakistani businesses run, built and run by the two founders.',
+        description: 'ERP systems, offline-first field sales apps and AI automation designed around how Pakistani businesses run, built and run by a founder-led team.',
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'Pakistan' },
         audience: { '@type': 'BusinessAudience', audienceType: 'FMCG, distribution, manufacturing and retail companies' },
@@ -289,7 +289,7 @@ const STATIC: Seo[] = [
   },
   ...OFFERS.map((o): Seo => {
     const title = `${o.name} for Your Business | DualSync`;
-    const description = `${o.lead.replace(/’/g, "'").split('. ')[0]}. Fixed quote after a short call, no contract.`;
+    const description = o.meta;
     return {
       path: o.path,
       title,
@@ -349,11 +349,11 @@ export const POST_SEO: Seo[] = POSTS.map((p) => ({
 const META: Record<string, [string, string]> = {
   '/': [
     'DualSync | Custom ERP, AI Agents & SaaS Studio in Pakistan',
-    'DualSync builds custom ERP, AI agents and SaaS platforms, designed and run by the two founders you talk to. Based in Rawalpindi, Pakistan, working worldwide.'
+    'DualSync builds custom ERP, AI agents and SaaS platforms, designed and run by the founder you talk to. Based in Rawalpindi, Pakistan, working worldwide.'
   ],
   '/services': [
     'Services: AI Agents, Voice AI, SaaS and ERP | DualSync',
-    'AI agents, Voice AI, custom SaaS, ERP and offline-first mobile apps, plus n8n and WhatsApp automation, all built and run by the two founders you talk to.'
+    'AI agents, Voice AI, custom SaaS, ERP and offline-first mobile apps, plus n8n and WhatsApp automation, all built and run by the founder you talk to.'
   ],
   '/projects': [
     'Work: ERP, Field Apps, AI and SaaS in Production | DualSync',
@@ -368,12 +368,12 @@ const META: Record<string, [string, string]> = {
     'How a DualSync project runs: a written scope and fixed quote in week one, clickable screens in week two, then a working build you can try every Friday.'
   ],
   '/about': [
-    'Team: Two Founders, Zero Handoffs | DualSync, Pakistan',
-    'Meet DualSync: founders Muhammad Haseeb and Muhammad Siddique, with Kiran Haroon and Sajid Rahim. A remote software studio in Rawalpindi, Pakistan, since 2022.'
+    'Team: Founder-Led, Zero Handoffs | DualSync, Pakistan',
+    'Meet DualSync: founder Muhammad Haseeb, backend developer Muhammad Siddique, Kiran Haroon and Sajid Rahim. A remote studio in Rawalpindi, Pakistan.'
   ],
   '/journal': [
     'Journal: Engineering Notes on AI, SaaS and ERP | DualSync',
-    'Engineering notes from DualSync on AI agents, Voice AI, SaaS architecture, offline-first apps and ERP systems, written by the founders who built them.'
+    'Engineering notes from DualSync on AI agents, Voice AI, SaaS architecture, offline-first apps and ERP systems, written by the people who built them.'
   ],
   '/careers': [
     'Careers at DualSync: Join a Small Remote Software Studio',

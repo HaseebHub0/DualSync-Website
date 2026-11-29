@@ -127,7 +127,7 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 const page = (p) => ALL_SEO.find((s) => s.path === p);
 const llms = `# DualSync
 
-> DualSync is a two-founder AI and SaaS engineering studio based in Rawalpindi, Pakistan, working with clients worldwide since 2022. Muhammad Haseeb (founder) and Muhammad Siddique (co-founder) design, build and run AI agents, Voice AI, custom SaaS platforms, ERP systems and offline-first mobile apps. Clients talk directly to the people writing the code, and a founder replies to every message within one business day.
+> DualSync is a founder-led AI and SaaS engineering studio based in Rawalpindi, Pakistan, working with clients worldwide since 2022. Muhammad Haseeb (founder) and Muhammad Siddique (backend developer) design, build and run AI agents, Voice AI, custom SaaS platforms, ERP systems and offline-first mobile apps. Clients talk directly to the people writing the code, and a founder replies to every message within one business day.
 
 Contact: contact@dualsyncagency.com · ${SITE}/contact
 

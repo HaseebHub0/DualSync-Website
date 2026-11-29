@@ -17,7 +17,7 @@ const Footer: React.FC = () => (
       <div className="v3-foot-top">
         <div className="v3-foot-intro">
           <Link to="/" className="v3-foot-brand" aria-label="DualSync home">DualSync</Link>
-          <p>An AI &amp; SaaS engineering studio in Rawalpindi, Pakistan, run by the two founders who write the code.</p>
+          <p>An AI &amp; SaaS engineering studio in Rawalpindi, Pakistan, founder-led, built by the people who write the code.</p>
         </div>
         <div className="v3-foot-contact">
           <a href="mailto:contact@dualsyncagency.com" className="v3-foot-mail">contact@dualsyncagency.com</a>

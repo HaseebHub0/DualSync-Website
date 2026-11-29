@@ -20,6 +20,8 @@ export type Offer = {
   steps: { t: string; p: string }[];
   faq: { q: string; a: string }[];
   waText: string; // prefilled WhatsApp text
+  /** Meta description, 155 characters at most. */
+  meta: string;
   /** Live chat demo shown on the page (persona is defined in netlify/lib/assistant.ts). */
   chatDemo?: { title: string; p: string[]; intro: string; starters: string[] };
   /** Live voice call demo (Retell agent id; the public key comes from VITE_RETELL_PUBLIC_KEY). */
@@ -62,6 +64,7 @@ export const OFFERS: Offer[] = [
       { q: 'Can I cancel?', a: 'Yes. The monthly plan has no contract. You keep the accounts and the agent configuration because they are in your name.' },
     ],
     waText: 'Hi DualSync, I would like to hear a demo of the AI Voice Receptionist.',
+    meta: 'An AI phone receptionist that answers every call, books appointments and sends you a summary. Try the live demo call. Quote after a short call.',
     voiceDemo: {
       title: 'Call the demo receptionist',
       p: [
@@ -104,6 +107,7 @@ export const OFFERS: Offer[] = [
       { q: 'Can I cancel?', a: 'Yes. The monthly plan has no contract.' },
     ],
     waText: 'Hi DualSync, I would like to know more about the WhatsApp AI assistant.',
+    meta: 'An AI assistant for your WhatsApp and website that answers questions and passes you the leads. Try the live chat demo. Quote after a short call.',
     chatDemo: {
       title: 'Chat with the demo assistant',
       p: [

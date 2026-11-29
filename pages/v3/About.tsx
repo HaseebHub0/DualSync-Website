@@ -38,7 +38,7 @@ const About: React.FC = () => {
           <div className="sx-founder sx-founder-low sx-reveal">
             <div className="sx-founder-img sx-fimg-sid" />
             <div className="sx-founder-name">Muhammad Siddique</div>
-            <div className="sx-founder-role">Co-founder · Backend</div>
+            <div className="sx-founder-role">Backend developer</div>
             <p className="sx-founder-p">Django and high-performance database engineering. Makes sure the data layer holds when the orders pile up.</p>
           </div>
         </div>

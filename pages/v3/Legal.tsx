@@ -16,7 +16,7 @@ export const LEGAL_UPDATED = '28 November 2026';
 type Section = { h: string; p?: string[]; ul?: string[] };
 
 const PRIVACY: Section[] = [
-  { h: 'Who we are', p: ['DualSync is a software studio based in Rawalpindi, Pakistan, run by Muhammad Haseeb and Muhammad Siddique. “We” in this policy means DualSync. You can reach us at contact@dualsyncagency.com.'] },
+  { h: 'Who we are', p: ['DualSync is a software studio based in Rawalpindi, Pakistan, run by its founder, Muhammad Haseeb, with Muhammad Siddique (backend developer). “We” in this policy means DualSync. You can reach us at contact@dualsyncagency.com.'] },
   { h: 'What we collect', p: ['We only collect what you send us or what is needed to keep the site working and safe.'], ul: [
     'When you use the contact form: your name, email address, the kind of project you selected and your message, with the time it was sent.',
     'Your IP address, stored with your message and used for a few minutes in a counter that limits how often one address can send messages. This protects the form from spam.',
@@ -43,7 +43,7 @@ const PRIVACY: Section[] = [
   ] },
   { h: 'How long we keep it', p: ['Messages are kept while we are discussing your enquiry and for as long as we work together, then deleted when no longer needed. Rate-limit counters are deleted within minutes. Error reports are kept in our host’s logs for its standard log period. You can ask us to delete your message at any time.'] },
   { h: 'Your choices', p: ['You can ask what information we hold about you, ask us to correct it, or ask us to delete it, by emailing contact@dualsyncagency.com. We will reply within one business day and act on the request without charging you.'] },
-  { h: 'Security', p: ['The site is served only over HTTPS. Messages are readable only by the founders through a password-protected inbox, and the form limits how often it can be used.'] },
+  { h: 'Security', p: ['The site is served only over HTTPS. Messages are readable only by the DualSync team through a password-protected inbox, and the form limits how often it can be used.'] },
   { h: 'Children', p: ['This site is for businesses and is not directed at children.'] },
   { h: 'Changes', p: ['If we change how we handle information, we will update this page and the date above.'] },
 ];

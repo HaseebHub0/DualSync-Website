@@ -21,7 +21,7 @@ export type Turn = { role: 'user' | 'assistant'; text: string };
 type Channel = 'web' | 'whatsapp';
 
 const FOUNDERS =
-  'DualSync (dualsyncagency.com) is a software studio in Rawalpindi, Pakistan, run by two founders, Muhammad Haseeb and Muhammad Siddique, who write the code themselves.';
+  'DualSync (dualsyncagency.com) is a software studio in Rawalpindi, Pakistan, led by its founder, Muhammad Haseeb, with backend developer Muhammad Siddique. The people you talk to write the code themselves.';
 
 const DUALSYNC_PROMPT = `You are the assistant for DualSync. ${FOUNDERS}
 
@@ -69,7 +69,7 @@ const channelNote = (c: Channel) =>
 const SAVE_LEAD = {
   name: 'save_lead',
   description:
-    'Save the visitor as a lead for the DualSync founders. Call once, after you know their name, a phone number or email, and what they need.',
+    'Save the visitor as a lead for the DualSync team. Call once, after you know their name, a phone number or email, and what they need.',
   parameters: {
     type: 'OBJECT',
     properties: {
@@ -101,7 +101,7 @@ export async function allow(key: string, max: number, windowSec: number): Promis
   return true;
 }
 
-/** Store a lead the assistant collected, and alert the founders (never blocks the chat). */
+/** Store a lead the assistant collected, and alert the team (never blocks the chat). */
 async function saveLead(a: Record<string, unknown>, source: string, from?: string): Promise<string> {
   const email = clean(a.email, 254);
   const phone = clean(a.phone, 40) || from || '';

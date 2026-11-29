@@ -37,9 +37,9 @@ const Home: React.FC = () => {
           <MobileMenu />
         </header>
         <div className="ds-hero-inner">
-          <div className="ds-badge"><div className="ds-dot" />Two founders · Zero handoffs</div>
+          <div className="ds-badge"><div className="ds-dot" />Founder-led · Zero handoffs</div>
           <h1 className="ds-hero-title">Software that runs your business <span className="ds-hero-soft">while you sleep.</span></h1>
-          <p className="ds-hero-sub">AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the two founders you actually talk to.</p>
+          <p className="ds-hero-sub">AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.</p>
           <div className="ds-hero-ctas">
             <Link to="/projects" className="ds-btn-glass">See the work</Link>
             <Link to="/contact" className="ds-btn-green">Book a call</Link>
@@ -50,7 +50,7 @@ const Home: React.FC = () => {
               Phones: the track scrolls as a strip; the aria-hidden copy makes the loop seamless. */}
           <div className="v3-arc-track">
             <div className="ds-card ds-c1">
-              <div className="ds-card-label">Orders today</div>
+              <div className="ds-card-label">Orders today · example</div>
               <div className="ds-card-big">1,284</div>
               <div className="ds-bars">
                 <div className="ds-bar ds-b1" />
@@ -82,11 +82,11 @@ const Home: React.FC = () => {
               <div className="ds-card-text">Works without signal, syncs when back online.</div>
             </div>
             <div className="ds-card ds-c5 ds-card-photo-b">
-              <div className="ds-photo-tag">Siddique · Co-founder</div>
+              <div className="ds-photo-tag">Siddique · Backend developer</div>
             </div>
             <div className="ds-card ds-card-dark ds-c6">
-              <div className="ds-card-label ds-on-dark">AI agent</div>
-              <div className="ds-card-quote">New lead routed to sales in 4 seconds.</div>
+              <div className="ds-card-label ds-on-dark">AI agent · example</div>
+              <div className="ds-card-quote">A new lead, scored and routed to sales.</div>
             </div>
             <div className="ds-card ds-c7">
               <div className="ds-card-label">Stack</div>
@@ -95,7 +95,7 @@ const Home: React.FC = () => {
             </div>
             <div className="v3-arc-copy" aria-hidden="true">
               <div className="ds-card v3-arc-dup ds-c1">
-                <div className="ds-card-label">Orders today</div>
+                <div className="ds-card-label">Orders today · example</div>
                 <div className="ds-card-big">1,284</div>
                 <div className="ds-bars">
                   <div className="ds-bar ds-b1" />
@@ -127,11 +127,11 @@ const Home: React.FC = () => {
                 <div className="ds-card-text">Works without signal, syncs when back online.</div>
               </div>
               <div className="ds-card v3-arc-dup ds-c5 ds-card-photo-b">
-                <div className="ds-photo-tag">Siddique · Co-founder</div>
+                <div className="ds-photo-tag">Siddique · Backend developer</div>
               </div>
               <div className="ds-card v3-arc-dup ds-card-dark ds-c6">
-                <div className="ds-card-label ds-on-dark">AI agent</div>
-                <div className="ds-card-quote">New lead routed to sales in 4 seconds.</div>
+                <div className="ds-card-label ds-on-dark">AI agent · example</div>
+                <div className="ds-card-quote">A new lead, scored and routed to sales.</div>
               </div>
               <div className="ds-card v3-arc-dup ds-c7">
                 <div className="ds-card-label">Stack</div>
@@ -163,7 +163,7 @@ const Home: React.FC = () => {
           <div className="ds-tile ds-tile-photo">
             <div className="ds-tile-float">
               <div className="ds-tile-small ds-ink">Haseeb &amp; Siddique</div>
-              <div className="ds-tile-foot">Founders · Rawalpindi, working worldwide</div>
+              <div className="ds-tile-foot">Founder &amp; backend developer · Rawalpindi, working worldwide</div>
             </div>
           </div>
           <div className="ds-tile ds-tile-grey">
@@ -260,9 +260,9 @@ const Home: React.FC = () => {
               <p className="ds-work-p">Inventory and production for a Pakistani manufacturer, built on the same core as PaFood.</p>
             </Link>
             <Link to="/ai-voice-agent#demo" className="ds-work-card">
-              <div className="ds-eyebrow">Voice AI · try it live</div>
-              <div className="ds-work-name">AI dental receptionist</div>
-              <p className="ds-work-p">A phone agent that answers, books appointments and syncs every call through n8n.</p>
+              <div className="ds-eyebrow">Voice AI · live demo</div>
+              <div className="ds-work-name">AI dental receptionist (demo)</div>
+              <p className="ds-work-p">A demo phone agent you can call from your browser. It answers, books appointments and logs the call.</p>
             </Link>
           </div>
         </div>

@@ -35,7 +35,7 @@ const Process: React.FC = () => {
             <div>
               <div className="sx-pp-when">Week 0 · free</div>
               <h2 className="sx-pp-t">Listen</h2>
-              <p className="sx-pp-p">A 45-minute call with both founders. We ask what is breaking, who it hurts, and what it costs you today. Sometimes the answer is that you do not need software at all.</p>
+              <p className="sx-pp-p">A 45-minute call with the founder. We ask what is breaking, who it hurts, and what it costs you today. Sometimes the answer is that you do not need software at all.</p>
             </div>
             <div className="sx-pp-get">
               <div className="sx-pp-get-l">You get</div>
