@@ -326,9 +326,9 @@ const STATIC: Seo[] = [
   {
     path: '/erp-software-pakistan',
     title: 'Custom ERP Software Pakistan | DualSync Rawalpindi',
-    description: 'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance, FBR-ready scoping and offline field apps. You own the code.',
+    description: 'Custom ERP software in Pakistan for manufacturers and distributors: inventory, sales, finance, FBR scoping and offline field apps. You own the code.',
     schema: [
-      webPage('/erp-software-pakistan', 'Custom ERP software Pakistan', 'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance and offline field apps. You own the code.'),
+      webPage('/erp-software-pakistan', 'Custom ERP software Pakistan', 'Custom ERP software in Pakistan for manufacturers and distributors: inventory, sales, finance, FBR scoping and offline field apps. You own the code.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -636,7 +636,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/erp-software-pakistan': [
     'Custom ERP Software Pakistan | DualSync Rawalpindi',
-    'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance, FBR-ready scoping and offline field apps. You own the code.'
+    'Custom ERP software in Pakistan for manufacturers and distributors: inventory, sales, finance, FBR scoping and offline field apps. You own the code.',
   ],
   '/order-booker-app': [
     'Order Booker App for FMCG Distributors in Pakistan | DualSync',
@@ -719,7 +719,7 @@ const META: Record<string, [string, string]> = {
     'The call flow DualSync builds on Retell AI: qualify, book, hand off when needed, and log every detail to systems you own.',
   ],
   '/journal/offline-field-sales-apps-comparison': [
-    'Offline Field Sales Apps for Distributors: How to Compare | DualSync',
+    'Offline Field Sales Apps: How to Compare | DualSync',
     'Ready-made apps vs cloud CRM vs custom offline order bookers for low-signal distribution — DualSync’s comparison guide.',
   ],
   '/journal/flutter-vs-react-native-field-apps': [

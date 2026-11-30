@@ -13,7 +13,6 @@ const SERVICES: [string, string][] = [
 
 const SOCIAL: [string, string][] = [
   ['Instagram', 'https://www.instagram.com/dualsync.agency/'],
-  ['Behance', 'https://www.behance.net/muhammadhaseeb162'],
   ['LinkedIn', 'https://www.linkedin.com/company/dualsync-agency/'],
 ];
 
