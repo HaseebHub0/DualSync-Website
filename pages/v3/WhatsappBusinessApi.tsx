@@ -131,6 +131,8 @@ const WhatsappBusinessApi: React.FC = () => {
             >
               WhatsApp Business Platform pricing docs
             </a>
+            {' '}or our plain-language note on{' '}
+            <Link to="/journal/whatsapp-business-api-pricing" className="v3-inline-link">WhatsApp Business API pricing</Link>
             . Our fee is a fixed quote after a short call for setup, templates, webhooks and integration — separate from
             Meta’s usage.
           </p>

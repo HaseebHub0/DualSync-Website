@@ -109,9 +109,11 @@ const AiReceptionistPakistan: React.FC = () => {
                 Full product page:{' '}
                 <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>
                 {' · '}
-                <Link to="/journal/voice-agent-qualify-book-crm" className="v3-inline-link">qualify, book and CRM writeback</Link>
+                <Link to="/journal/ai-receptionist-what-to-look-for" className="v3-inline-link">buyer checklist</Link>
                 {' · '}
-                <Link to="/journal/ai-receptionist-retell-n8n" className="v3-inline-link">how we wire Retell and n8n</Link>
+                <Link to="/journal/ai-voice-agent-cost-models" className="v3-inline-link">cost models</Link>
+                {' · '}
+                <Link to="/journal/voice-agent-qualify-book-crm" className="v3-inline-link">qualify &amp; CRM</Link>
               </p>
             </div>
             <VoiceDemo agentId={DEMO_AGENT} label="ai-receptionist-pakistan-demo" />

@@ -703,6 +703,30 @@ const META: Record<string, [string, string]> = {
     'How AI Voice Agents Qualify, Book and Write to CRM | DualSync',
     'The call flow DualSync builds on Retell AI: qualify, book, hand off when needed, and log every detail to systems you own.',
   ],
+  '/journal/flutter-vs-react-native-field-apps': [
+    'Flutter vs React Native for Field Sales Apps | DualSync',
+    'When DualSync picks React Native or Flutter for offline order bookers — and when a ready-made field app is enough.',
+  ],
+  '/journal/whatsapp-chatbot-lead-generation': [
+    'WhatsApp AI Chatbot Lead Generation How-To | DualSync',
+    'Official Cloud API, approved FAQs, lead capture and human handoff for small shops. Meta rates stay separate from the build fee.',
+  ],
+  '/journal/ai-voice-agent-cost-models': [
+    'AI Voice Agent Cost Models Explained | DualSync',
+    'Setup, monthly allowance, overage, integrations and DIY platform fees — what goes into a DualSync quote after a short call.',
+  ],
+  '/journal/whatsapp-business-api-pricing': [
+    'WhatsApp Business API Pricing: Meta vs Build Fee | DualSync',
+    'Meta’s Cloud API conversation rates versus DualSync’s fixed quote for templates, webhooks and integrations.',
+  ],
+  '/journal/ai-receptionist-what-to-look-for': [
+    'AI Receptionist Checklist for Small Business | DualSync',
+    'What to look for in a voice receptionist — booking rules, handoff, CRM writeback, accounts in your name — not a fake best-of list.',
+  ],
+  '/journal/no-code-vs-custom-development': [
+    'No-Code vs Custom Development for SaaS MVPs | DualSync',
+    'When no-code is enough, when DualSync builds custom multi-tenant SaaS, and how ownership differs.',
+  ],
   '/journal/multi-tenant-saas-architecture': [
     'Multi-Tenant SaaS: Tenancy, Roles and Billing | DualSync',
     'What DualSync puts in a SaaS MVP from week one: tenant isolation, roles, and billing-ready foundations. You own the code.',

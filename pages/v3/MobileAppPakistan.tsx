@@ -89,7 +89,8 @@ const MobileAppPakistan: React.FC = () => {
               <p className="v3-cell-p">
                 Client-generated IDs and server unique indexes so retries never duplicate an order. Engineering notes:{' '}
                 <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>
-                . Framework choice is secondary to offline sync — see the FAQ on React Native vs Flutter below.
+                . Framework choice:{' '}
+                <Link to="/journal/flutter-vs-react-native-field-apps" className="v3-inline-link">Flutter vs React Native for field apps</Link>.
               </p>
             </div>
           </div>
