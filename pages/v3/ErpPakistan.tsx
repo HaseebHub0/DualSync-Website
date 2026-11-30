@@ -100,8 +100,16 @@ const ErpPakistan: React.FC = () => {
           <div className="sx-label">Pakistan ERP landscape</div>
           <h2 className="sx-h2">Local ERP products, Odoo, SAP — or <Em>custom development.</Em></h2>
           <p className="v3-prose">
-            Search for “best ERP software in Pakistan” and you will see subscription products, Odoo and ERPNext partners, SAP Business One and Dynamics 365 Business Central implementers, and custom ERP development companies.
+            Search for “best ERP software in Pakistan” and you will see subscription products,{' '}
+            <a className="v3-inline-link" href="https://www.odoo.com/" target="_blank" rel="noopener noreferrer">Odoo</a>
+            {' '}and ERPNext partners,{' '}
+            <a className="v3-inline-link" href="https://www.sap.com/products/erp/business-one.html" target="_blank" rel="noopener noreferrer">SAP Business One</a>
+            {' '}and Dynamics 365 Business Central implementers, and custom ERP development companies.
             DualSync sits in the last group: we build custom ERP software Pakistan manufacturers actually run, including the offline field layer those product lists often treat as an add-on.
+            Read more on{' '}
+            <Link to="/services" className="v3-inline-link">our services</Link>
+            {' '}and{' '}
+            <Link to="/projects" className="v3-inline-link">work in production</Link>.
           </p>
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-cell-white">
@@ -359,7 +367,19 @@ const ErpPakistan: React.FC = () => {
           <div>
             <div className="sx-label">Questions from Pakistani companies</div>
             <h2 className="sx-h2" id="pk-faq-h">Before you <Em>call us.</Em></h2>
-            <p className="v3-faq-lead">Anything else? <Link to="/contact">Ask us directly</Link>. A founder replies within one business day. Wondering what it costs? Read the <Link to="/erp-software-price-pakistan">ERP price guide</Link>, or see the <Link to="/order-booker-app">order booker app</Link>.</p>
+            <p className="v3-faq-lead">
+              People also ask about price ranges, FBR, Tally/QuickBooks migration and custom vs SAP or Odoo — answered below.
+              Still unsure? <Link to="/contact">Ask us directly</Link> or message{' '}
+              <Link to="/about">the DualSync team</Link>. A founder replies within one business day.
+              Cost details:{' '}
+              <Link to="/erp-software-price-pakistan">ERP price guide</Link>
+              {' · '}
+              <Link to="/order-booker-app">order booker app</Link>
+              {' · '}
+              <Link to="/pafood-case-study">case study</Link>
+              {' · '}
+              <Link to="/journal">journal</Link>.
+            </p>
           </div>
           <div className="v3-faq">
             {PK_FAQ.map(({ q, a }, i) => (
