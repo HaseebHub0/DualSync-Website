@@ -1472,17 +1472,24 @@ main:focus { outline: none; }
   .ds-hero-ctas > a { flex: none; max-width: none; width: 100%; justify-content: center; }
 }
 
-/* Icon-only WhatsApp on small phones so the label does not cover the sticky bar. */
+/* Icon-only WhatsApp on small phones so the label does not cover the sticky bar.
+   The 767px rule switches this control to a left-aligned pill; put the icon back in the center. */
 @media screen and (max-width: 479px) {
   .v3-wa-toggle-label { display: none; }
   .v3-wa-toggle {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
     padding: 0;
     border-radius: 50%;
     gap: 0;
+    display: grid;
+    place-items: center;
+    line-height: 0;
   }
-  .v3-sticky-cta { padding-right: 76px; }
+  .v3-wa-toggle svg { display: block; margin: 0; }
+  .v3-sticky-cta { padding-right: 80px; }
 }
 
 @media screen and (max-width: 860px) {
