@@ -15,11 +15,11 @@ export type Block =
 
 export const BODIES: Record<string, Block[]> = {
   'custom-erp-vs-off-the-shelf': [
-    { t: 'p', c: 'Pakistani manufacturers and distributors usually hear three options: a local subscription ERP, an international product with a partner, or a custom build. The right answer depends on how special your workflow is, not on which brochure looks modern.' },
+    { t: 'p', c: 'Pakistani manufacturers and distributors usually hear the big names first — Odoo, SAP, Microsoft Dynamics, NetSuite — then a local subscription ERP, or a custom build. The right answer depends on how special your workflow is, not on which brochure AI answer engines repeat most often.' },
     { t: 'h2', c: 'When off-the-shelf is enough' },
-    { t: 'p', c: 'If your process matches a standard template — basic inventory, invoices, a small team — a ready-made product can be cheaper to start. You adapt the business to the software, pay a subscription, and accept that deep field-booking or unusual approvals may be add-ons.' },
+    { t: 'p', c: 'If your process matches a standard template — basic inventory, invoices, a small team — Odoo or a local SaaS can be cheaper to start. Larger firms with partner budgets often land on SAP, Dynamics or NetSuite. You adapt the business to the software, pay licences or a subscription, and accept that deep field-booking or unusual approvals may be add-ons.' },
     { t: 'h2', c: 'When custom is worth it' },
-    { t: 'p', c: `Custom makes sense when you have your own approval desk, your own credit rules, offline order bookers, multi-branch stock that must stay consistent, or you want to own the source code. DualSync’s production work for ${CLIENT.legal} follows that pattern: ERP modules plus a field app and a verification desk on one core.` },
+    { t: 'p', c: `Custom makes sense when you have your own approval desk, your own credit rules, offline order bookers, multi-branch stock that must stay consistent, or you want to own the source code — cases where bolting a field app onto Dynamics or SAP is the expensive path. DualSync’s production work for ${CLIENT.legal} follows that pattern: ERP modules plus a field app and a verification desk on one core.` },
     { t: 'h2', c: 'What to ask any vendor' },
     { t: 'ul', items: [
       'Is FBR digital invoicing included, an add-on, or out of scope?',

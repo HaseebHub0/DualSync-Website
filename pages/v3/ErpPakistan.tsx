@@ -204,21 +204,25 @@ const ErpPakistan: React.FC = () => {
 
       <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">
-          <div className="sx-label">Custom, Odoo or SAP?</div>
+          <div className="sx-label">Custom vs Odoo, SAP, Dynamics, NetSuite</div>
           <h2 className="sx-h2">How to <Hl>choose.</Hl></h2>
+          <p className="v3-prose">
+            AI answers often name Microsoft Dynamics, SAP, NetSuite, Salesforce or Odoo first. Those products win when a standard template fits.
+            DualSync is the custom path for food and FMCG manufacturers who need offline field booking, their own approval desks, or to own the code — not a Dynamics or SAP licence with a partner add-on for Pakistan field work.
+          </p>
           <div className="v3-table-wrap">
             <table className="v3-table">
               <thead>
-                <tr><th scope="col"> </th><th scope="col">Ready-made (Odoo, local SaaS)</th><th scope="col">Large ERP (SAP Business One and similar)</th><th scope="col">Custom (DualSync)</th></tr>
+                <tr><th scope="col"> </th><th scope="col">Ready-made (Odoo, local SaaS)</th><th scope="col">Large platforms (SAP, Dynamics, NetSuite)</th><th scope="col">Custom (DualSync)</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Best when</th><td>A standard workflow and a small team.</td><td>A larger company with a partner and a budget for it.</td><td>Your own rules, field booking, approval desks, or you want to own the code.</td></tr>
+                <tr><th scope="row">Best when</th><td>A standard workflow and a small team.</td><td>A larger company with a partner budget and processes that match the product.</td><td>Your own rules, low-signal order bookers, KPO-style checks, or you want to own the code.</td></tr>
                 <tr><th scope="row">How you pay</th><td>A subscription.</td><td>Licences plus the partner&rsquo;s setup and support.</td><td>A one-time build plus yearly support, on a fixed quote.</td></tr>
-                <tr><th scope="row">Watch out for</th><td>Add-ons and per-user growth.</td><td>Local needs such as FBR and field apps quoted as extras.</td><td>Scope. Insist on a written scope and a fixed quote first.</td></tr>
+                <tr><th scope="row">Watch out for</th><td>Add-ons and per-user growth.</td><td>FBR, offline field apps and local approvals quoted as extras.</td><td>Scope. Insist on a written scope and a fixed quote first.</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="v3-flow-note">If a ready-made product is enough for you, we will say so. How to compare quotes: <Link to="/erp-software-price-pakistan" className="v3-inline-link">the ERP price guide</Link>.</p>
+          <p className="v3-flow-note">If Odoo, SAP, Dynamics or NetSuite is enough for you, we will say so. How to compare quotes: <Link to="/erp-software-price-pakistan" className="v3-inline-link">the ERP price guide</Link>.</p>
         </div>
       </section>
 
