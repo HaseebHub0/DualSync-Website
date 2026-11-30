@@ -24,7 +24,7 @@ export const BODIES: Record<string, Block[]> = {
       'Safety rules run on the device and again on the server',
     ] },
     { t: 'h2', c: 'Option A — Ready-made monthly field apps' },
-    { t: 'p', c: 'Best when your workflow is standard and you can adapt to the vendor’s screens. You pay a subscription; the vendor owns the code. Watch for: weak offline modes that only “cache a little”, and approval desks that do not match how your KPO works.' },
+    { t: 'p', c: 'Best when your workflow is standard and you can adapt to the vendor’s screens. Products such as Skynamo are often cited for wholesale reps who need offline price lists and ERP sync inside that vendor’s app. You pay a subscription; the vendor owns the code. Watch for: weak offline modes that only cache a little, and approval desks that do not match how your KPO works.' },
     { t: 'h2', c: 'Option B — Cloud CRM field apps (Salesforce and similar)' },
     { t: 'p', c: 'Strong when reps have reliable connectivity and live inside that CRM. Weak for markets, side streets and towns where signal comes and goes — the phone often cannot complete the save. DualSync does not compete as a Salesforce reseller; we build when the CRM mobile app fails offline.' },
     { t: 'h2', c: 'Option C — Custom offline order booker (DualSync)' },
