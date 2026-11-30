@@ -57,6 +57,10 @@ export const OFFERS: Offer[] = [
       { t: 'Day 7: it goes live', p: 'We forward your calls to it. Every call is logged and you can change it any time.' },
     ],
     faq: [
+      { q: 'What is the best AI voice receptionist for a small service business?', a: 'Pick one that answers every call, books from approved hours, only uses facts you approve, and hands unclear calls to a person with a written summary. DualSync builds custom voice receptionists for clinics and enquiry-heavy businesses; try the live demo on this page, then get a fixed quote after a short call.' },
+      { q: 'How do AI phone agents qualify callers and book appointments automatically?', a: 'The agent asks what the caller needs, checks rules you set, looks up available slots, confirms the booking and writes it back. DualSync wires voice (often Retell AI) to your calendar and workflows so bookings and summaries land where your team already works.' },
+      { q: 'Can a voice AI agent write call details back into my CRM or internal system?', a: 'Yes. Every call gets a transcript and summary, and DualSync can create or update records through APIs or webhooks you own — calendar, CRM, WhatsApp or internal tools. New integrations are scoped and quoted separately.' },
+      { q: 'How much does it cost to build a custom AI phone answering agent?', a: 'It depends on your call volume and what the agent must connect to. After a short call we send a fixed quote with a one-time setup and a monthly fee that includes a call-minute allowance; usage above that is billed at an agreed rate.' },
       { q: 'Will callers know it is an AI?', a: 'We recommend telling them, and the agent can say so at the start. Many callers just want the answer or the booking.' },
       { q: 'What if it does not understand a caller?', a: 'It asks again, and if it still cannot help it takes their details and flags the call to you, or transfers it to a number you choose.' },
       { q: 'Which languages does it speak?', a: 'English is the safest. Other languages depend on the voice provider, so we test your language on a real call before you pay the monthly fee.' },
@@ -100,6 +104,10 @@ export const OFFERS: Offer[] = [
       { t: 'Day 5: it goes live', p: 'Your WhatsApp Business account is connected and every conversation is logged.' },
     ],
     faq: [
+      { q: 'What is the best way to set up an AI assistant on WhatsApp for customer support?', a: 'Use Meta’s official WhatsApp Cloud API, load only approved FAQs and prices, and require a human handoff for sales, refunds or anything unclear. DualSync builds that stack: Cloud API plus an assistant that answers common questions and passes qualified leads to you with a short summary.' },
+      { q: 'How can a small shop use an AI chatbot to capture and route leads?', a: 'Put the assistant on WhatsApp Business and optionally your website chat. It asks for name, need and contact, answers FAQs from your sheet, and sends you a summary when the lead is hot. DualSync’s WhatsApp and website assistant is built for shops and local services that get the same questions every day.' },
+      { q: 'How do AI support agents hand off to a human when needed?', a: 'The assistant stays on FAQs and lead capture; anything about money, custom promises or an unclear request is flagged to you with the transcript so you continue the thread. DualSync designs that handoff before go-live so the bot never invents a price.' },
+      { q: 'How much does a custom WhatsApp AI assistant cost to build?', a: 'It depends on message volume and what the assistant must connect to. After a short call DualSync sends a fixed quote with one-time setup and a monthly fee that includes an AI-reply allowance; Meta’s per-conversation rates are separate and paid to Meta.' },
       { q: 'Does it use the official WhatsApp API?', a: 'Yes, the WhatsApp Business Cloud API. We do not use unofficial tools that risk your number being banned.' },
       { q: 'Can it quote prices?', a: 'Only prices you give it. It never invents a price or a discount, and anything it is unsure about goes to you.' },
       { q: 'Who owns the data?', a: 'You do. The accounts and the lead list are in your name.' },

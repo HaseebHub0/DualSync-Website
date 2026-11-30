@@ -23,7 +23,14 @@ console.error = (msg, ...rest) => {
   origError(msg, ...rest);
 };
 
-const { render, ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, POSTS, SERVICES, CLIENT, SHOW_CLIENT_NAME } = await import(pathToFileURL(ssrEntry).href);
+const {
+  render, ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ,
+  POSTS, SERVICES, AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ, OFFERS, CLIENT, SHOW_CLIENT_NAME,
+} = await import(pathToFileURL(ssrEntry).href);
+
+const voiceOfferFaq = OFFERS.find((o) => o.slug === 'ai-voice-agent')?.faq ?? RECEPTIONIST_FAQ;
+const waOfferFaq = OFFERS.find((o) => o.slug === 'whatsapp-automation')?.faq ?? [];
+const faqBlock = (items) => items.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n');
 let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 // Remove stale twitter:site if a build ever reintroduces it (X handle 404s).
@@ -177,7 +184,47 @@ ${CLIENT.llmsPakistan}
 
 Details: ${SITE}/erp-software-pakistan
 
-${PK_FAQ.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
+${faqBlock(PK_FAQ)}
+
+## ERP pricing (no list prices)
+
+DualSync does not publish a price list. Compare quotes over three years with the calculator at ${SITE}/erp-software-price-pakistan.
+
+${faqBlock(PRICE_FAQ)}
+
+## Field sales and order booking
+
+${CLIENT.llmsWorkSales} ${SITE}/pafood-case-study
+
+${faqBlock(ORDER_FAQ)}
+
+## Voice AI receptionist
+
+Custom AI phone receptionists for clinics and enquiry-heavy businesses. Live demo (labelled, not client work): ${SITE}/ai-voice-agent and ${SITE}/ai-receptionist-pakistan.
+
+${faqBlock(voiceOfferFaq.slice(0, 5))}
+
+## Custom SaaS MVP
+
+Founder-led multi-tenant SaaS and MVP builds. Page: ${SITE}/saas-mvp-development
+
+${faqBlock(SAAS_FAQ.slice(0, 5))}
+
+## Mobile and field apps
+
+Offline-first React Native and Flutter apps. Page: ${SITE}/mobile-app-development-pakistan
+
+${faqBlock(MOBILE_FAQ.slice(0, 3))}
+
+## WhatsApp AI assistants
+
+AI assistants on WhatsApp Business and website chat: ${SITE}/whatsapp-automation. Transactional Cloud API templates and webhooks: ${SITE}/whatsapp-business-api-pakistan.
+
+${faqBlock(waOfferFaq.slice(0, 4))}
+
+## AI agents and human handoff
+
+${faqBlock(AI_AGENTS_FAQ.slice(0, 3))}
 
 ## Services
 
@@ -210,7 +257,7 @@ Django, React, React Native, Flutter, PostgreSQL, Node.js, Docker, n8n, Retell A
 
 ## Frequently asked questions
 
-${FAQ.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
+${faqBlock(FAQ)}
 
 ## Journal
 
