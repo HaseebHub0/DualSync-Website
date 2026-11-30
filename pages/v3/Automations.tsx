@@ -11,6 +11,8 @@ import { seoProps } from '../../data/seo';
 import { AI_AGENTS_FAQ } from '../../data/serviceFaqs';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
 
 /**
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
@@ -234,6 +236,12 @@ const Automations: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox note="n8n, WhatsApp and CRM accounts stay in your name. DualSync builds the workflows." />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -241,6 +249,7 @@ const Automations: React.FC = () => {
           <div className="sx-label sx-label-ink">n8n · Claude · WhatsApp Cloud API · Retell</div>
           <h2 className="sx-cta-title">Which job should <Em>run itself first?</Em></h2>
           <p className="sx-cta-p">Tell us the task your team repeats every day. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI agents CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

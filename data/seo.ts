@@ -583,6 +583,19 @@ const STATIC: Seo[] = [
     description: 'Two questions and your email. A founder replies within one business day.',
     schema: [webPage('/contact', 'Contact', 'Two questions and your email. A founder replies within one business day.', 'ContactPage'), crumbs([['Contact', '/contact']])],
   },
+  {
+    path: '/leak-check',
+    title: 'Sales Leak Check for Distributors | DualSync',
+    description: 'Five questions on orders, stock, routes and cash. See where sales may be leaking — then get a free check on WhatsApp.',
+    schema: [
+      webPage(
+        '/leak-check',
+        'Sales Leak Check',
+        'Five questions on orders, stock, routes and cash. See where sales may be leaking — then get a free check on WhatsApp.',
+      ),
+      crumbs([['Sales Leak Check', '/leak-check']]),
+    ],
+  },
 ];
 
 export const POST_SEO: Seo[] = POSTS.map((p) => ({
@@ -633,6 +646,10 @@ const META: Record<string, [string, string]> = {
   '/contact': [
     'Contact DualSync: a founder replies within one business day',
     'Tell us what is breaking: two questions and your email. A founder replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
+  ],
+  '/leak-check': [
+    'Sales Leak Check for Distributors | DualSync',
+    'Five questions on orders, stock, routes and cash. See where sales may be leaking — then get a free check on WhatsApp.',
   ],
   '/erp-software-pakistan': [
     'Custom ERP Software Pakistan | DualSync Rawalpindi',

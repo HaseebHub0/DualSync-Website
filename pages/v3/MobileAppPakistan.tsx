@@ -11,6 +11,8 @@ import { MOBILE_FAQ } from '../../data/serviceFaqs';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Mobile app development ke baare mein baat karni hai')}`;
@@ -155,6 +157,12 @@ const MobileAppPakistan: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox urdu />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -162,6 +170,7 @@ const MobileAppPakistan: React.FC = () => {
           <div className="sx-label sx-label-ink">Mobile · Rawalpindi · worldwide</div>
           <h2 className="sx-cta-title">Tell us where your team <Em>loses signal.</Em></h2>
           <p className="sx-cta-p">A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'Mobile CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

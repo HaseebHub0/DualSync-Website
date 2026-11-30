@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import FounderFaces from '../../components/v3/FounderFaces';
+import Week0Offer from '../../components/v3/Week0Offer';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
@@ -64,6 +66,7 @@ const Contact: React.FC = () => {
           <div>
             <div className="sx-ph-label">Contact</div>
             <h1 className="sx-ph-title sx-contact-title">Two questions and <span className="sx-green">your email.</span></h1>
+            <FounderFaces className="v3-faces-contact" />
             <div className="sx-promise">
               <div className="sx-promise-row"><span className="sx-pulse" />A founder reads this, not a chatbot</div>
               <div className="sx-promise-row"><span className="sx-promise-k">Reply within</span>1 business day</div>
@@ -109,6 +112,13 @@ const Contact: React.FC = () => {
               </div>
             )}
           </div>
+        </div>
+      </section>
+      <section className="v3-sec v3-sec-paper" id="week-0" aria-labelledby="week0-contact-h">
+        <div className="sx-wrap">
+          <div className="sx-label">Or book Week 0</div>
+          <h2 className="sx-h2" id="week0-contact-h">Free founder call — <span className="v3-em">Pakistan on WhatsApp, abroad on calendar.</span></h2>
+          <Week0Offer />
         </div>
       </section>
       <Footer />

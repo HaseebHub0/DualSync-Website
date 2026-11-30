@@ -8,6 +8,9 @@ import { Hl, Em, Note } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
+import Week0Offer from '../../components/v3/Week0Offer';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/services"]). */
 const Services: React.FC = () => {
@@ -165,6 +168,13 @@ const Services: React.FC = () => {
           </div>
         </div>
       </section>
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox />
+          <Week0Offer className="v3-week0-spaced" />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -172,6 +182,7 @@ const Services: React.FC = () => {
           <div className="sx-label sx-label-ink">Not sure which one?</div>
           <h2 className="sx-cta-title">Tell us <Em>the problem.</Em></h2>
           <p className="sx-cta-p">We will tell you which of these it needs, or talk you out of building anything at all.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <Link to="/contact" className="sx-btn-ink">Start a project<span className="sx-btn-dot-g">→</span></Link>
         </div>
       </section>

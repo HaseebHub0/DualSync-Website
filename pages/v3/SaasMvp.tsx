@@ -10,6 +10,8 @@ import { seoProps } from '../../data/seo';
 import { SAAS_FAQ } from '../../data/serviceFaqs';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('SaaS MVP development ke baare mein baat karni hai')}`;
@@ -152,6 +154,12 @@ const SaasMvp: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox note="Repo, database and cloud accounts in your name from day one." />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -159,6 +167,7 @@ const SaasMvp: React.FC = () => {
           <div className="sx-label sx-label-ink">SaaS · MVP · DualSync</div>
           <h2 className="sx-cta-title">What should the first users <Em>actually click?</Em></h2>
           <p className="sx-cta-p">Tell us the workflow. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'SaaS CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

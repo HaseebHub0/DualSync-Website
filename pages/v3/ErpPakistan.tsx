@@ -8,6 +8,8 @@ import { useSEO } from '../../hooks/useSEO';
 import { PK_FAQ, seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
 
 /**
  * /erp-software-pakistan — the page that answers "who builds custom ERP and
@@ -390,6 +392,12 @@ const ErpPakistan: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox urdu />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -397,6 +405,7 @@ const ErpPakistan: React.FC = () => {
           <div className="sx-label sx-label-ink">Rawalpindi, working across Pakistan and worldwide</div>
           <h2 className="sx-cta-title">Tell us <Em>what’s breaking.</Em></h2>
           <p className="sx-cta-p">Two questions and your email. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <Link to="/contact" className="sx-btn-ink">Start a project<span className="sx-btn-dot-g" /></Link>
         </div>
       </section>

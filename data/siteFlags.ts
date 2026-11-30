@@ -4,6 +4,9 @@
  */
 export const SHOW_CLIENT_NAME = true;
 
+/** Flip when a real 60s founders intro video URL is set in MeetFounders. */
+export const SHOW_FOUNDER_VIDEO = false;
+
 /** Copy that depends on whether the legal client name may be published. */
 export const CLIENT = SHOW_CLIENT_NAME
   ? {

@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Home from './pages/v3/Home';
 import { track } from './lib/analytics';
 import WhatsAppChat from './components/v3/WhatsAppChat';
+import LeakPopup from './components/v3/LeakPopup';
 
 const Services = React.lazy(() => import('./pages/v3/Services'));
 const Projects = React.lazy(() => import('./pages/v3/Projects'));
@@ -24,6 +25,7 @@ const AiReceptionistPakistan = React.lazy(() => import('./pages/v3/AiReceptionis
 const MobileAppPakistan = React.lazy(() => import('./pages/v3/MobileAppPakistan'));
 const SaasMvp = React.lazy(() => import('./pages/v3/SaasMvp'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
+const LeakCheck = React.lazy(() => import('./pages/v3/LeakCheck'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
 const NotFound = React.lazy(() => import('./pages/v3/NotFound'));
@@ -72,6 +74,7 @@ const App: React.FC = () => (
           <Route path="/mobile-app-development-pakistan" element={<MobileAppPakistan />} />
           <Route path="/saas-mvp-development" element={<SaasMvp />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/leak-check" element={<LeakCheck />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/admin" element={<AdminRoute />} />
@@ -88,6 +91,7 @@ const App: React.FC = () => (
     </main>
     {/* Client-only (renders null until mounted), so hydration is unaffected. */}
     <WhatsAppChat />
+    <LeakPopup />
   </BrowserRouter>
 );
 

@@ -10,6 +10,9 @@ import { useSEO } from '../../hooks/useSEO';
 import { RECEPTIONIST_FAQ, seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
+import UsageCostCalc from '../../components/v3/UsageCostCalc';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('AI receptionist ke baare mein baat karni hai')}`;
@@ -123,6 +126,12 @@ const AiReceptionistPakistan: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
+          <YouOwnBox note="Retell and phone accounts stay in your name. DualSync builds the agent and booking rules." />
+          <div className="v3-usage-block" id="usage-calc">
+            <div className="sx-label">Usage sketch</div>
+            <h3 className="v3-usage-h">Provider rates from <Em>your</Em> bill — we invent none.</h3>
+            <UsageCostCalc kind="voice" />
+          </div>
           <div className="sx-label">Questions</div>
           <h2 className="sx-h2">Before you <Em>book a call.</Em></h2>
           <FaqList items={RECEPTIONIST_FAQ} />
@@ -136,6 +145,7 @@ const AiReceptionistPakistan: React.FC = () => {
           <div className="sx-label sx-label-ink">AI receptionist · Pakistan</div>
           <h2 className="sx-cta-title">Never miss another <Em>enquiry call.</Em></h2>
           <p className="sx-cta-p">Message us on WhatsApp. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI receptionist CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

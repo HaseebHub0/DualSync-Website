@@ -10,6 +10,10 @@ import { ORDER_FAQ, seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
+import Week0Offer from '../../components/v3/Week0Offer';
 
 /**
  * /order-booker-app: the landing page for field-sales / order booking, and the
@@ -84,6 +88,39 @@ const OrderBooker: React.FC = () => {
         <div className="sx-wrap sx-split">
           <div className="sx-label">The problem</div>
           <h2 className="sx-statement">Orders on <Hl>paper and WhatsApp photos.</Hl> Head office re-types every one, chases the missing ones, and cannot see where the bookers are or how close they are to target.</h2>
+          <p className="v3-urdu">
+            Pehle orders kaagaz aur WhatsApp photos par aate thay — office har line dubara type karti thi.
+            Ab booker phone par order book karta hai; signal na ho to bhi save ho jata hai, aur office ko live dikhta hai.
+            Koi percentage claim nahi — sirf ye farq.
+          </p>
+        </div>
+      </section>
+
+      <BeforeAfterOrders />
+
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox urdu />
+        </div>
+      </section>
+
+      <section className="v3-sec v3-leak-ob" aria-labelledby="leak-ob-h">
+        <div className="sx-wrap">
+          <div className="sx-label">Sales Leak Check</div>
+          <h2 className="sx-h2" id="leak-ob-h">Find your leaks in <Em>about a minute.</Em></h2>
+          <p className="v3-prose">
+            Five questions on orders, stock, routes and cash. You get a plain label — Low leak, Some leaks, or High leak — and the top fixes. No email required.
+          </p>
+          <div className="v3-offer-cta">
+            <Link
+              to="/leak-check"
+              className="sx-btn-ink"
+              onClick={() => track('cta_click', 'Order booker: Leak Check CTA')}
+            >
+              Take the Sales Leak Check
+              <span className="sx-btn-dot-g" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -242,6 +279,12 @@ const OrderBooker: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <Week0Offer />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -249,6 +292,7 @@ const OrderBooker: React.FC = () => {
           <div className="sx-label sx-label-ink">Order booker app</div>
           <h2 className="sx-cta-title">Tell us how orders reach you <Em>today.</Em></h2>
           <p className="sx-cta-p">Send one WhatsApp message. We will tell you honestly whether a custom app is worth it for you.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <Cta where="bottom" />
         </div>
       </section>

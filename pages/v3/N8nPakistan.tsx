@@ -9,6 +9,8 @@ import { useSEO } from '../../hooks/useSEO';
 import { N8N_FAQ, seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('n8n automation ke baare mein baat karni hai')}`;
@@ -159,6 +161,12 @@ const N8nPakistan: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox note="Self-hosted n8n on your AWS or Hetzner. Workflows and credentials stay yours." />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -166,6 +174,7 @@ const N8nPakistan: React.FC = () => {
           <div className="sx-label sx-label-ink">n8n · Pakistan</div>
           <h2 className="sx-cta-title">Which job should <Em>run itself first?</Em></h2>
           <p className="sx-cta-p">Tell us the task your team repeats every day. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'n8n Pakistan CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

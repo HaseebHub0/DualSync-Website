@@ -9,6 +9,9 @@ import { PRICE_FAQ, seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import FounderFaces from '../../components/v3/FounderFaces';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import Week0Offer from '../../components/v3/Week0Offer';
 
 /**
  * /erp-software-price-pakistan: a cost guide with no invented prices.
@@ -86,6 +89,17 @@ const ErpPrice: React.FC = () => {
         <div className="sx-wrap sx-split">
           <div className="sx-label">The short answer</div>
           <h2 className="sx-statement">There is <Hl>no single price.</Hl> A subscription ERP is charged monthly, a custom ERP is a one-time build plus yearly support, and an international ERP adds a partner’s setup. Users, modules, a field app, FBR invoicing and support decide the total.</h2>
+          <p className="v3-urdu">
+            Pakistan mein ERP ka ek fixed rate nahi hota — users, modules, field app aur FBR se quote badalta hai.
+            Hum week one mein scope likh kar fixed quote dete hain; list price invent nahi karte.
+            Neeche calculator mein aap apni quotes daal kar teen saal ka farq dekh sakte ho.
+          </p>
+        </div>
+      </section>
+
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <YouOwnBox urdu note="Custom ERP path: code aur data aap ke. Hosting aap ke account mein — hum chala sakte hain." />
         </div>
       </section>
 
@@ -202,6 +216,12 @@ const ErpPrice: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <Week0Offer />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -209,6 +229,7 @@ const ErpPrice: React.FC = () => {
           <div className="sx-label sx-label-ink">ERP cost</div>
           <h2 className="sx-cta-title">Send your current process, <Em>get a fixed quote.</Em></h2>
           <p className="sx-cta-p">A written scope and a fixed quote, in week one, before any build starts.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'ERP price WhatsApp')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

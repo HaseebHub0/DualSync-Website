@@ -6,6 +6,8 @@ import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Em } from '../../components/v3/Type';
 import FaqList from '../../components/v3/FaqList';
+import Week0Offer from '../../components/v3/Week0Offer';
+import FounderFaces from '../../components/v3/FounderFaces';
 import { useSEO } from '../../hooks/useSEO';
 import { FAQ, seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
@@ -41,6 +43,9 @@ const Process: React.FC = () => {
               <div className="sx-pp-get-l">You get</div>
               <div className="sx-pp-get-v">A written problem statement</div>
             </div>
+          </div>
+          <div className="v3-week0-process sx-reveal" id="week-0-process">
+            <Week0Offer />
           </div>
           <div className="sx-pp sx-reveal">
             <div className="sx-pp-n">02</div>
@@ -133,8 +138,10 @@ const Process: React.FC = () => {
         <div className="sx-cta-inner">
           <div className="sx-label sx-label-ink">Phase one</div>
           <h2 className="sx-cta-title">is a <Em>conversation.</Em></h2>
-          <p className="sx-cta-p">Book the 45-minute call. It is free, and you keep the problem statement either way.</p>
-          <Link to="/contact" className="sx-btn-ink">Book the call<span className="sx-btn-dot-g">→</span></Link>
+          <p className="sx-cta-p">Book the free Week 0 call. You keep the problem statement either way.</p>
+          <FounderFaces className="v3-faces-on-ink" />
+          <a href="#week-0-process" className="sx-btn-ink">Book Week 0<span className="sx-btn-dot-g" /></a>
+          <Link to="/contact" className="v3-inline-link v3-cta-alt">or use the contact form</Link>
         </div>
       </section>
       <Footer />

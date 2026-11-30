@@ -147,10 +147,11 @@ const WhatsAppChat: React.FC = () => {
         className="v3-wa-toggle"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        aria-label={open ? 'Close WhatsApp chat' : 'Chat with us on WhatsApp'}
+        aria-label={open ? 'Close WhatsApp chat' : 'Chat on WhatsApp'}
         onClick={() => setOpen((o) => !o)}
       >
         <WaIcon />
+        <span className="v3-wa-toggle-label">Chat on WhatsApp</span>
       </button>
     </div>
   );

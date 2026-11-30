@@ -7,8 +7,13 @@ import { useSEO } from '../../hooks/useSEO';
 import { HOME_FAQ, seoProps } from '../../data/seo';
 import FaqList from '../../components/v3/FaqList';
 import LiveDemos from '../../components/v3/LiveDemos';
+import MeetFounders from '../../components/v3/MeetFounders';
+import Week0Offer from '../../components/v3/Week0Offer';
+import FounderFaces from '../../components/v3/FounderFaces';
+import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { track } from '../../lib/analytics';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/"]). */
 const Home: React.FC = () => {
@@ -43,23 +48,21 @@ const Home: React.FC = () => {
           <p className="ds-hero-sub">DualSync is a founder-led studio that builds systems businesses actually run on — locally and worldwide. You talk to the people writing the code.</p>
           <div className="ds-hero-ctas">
             <Link to="/projects" className="ds-btn-glass">See the work</Link>
-            <Link to="/contact" className="ds-btn-green">Book a call</Link>
+            <a href="#week-0" className="ds-btn-green">Free Week 0 call</a>
           </div>
+          <ul className="v3-promise-pills" aria-label="Our promises">
+            <li>Fixed quote in week 1</li>
+            <li>Working build every Friday</li>
+            <li>You own the code</li>
+          </ul>
         </div>
         <div className="ds-arc">
           {/* Desktop: the track is display:contents, so the cards sit in the 3D arc as before.
               Phones: the track scrolls as a strip; the aria-hidden copy makes the loop seamless. */}
           <div className="v3-arc-track">
-            <div className="ds-card ds-c1">
-              <div className="ds-card-label">Orders today · example</div>
-              <div className="ds-card-big">1,284</div>
-              <div className="ds-bars">
-                <div className="ds-bar ds-b1" />
-                <div className="ds-bar ds-b2" />
-                <div className="ds-bar ds-b3" />
-                <div className="ds-bar ds-b4" />
-                <div className="ds-bar ds-b5 ds-bar-on" />
-              </div>
+            <div className="ds-card ds-c1 ds-card-ba">
+              <div className="ds-card-label">Orders · before → after</div>
+              <BeforeAfterOrders compact />
             </div>
             <div className="ds-card ds-card-dark ds-c2">
               <div className="ds-card-label ds-on-dark">Voice AI</div>
@@ -95,16 +98,9 @@ const Home: React.FC = () => {
               <div className="ds-card-text">Flutter · Postgres · n8n</div>
             </div>
             <div className="v3-arc-copy" aria-hidden="true">
-              <div className="ds-card v3-arc-dup ds-c1">
-                <div className="ds-card-label">Orders today · example</div>
-                <div className="ds-card-big">1,284</div>
-                <div className="ds-bars">
-                  <div className="ds-bar ds-b1" />
-                  <div className="ds-bar ds-b2" />
-                  <div className="ds-bar ds-b3" />
-                  <div className="ds-bar ds-b4" />
-                  <div className="ds-bar ds-b5 ds-bar-on" />
-                </div>
+              <div className="ds-card v3-arc-dup ds-c1 ds-card-ba">
+                <div className="ds-card-label">Orders · before → after</div>
+                <BeforeAfterOrders compact />
               </div>
               <div className="ds-card v3-arc-dup ds-card-dark ds-c2">
                 <div className="ds-card-label ds-on-dark">Voice AI</div>
@@ -230,6 +226,32 @@ const Home: React.FC = () => {
           </Link>
         </div>
       </section>
+      <BeforeAfterOrders />
+      <section className="v3-sec" id="week-0" aria-labelledby="week0-home-h">
+        <div className="sx-wrap">
+          <div className="sx-label">Start here</div>
+          <h2 className="ds-h2" id="week0-home-h">Free Week 0 — <Em>no pitch deck required.</Em></h2>
+          <Week0Offer />
+        </div>
+      </section>
+      <section className="ds-sec v3-leak-home" aria-labelledby="leak-home-h">
+        <div className="ds-sec-head">
+          <div>
+            <div className="ds-eyebrow">For distributors</div>
+            <h2 className="ds-h2" id="leak-home-h">Where are your orders <Em>leaking?</Em></h2>
+            <p className="v3-leak-home-p">
+              Five questions on how orders, stock, routes and cash move today. About a minute — then a plain-English reading, no fake percentages.
+            </p>
+          </div>
+          <Link
+            to="/leak-check"
+            className="ds-btn-green"
+            onClick={() => track('cta_click', 'Home: Leak Check CTA')}
+          >
+            Take the Leak Check
+          </Link>
+        </div>
+      </section>
       <section className="ds-sec" id="live-demos">
         <div className="ds-sec-head">
           <div>
@@ -240,6 +262,7 @@ const Home: React.FC = () => {
         </div>
         <LiveDemos />
       </section>
+      <MeetFounders />
       <section className="ds-sec">
         <div className="ds-sec-head">
           <div>
@@ -321,6 +344,7 @@ const Home: React.FC = () => {
           <div className="ds-cloud ds-cloud-c" />
           <h2 className="ds-cta-title">Let's build the system <Em>your business runs on.</Em></h2>
           <p className="ds-cta-sub">Tell us what's breaking. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-dark" />
           <Link to="/contact" className="ds-btn-green">Start a project</Link>
         </div>
       </section>

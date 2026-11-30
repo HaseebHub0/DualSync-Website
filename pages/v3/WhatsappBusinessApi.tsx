@@ -9,6 +9,9 @@ import { useSEO } from '../../hooks/useSEO';
 import { WA_API_FAQ, seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
+import UsageCostCalc from '../../components/v3/UsageCostCalc';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('WhatsApp Business API ke baare mein baat karni hai')}`;
@@ -136,6 +139,12 @@ const WhatsappBusinessApi: React.FC = () => {
             . Our fee is a fixed quote after a short call for setup, templates, webhooks and integration — separate from
             Meta’s usage.
           </p>
+          <YouOwnBox note="Meta Business and WhatsApp accounts stay in your name. DualSync builds templates, webhooks and hooks." />
+          <div className="v3-usage-block" id="usage-calc">
+            <div className="sx-label">Usage sketch</div>
+            <h3 className="v3-usage-h">Meta rates from <Em>their</Em> docs — you type them in.</h3>
+            <UsageCostCalc kind="whatsapp" />
+          </div>
         </div>
       </section>
 
@@ -154,6 +163,7 @@ const WhatsappBusinessApi: React.FC = () => {
           <div className="sx-label sx-label-ink">WhatsApp Business API</div>
           <h2 className="sx-cta-title">Ready for official <Em>order updates?</Em></h2>
           <p className="sx-cta-p">Tell us how orders reach customers today. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'WhatsApp Business API CTA')}>
             WhatsApp par baat karein<span className="sx-btn-dot-g" />
           </a>

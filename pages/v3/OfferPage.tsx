@@ -11,6 +11,10 @@ import { offerFor, WA_NUMBER, type Offer } from '../../data/offers';
 import { track } from '../../lib/analytics';
 import LiveChat from '../../components/v3/LiveChat';
 import VoiceDemo from '../../components/v3/VoiceDemo';
+import YouOwnBox from '../../components/v3/YouOwnBox';
+import FounderFaces from '../../components/v3/FounderFaces';
+import UsageCostCalc from '../../components/v3/UsageCostCalc';
+import Week0Offer from '../../components/v3/Week0Offer';
 
 /**
  * Landing page for one productised offer. Content and prices come from
@@ -118,6 +122,18 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
             </div>
           </div>
           <p className="v3-flow-note">Not included: {o.extras.join('. ')}. No contract: cancel the monthly plan any time.</p>
+          <YouOwnBox
+            note={
+              path === '/ai-voice-agent'
+                ? 'Retell and phone accounts stay in your name. DualSync builds the agent and workflows.'
+                : 'Meta Business and WhatsApp accounts stay in your name. DualSync builds the assistant and hooks.'
+            }
+          />
+          <div className="v3-usage-block" id="usage-calc">
+            <div className="sx-label">Usage sketch</div>
+            <h3 className="v3-usage-h">Estimate with <Em>your</Em> rates — not ours.</h3>
+            <UsageCostCalc kind={path === '/ai-voice-agent' ? 'voice' : 'whatsapp'} />
+          </div>
           <a href={wa} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', `Offer quote: ${o.slug}`)}>
             Get a quote on WhatsApp<span className="sx-btn-dot-g" />
           </a>
@@ -160,6 +176,12 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
         </div>
       </section>
 
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <Week0Offer />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
@@ -167,6 +189,7 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
           <div className="sx-label sx-label-ink">{o.name}</div>
           <h2 className="sx-cta-title">Want to see it <Em>working first?</Em></h2>
           <p className="sx-cta-p">Message us on WhatsApp and we will show you a live demo. A founder replies within one business day.</p>
+          <FounderFaces className="v3-faces-on-ink" />
           <a href={wa} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', `Offer WhatsApp bottom: ${o.slug}`)}>
             Message us on WhatsApp<span className="sx-btn-dot-g" />
           </a>
