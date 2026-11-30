@@ -310,10 +310,10 @@ const STATIC: Seo[] = [
   },
   {
     path: '/erp-software-pakistan',
-    title: 'Custom ERP Software in Pakistan | DualSync',
-    description: 'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.',
+    title: 'Custom ERP Software Pakistan | DualSync Rawalpindi',
+    description: 'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance, FBR-ready scoping and offline field apps. You own the code.',
     schema: [
-      webPage('/erp-software-pakistan', 'Custom ERP software in Pakistan', 'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.'),
+      webPage('/erp-software-pakistan', 'Custom ERP software Pakistan', 'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance and offline field apps. You own the code.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -620,8 +620,8 @@ const META: Record<string, [string, string]> = {
     'Tell us what is breaking: two questions and your email. A founder replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
   ],
   '/erp-software-pakistan': [
-    'Custom ERP Software in Pakistan | DualSync',
-    'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.'
+    'Custom ERP Software Pakistan | DualSync Rawalpindi',
+    'Custom ERP development in Pakistan for manufacturing and distribution: inventory, production, sales, finance, FBR-ready scoping and offline field apps. You own the code.'
   ],
   '/order-booker-app': [
     'Order Booker App for FMCG Distributors in Pakistan | DualSync',
