@@ -21,6 +21,8 @@ const ErpPrice = React.lazy(() => import('./pages/v3/ErpPrice'));
 const WhatsappBusinessApi = React.lazy(() => import('./pages/v3/WhatsappBusinessApi'));
 const N8nPakistan = React.lazy(() => import('./pages/v3/N8nPakistan'));
 const AiReceptionistPakistan = React.lazy(() => import('./pages/v3/AiReceptionistPakistan'));
+const MobileAppPakistan = React.lazy(() => import('./pages/v3/MobileAppPakistan'));
+const SaasMvp = React.lazy(() => import('./pages/v3/SaasMvp'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
@@ -67,6 +69,8 @@ const App: React.FC = () => (
           <Route path="/whatsapp-business-api-pakistan" element={<WhatsappBusinessApi />} />
           <Route path="/n8n-automation-pakistan" element={<N8nPakistan />} />
           <Route path="/ai-receptionist-pakistan" element={<AiReceptionistPakistan />} />
+          <Route path="/mobile-app-development-pakistan" element={<MobileAppPakistan />} />
+          <Route path="/saas-mvp-development" element={<SaasMvp />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

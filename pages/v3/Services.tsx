@@ -75,6 +75,7 @@ const Services: React.FC = () => {
               <div>
                 <h2 className="sx-svc-title">Custom SaaS</h2>
                 <p className="sx-svc-desc">Products you can sell: multi-tenant, billing-ready and fast from the first customer.</p>
+                <Link to="/saas-mvp-development" className="v3-inline-link">SaaS MVP development</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">Dashboards and admin panels</li>
@@ -105,6 +106,8 @@ const Services: React.FC = () => {
                 <h2 className="sx-svc-title">Web &amp; mobile</h2>
                 <p className="sx-svc-desc">Field apps that work without signal and web front ends that load before your client blinks.</p>
                 <Link to="/order-booker-app" className="v3-inline-link">Order booker app</Link>
+                {' · '}
+                <Link to="/mobile-app-development-pakistan" className="v3-inline-link">Mobile app development</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">Offline-first mobile apps</li>

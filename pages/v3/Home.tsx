@@ -28,10 +28,10 @@ const Home: React.FC = () => {
           </Link>
           <nav className="ds-nav-links" aria-label="Main">
             <Link to="/services" className="ds-nav-link">Services</Link>
+            <Link to="/erp-software-pakistan" className="ds-nav-link">ERP</Link>
+            <Link to="/ai-automations" className="ds-nav-link">AI agents</Link>
             <Link to="/projects" className="ds-nav-link">Work</Link>
-            <Link to="/ai-automations" className="ds-nav-link">AI demos</Link>
             <Link to="/process" className="ds-nav-link">Process</Link>
-            <Link to="/about" className="ds-nav-link">Team</Link>
             <Link to="/journal" className="ds-nav-link">Journal</Link>
           </nav>
           <Link to="/contact" className="ds-btn-green ds-btn-sm">Start a project</Link>
@@ -39,8 +39,8 @@ const Home: React.FC = () => {
         </header>
         <div className="ds-hero-inner">
           <div className="ds-badge"><div className="ds-dot" />Founder-led · Zero handoffs</div>
-          <h1 className="ds-hero-title">Software that runs your business <span className="ds-hero-soft">while you sleep.</span></h1>
-          <p className="ds-hero-sub">AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.</p>
+          <h1 className="ds-hero-title">Custom ERP, AI agents and SaaS from <span className="ds-hero-soft">Rawalpindi, Pakistan.</span></h1>
+          <p className="ds-hero-sub">DualSync is a founder-led studio that builds systems businesses actually run on — locally and worldwide. You talk to the people writing the code.</p>
           <div className="ds-hero-ctas">
             <Link to="/projects" className="ds-btn-glass">See the work</Link>
             <Link to="/contact" className="ds-btn-green">Book a call</Link>
@@ -210,7 +210,7 @@ const Home: React.FC = () => {
             <div className="ds-svc-desc">Phone agents that answer every call, qualify, book and write it all back to your systems.</div>
             <div className="ds-svc-arrow">→</div>
           </Link>
-          <Link to="/services" className="ds-svc">
+          <Link to="/saas-mvp-development" className="ds-svc">
             <div className="ds-svc-n">03</div>
             <div className="ds-svc-name">Custom SaaS</div>
             <div className="ds-svc-desc">Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.</div>
@@ -222,7 +222,7 @@ const Home: React.FC = () => {
             <div className="ds-svc-desc">Inventory, production, sales and finance in one system your whole team actually uses.</div>
             <div className="ds-svc-arrow">→</div>
           </Link>
-          <Link to="/order-booker-app" className="ds-svc">
+          <Link to="/mobile-app-development-pakistan" className="ds-svc">
             <div className="ds-svc-n">05</div>
             <div className="ds-svc-name">Mobile apps</div>
             <div className="ds-svc-desc">React Native and Flutter apps that work offline and sync when the signal comes back.</div>

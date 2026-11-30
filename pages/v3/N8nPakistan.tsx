@@ -96,6 +96,36 @@ const N8nPakistan: React.FC = () => {
 
       <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">
+          <div className="sx-label">Problem vs solution</div>
+          <h2 className="sx-h2">Templates stall; <Hl>your API is the real work.</Hl></h2>
+          <p className="v3-prose">
+            Buying a template is fine when the workflow is standard. Pakistani distributors, clinics and SaaS teams usually
+            need WhatsApp Cloud API hooks, ERP webhooks, approval steps and self-hosted credentials. DualSync designs those
+            paths in n8n so you are not stuck re-entering data between apps.
+          </p>
+          <p className="v3-prose">
+            We are not claiming an official n8n Expert Partner badge. We are a Rawalpindi studio that self-hosts n8n,
+            writes custom nodes when templates stop, and keeps a human in the loop for customer-facing messages. Compare
+            with our live pipeline demos on the{' '}
+            <Link to="/ai-automations" className="v3-inline-link">AI agents page</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">Tech stack</div>
+          <h2 className="sx-h2">n8n plus the systems it <Em>must talk to.</Em></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Self-hosted n8n</div><p className="v3-cell-p">AWS or Hetzner, your credentials, documented backups.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Claude / LLM steps</div><p className="v3-cell-p">Drafting and scoring inside workflows, with approval before send.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">WhatsApp · ERP · CRM</div><p className="v3-cell-p">Official Cloud API, custom ERP hooks, webhooks you can read in the run log.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
           <div className="sx-label">How we work</div>
           <h2 className="sx-h2">One workflow first, <Hl>then the next.</Hl></h2>
           <div className="v3-bento">
@@ -120,6 +150,12 @@ const N8nPakistan: React.FC = () => {
           <div className="sx-label">Questions</div>
           <h2 className="sx-h2">Before you <Em>hire an n8n expert.</Em></h2>
           <FaqList items={N8N_FAQ} />
+          <p className="v3-flow-note">
+            Related reading:{' '}
+            <Link to="/journal/ai-agent-human-in-the-loop" className="v3-inline-link">when an agent should ask a human</Link>
+            {' · '}
+            <Link to="/journal/whatsapp-cloud-api-order-updates" className="v3-inline-link">WhatsApp Cloud API order updates</Link>.
+          </p>
         </div>
       </section>
 

@@ -14,6 +14,50 @@ export type Block =
   | { t: 'quote'; c: string };
 
 export const BODIES: Record<string, Block[]> = {
+  'custom-erp-vs-off-the-shelf': [
+    { t: 'p', c: 'Pakistani manufacturers and distributors usually hear three options: a local subscription ERP, an international product with a partner, or a custom build. The right answer depends on how special your workflow is, not on which brochure looks modern.' },
+    { t: 'h2', c: 'When off-the-shelf is enough' },
+    { t: 'p', c: 'If your process matches a standard template — basic inventory, invoices, a small team — a ready-made product can be cheaper to start. You adapt the business to the software, pay a subscription, and accept that deep field-booking or unusual approvals may be add-ons.' },
+    { t: 'h2', c: 'When custom is worth it' },
+    { t: 'p', c: `Custom makes sense when you have your own approval desk, your own credit rules, offline order bookers, multi-branch stock that must stay consistent, or you want to own the source code. DualSync’s production work for ${CLIENT.legal} follows that pattern: ERP modules plus a field app and a verification desk on one core.` },
+    { t: 'h2', c: 'What to ask any vendor' },
+    { t: 'ul', items: [
+      'Is FBR digital invoicing included, an add-on, or out of scope?',
+      'Who owns the code and the database if we leave?',
+      'Can the field app work with weak signal?',
+      'Do we get a fixed quote after a written scope, before build?',
+    ] },
+    { t: 'p', c: 'DualSync’s view is written on the custom ERP and price guide pages. If a ready-made product is enough for you, we will say so rather than sell a build.' },
+    { t: 'h2', c: 'Where to go next' },
+    { t: 'p', c: 'Read Custom ERP software in Pakistan for what we build, and the ERP price guide for how to compare quotes over three years without guessing competitor list prices.' },
+  ],
+  'ai-agents-for-customer-support': [
+    { t: 'p', c: 'Support teams want speed. Customers want correct answers. An AI agent that invents a price or a refund policy destroys both. DualSync designs support agents around what may run alone and what must wait for a person.' },
+    { t: 'h2', c: 'What the agent may do alone' },
+    { t: 'p', c: 'Opening hours, delivery areas, approved FAQs, and collecting name and need. Those steps are cheap to reverse and easy to ground in text you control.' },
+    { t: 'h2', c: 'What must stay human' },
+    { t: 'ul', items: [
+      'Refunds, discounts and any promise about money',
+      'Angry or abusive conversations',
+      'Questions outside the approved knowledge',
+      'Anything that would change an order after payment',
+    ] },
+    { t: 'h2', c: 'Handover with context' },
+    { t: 'p', c: 'When the agent stops, the person who takes over should see the transcript, the score, and the customer details in one place — the same pattern DualSync uses on its own lead pipeline and on WhatsApp assistants. See also the human-in-the-loop journal note and the AI agents service page.' },
+    { t: 'h2', c: 'Tools' },
+    { t: 'p', c: 'We commonly wire Claude or similar models inside n8n, with WhatsApp Cloud API or website chat on the front. Phone support uses Retell AI with the same approval rules.' },
+  ],
+  'n8n-vs-make-for-smbs': [
+    { t: 'p', c: 'Small businesses comparing automation tools usually ask “which is easier?” The better question is whether you need to own the runtime and talk to awkward APIs.' },
+    { t: 'h2', c: 'When a simpler hosted tool wins' },
+    { t: 'p', c: 'If you only sync a form to a spreadsheet and send a Slack ping, a hosted maker tool can be enough. Low volume, no custom code, no self-hosting.' },
+    { t: 'h2', c: 'When DualSync chooses n8n' },
+    { t: 'p', c: 'We self-host n8n on AWS or Hetzner when the client needs WhatsApp Cloud API templates and webhooks, ERP hooks, custom Code nodes, and a human approval step that is visible in the run history. Credentials stay on infrastructure they control.' },
+    { t: 'h2', c: 'Make is not “wrong”' },
+    { t: 'p', c: 'DualSync is not anti-Make. We are honest about geography and stack: for the Pakistani distribution and clinic workflows we see, n8n’s self-hosted model and custom nodes usually fit better. If a light Make scenario is enough, we will say so.' },
+    { t: 'h2', c: 'Next steps' },
+    { t: 'p', c: 'See the n8n automation in Pakistan page for how an engagement starts, and the AI agents page for the three workflows DualSync runs on its own pipeline.' },
+  ],
   "offline-first-field-app-no-signal": [
     {
       "t": "p",

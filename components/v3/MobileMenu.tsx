@@ -3,10 +3,10 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 
 export const NAV_LINKS: [string, string][] = [
   ['/services', 'Services'],
+  ['/erp-software-pakistan', 'ERP'],
+  ['/ai-automations', 'AI agents'],
   ['/projects', 'Work'],
-  ['/ai-automations', 'AI demos'],
   ['/process', 'Process'],
-  ['/about', 'Team'],
   ['/journal', 'Journal'],
 ];
 

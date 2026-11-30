@@ -3,19 +3,22 @@ import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import LiveDemos from '../../components/v3/LiveDemos';
+import FaqList from '../../components/v3/FaqList';
 import Icon from '../../components/v3/Icon';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
+import { AI_AGENTS_FAQ } from '../../data/serviceFaqs';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { track } from '../../lib/analytics';
 
 /**
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
- * the real workflows DualSync built for its own lead pipeline
- * (n8n-local/workflows in the DualSync workspace). Keep them in step.
+ * the real workflows DualSync built for its own lead pipeline.
  */
+const WA = 'https://wa.me/923107951063?text=' + encodeURIComponent('AI agents ke baare mein baat karni hai');
 const OPENING =
-  'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds AI agents and n8n automations for lead triage, WhatsApp updates and back-office work — with a human in the loop where it matters. See live demos below, or message us on WhatsApp or through /contact; a founder replies within one business day.';
+  'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds custom AI agents for lead triage, WhatsApp updates, phone reception and back-office work — with a human in the loop where it matters. Try the live demos below, or message us on WhatsApp; a founder replies within one business day.';
 
 type FlowStep = { k: string; t: string; ai?: boolean };
 const FLOWS: { name: string; what: string; steps: FlowStep[] }[] = [
@@ -77,13 +80,25 @@ const Automations: React.FC = () => {
         <div className="sx-ph-ring sx-ph-ring-a" />
         <div className="sx-ph-ring sx-ph-ring-b" />
         <div className="sx-ph-inner">
-          <div className="sx-ph-label">AI agents and n8n automation</div>
-          <h1 className="sx-ph-title">The busywork runs itself. <span className="sx-green">People stay in charge.</span></h1>
+          <div className="sx-ph-label">Custom AI agent development · Pakistan</div>
+          <h1 className="sx-ph-title">Custom AI agent development for businesses in <span className="sx-green">Pakistan and worldwide.</span></h1>
           <p className="sx-ph-lead">{OPENING}</p>
-          <p className="sx-ph-lead" style={{ marginTop: 12 }}>
-            Here are the three we built for our own sales pipeline. For a deeper n8n page, see{' '}
-            <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n automation in Pakistan</Link>.
-          </p>
+          <div className="v3-offer-cta">
+            <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI agents WA')}>
+              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            </a>
+            <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n automation in Pakistan</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sx-paper">
+        <div className="sx-wrap sx-split">
+          <div className="sx-label">Problem vs solution</div>
+          <h2 className="sx-statement">
+            Teams drown in the same ten messages every day. DualSync builds agents that <Hl>draft, sort and route</Hl>,
+            and stop for a person before anything customer-facing or money-moving goes out.
+          </h2>
         </div>
       </section>
 
@@ -155,6 +170,20 @@ const Automations: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
+          <div className="sx-label">Tech stack and models</div>
+          <h2 className="sx-h2">What we use to build <Hl>agents you can audit.</Hl></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Claude and other LLMs</div><p className="v3-cell-p">Drafting and classification with models you can swap; prompts and tools stay in your workflows.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">n8n</div><p className="v3-cell-p">Self-hosted orchestration on AWS or Hetzner. <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n agency page</Link>.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Retell AI</div><p className="v3-cell-p">Phone receptionists that book and log calls. <Link to="/ai-voice-agent" className="v3-inline-link">Voice AI</Link>.</p></div>
+            <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">WhatsApp Cloud API</div><p className="v3-cell-p">Official Meta API for order updates and assistants. <Link to="/whatsapp-business-api-pakistan" className="v3-inline-link">API page</Link>.</p></div>
+            <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Python · Node · PostgreSQL</div><p className="v3-cell-p">When the agent must write to your ERP or CRM, we use the same data discipline as our production systems.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
           <div className="sx-label">How we build them</div>
           <h2 className="sx-h2">Four rules for <Em>automation you can trust.</Em></h2>
           <div className="v3-bento">
@@ -183,14 +212,36 @@ const Automations: React.FC = () => {
         </div>
       </section>
 
+      <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">Process</div>
+          <h2 className="sx-h2">Discovery → build → <Hl>hand over.</Hl></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Week 1</div><p className="v3-cell-p">Map the job, the systems, and what the agent may never invent. Scope and fixed quote.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Build</div><p className="v3-cell-p">A working workflow you can try, with logs and a clear human handoff.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Run</div><p className="v3-cell-p">Monitor, small changes, then the next repeated task. <Link to="/process" className="v3-inline-link">Full process</Link>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
+          <div className="sx-label">Questions</div>
+          <h2 className="sx-h2">Before you <Em>hire an AI agent team.</Em></h2>
+          <FaqList items={AI_AGENTS_FAQ} />
+        </div>
+      </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
         <div className="sx-cta-inner">
-          <div className="sx-label sx-label-ink">n8n · Claude · WhatsApp Cloud API</div>
+          <div className="sx-label sx-label-ink">n8n · Claude · WhatsApp Cloud API · Retell</div>
           <h2 className="sx-cta-title">Which job should <Em>run itself first?</Em></h2>
           <p className="sx-cta-p">Tell us the task your team repeats every day. A founder replies within one business day.</p>
-          <Link to="/contact" className="sx-btn-ink">Start a project<span className="sx-btn-dot-g" /></Link>
+          <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI agents CTA')}>
+            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+          </a>
         </div>
       </section>
       <Footer />

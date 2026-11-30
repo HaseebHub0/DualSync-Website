@@ -184,6 +184,24 @@ const ErpPakistan: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
+          <div className="sx-label">Tech stack</div>
+          <h2 className="sx-h2">What a DualSync ERP is <Em>built on.</Em></h2>
+          <div className="v3-bento">
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Django · Python</div><p className="v3-cell-p">Manufacturing and finance modules with clear permissions.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">React · PostgreSQL</div><p className="v3-cell-p">Admin UIs and schemas that keep history instead of overwriting it.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">React Native · n8n</div><p className="v3-cell-p">Offline field apps and automations for WhatsApp and digests.</p></div>
+          </div>
+          <p className="v3-flow-note">
+            Cost drivers without invented price lists:{' '}
+            <Link to="/erp-software-price-pakistan" className="v3-inline-link">ERP software price in Pakistan</Link>
+            {' · '}
+            <Link to="/journal/custom-erp-vs-off-the-shelf" className="v3-inline-link">Custom ERP vs off-the-shelf</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
+        <div className="sx-wrap">
           <div className="sx-label">Custom, Odoo or SAP?</div>
           <h2 className="sx-h2">How to <Hl>choose.</Hl></h2>
           <div className="v3-table-wrap">
@@ -202,7 +220,7 @@ const ErpPakistan: React.FC = () => {
         </div>
       </section>
 
-      <section className="v3-sec v3-sec-paper">
+      <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">How a project runs</div>
           <h2 className="sx-h2">A fixed quote <Em>before we build.</Em></h2>

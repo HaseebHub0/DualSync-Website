@@ -3,7 +3,13 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon';
 import { CLIENT } from '../../data/siteFlags';
 
-const SERVICES = ['AI agents', 'Voice AI', 'Custom SaaS', 'ERP & enterprise', 'Mobile apps'];
+const SERVICES: [string, string][] = [
+  ['AI agents', '/ai-automations'],
+  ['Voice AI', '/ai-voice-agent'],
+  ['Custom SaaS', '/saas-mvp-development'],
+  ['ERP & enterprise', '/erp-software-pakistan'],
+  ['Mobile apps', '/mobile-app-development-pakistan'],
+];
 
 const SOCIAL: [string, string][] = [
   ['Instagram', 'https://www.instagram.com/dualsync.agency/'],
@@ -33,8 +39,8 @@ const Footer: React.FC = () => (
       <nav className="v3-foot-cols" aria-label="Footer">
         <div>
           <div className="v3-foot-h">Services</div>
-          {SERVICES.map((s) => (
-            <Link key={s} to="/services">{s}</Link>
+          {SERVICES.map(([label, path]) => (
+            <Link key={path} to={path}>{label}</Link>
           ))}
         </div>
         <div>
@@ -44,6 +50,8 @@ const Footer: React.FC = () => (
           <Link to="/erp-software-pakistan">ERP software in Pakistan</Link>
           <Link to="/ai-automations">AI agents &amp; automation</Link>
           <Link to="/order-booker-app">Order booker app</Link>
+          <Link to="/mobile-app-development-pakistan">Mobile apps</Link>
+          <Link to="/saas-mvp-development">SaaS MVP</Link>
           <Link to="/erp-software-price-pakistan">ERP price guide</Link>
           <Link to="/ai-voice-agent">AI voice receptionist</Link>
           <Link to="/whatsapp-automation">WhatsApp AI assistant</Link>

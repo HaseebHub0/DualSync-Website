@@ -30,6 +30,36 @@ export const POST_AUTHORS = [
 
 export const POSTS: Post[] = [
   {
+    slug: 'custom-erp-vs-off-the-shelf',
+    title: 'Custom ERP vs off-the-shelf software in Pakistan',
+    description: 'When a ready-made ERP is enough, when a custom build is worth it, and what DualSync asks before quoting.',
+    category: 'ERP',
+    topic: 'Buy vs build',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'Choose a ready-made product when your workflow is standard and your team is small. Choose a custom ERP when you have your own approvals or field booking, need offline apps built in, or want to own the code. If a ready-made product is enough, DualSync will say so.',
+  },
+  {
+    slug: 'ai-agents-for-customer-support',
+    title: 'AI agents for customer support: what should stay human',
+    description: 'How DualSync designs support agents so they answer FAQs alone and hand over money, refunds and unclear cases with full context.',
+    category: 'AI agents',
+    topic: 'Support automation',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'Let an agent handle cheap, reversible questions from approved facts. Make it draft and wait for a person on refunds, prices it does not know, and angry customers. When it hands over, include the transcript and the customer details in one place.',
+  },
+  {
+    slug: 'n8n-vs-make-for-smbs',
+    title: 'n8n vs Make for small businesses: what DualSync chooses',
+    description: 'A practical comparison for SMBs that need WhatsApp and ERP hooks: when DualSync self-hosts n8n, and when a simpler tool is enough.',
+    category: 'Automation',
+    topic: 'n8n vs Make',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'Use a simpler hosted tool when the workflow is light and you never need custom code. Prefer self-hosted n8n when you need your own server, custom nodes, WhatsApp Cloud API and ERP webhooks, and a human approval step you can read in the run log.',
+  },
+  {
     "slug": "offline-first-field-app-no-signal",
     "title": SHOW_CLIENT_NAME ? 'How we made PaFood work with no signal' : 'How we made an offline field app work with no signal',
     "description": SHOW_CLIENT_NAME

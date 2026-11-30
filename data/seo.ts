@@ -9,6 +9,7 @@
 import { POSTS, POST_AUTHORS, getPost, type Post } from './journal';
 import { OFFERS } from './offers';
 import { CLIENT } from './siteFlags';
+import { AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ } from './serviceFaqs';
 
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -373,20 +374,71 @@ const STATIC: Seo[] = [
   },
   {
     path: '/ai-automations',
-    title: 'AI Agents and n8n Automation Services in Pakistan | DualSync',
+    title: 'Custom AI Agent Development in Pakistan | DualSync',
     description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.',
     schema: [
-      webPage('/ai-automations', 'AI agents and n8n automation', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'),
+      webPage('/ai-automations', 'Custom AI agent development', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'AI agents and n8n workflow automation',
+        name: 'Custom AI agent development',
         serviceType: 'AI agent development and business process automation',
         description: 'AI agents and n8n workflows for lead triage, WhatsApp order updates, AI phone receptionists, reporting and data entry, with human approval for anything that goes out.',
         provider: { '@id': ORG_ID },
         areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
       },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: AI_AGENTS_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
       crumbs([['AI agents and automation', '/ai-automations']]),
+    ],
+  },
+  {
+    path: '/mobile-app-development-pakistan',
+    title: 'Mobile App Development in Pakistan | DualSync',
+    description: 'Offline-first React Native and Flutter apps for field teams in Pakistan. DualSync builds order booker apps and store products. Founder reply in one day.',
+    schema: [
+      webPage('/mobile-app-development-pakistan', 'Mobile app development in Pakistan', 'Offline-first React Native and Flutter apps for field teams in Pakistan.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Mobile app development in Pakistan',
+        serviceType: 'Offline-first mobile and field sales app development',
+        description: 'React Native and Flutter apps with offline-first sync, ERP connections and Play Store delivery. Fixed quote after week one. Client owns the code.',
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: MOBILE_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['Mobile app development in Pakistan', '/mobile-app-development-pakistan']]),
+    ],
+  },
+  {
+    path: '/saas-mvp-development',
+    title: 'SaaS MVP Development Agency | DualSync',
+    description: 'Founder-led MVP and multi-tenant SaaS development from Rawalpindi. React, Django or Node, PostgreSQL. You own the code. Founder reply in one day.',
+    schema: [
+      webPage('/saas-mvp-development', 'SaaS MVP development', 'Founder-led MVP and multi-tenant SaaS development from Rawalpindi.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'SaaS MVP development',
+        serviceType: 'Custom SaaS and MVP software development',
+        description: 'Multi-tenant SaaS platforms and first product versions with roles, core workflows and optional billing. Fixed quote after week one. Client owns the code.',
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: SAAS_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['SaaS MVP development', '/saas-mvp-development']]),
     ],
   },
   {
@@ -571,8 +623,20 @@ const META: Record<string, [string, string]> = {
     'An AI assistant for your WhatsApp and website that answers questions and passes you the leads. Official Cloud API. Quote after a short call.',
   ],
   '/ai-automations': [
-    'AI Agents and n8n Automation Services in Pakistan | DualSync',
-    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'
+    'Custom AI Agent Development in Pakistan | DualSync',
+    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.',
+  ],
+  '/mobile-app-development-pakistan': [
+    'Mobile App Development in Pakistan | DualSync',
+    'Offline-first React Native and Flutter apps for field teams in Pakistan. DualSync builds order booker apps and store products. Founder reply in one day.',
+  ],
+  '/saas-mvp-development': [
+    'SaaS MVP Development Agency | DualSync',
+    'Founder-led MVP and multi-tenant SaaS development from Rawalpindi. React, Django or Node, PostgreSQL. You own the code. Founder reply in one day.',
+  ],
+  '/erp-software-price-pakistan': [
+    'ERP Software Price in Pakistan (2026) | DualSync',
+    'What affects ERP software prices in Pakistan: subscription vs custom, FBR invoicing, users and modules. A builder’s guide for FMCG distributors.',
   ],
   '/whatsapp-business-api-pakistan': [
     'WhatsApp Business API in Pakistan | DualSync',

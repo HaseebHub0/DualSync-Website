@@ -145,6 +145,8 @@ const keyPages = [
   '/n8n-automation-pakistan',
   '/ai-receptionist-pakistan',
   '/ai-automations',
+  '/mobile-app-development-pakistan',
+  '/saas-mvp-development',
   '/ai-voice-agent',
   '/whatsapp-automation',
   '/projects',

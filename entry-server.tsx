@@ -27,6 +27,8 @@ import ErpPrice from './pages/v3/ErpPrice';
 import WhatsappBusinessApi from './pages/v3/WhatsappBusinessApi';
 import N8nPakistan from './pages/v3/N8nPakistan';
 import AiReceptionistPakistan from './pages/v3/AiReceptionistPakistan';
+import MobileAppPakistan from './pages/v3/MobileAppPakistan';
+import SaasMvp from './pages/v3/SaasMvp';
 import NotFound from './pages/v3/NotFound';
 import { Privacy, Terms } from './pages/v3/Legal';
 import { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES } from './data/seo';
@@ -61,6 +63,8 @@ export function render(url: string): string {
           <Route path="/whatsapp-business-api-pakistan" element={<WhatsappBusinessApi />} />
           <Route path="/n8n-automation-pakistan" element={<N8nPakistan />} />
           <Route path="/ai-receptionist-pakistan" element={<AiReceptionistPakistan />} />
+          <Route path="/mobile-app-development-pakistan" element={<MobileAppPakistan />} />
+          <Route path="/saas-mvp-development" element={<SaasMvp />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
