@@ -192,6 +192,8 @@ const Automations: React.FC = () => {
               <div className="v3-cell-t">A person approves what goes out</div>
               <p className="v3-cell-p">Agents draft; people send. Anything that reaches a customer, or moves money, waits for a human.</p>
               <Link to="/journal/ai-agent-human-in-the-loop" className="v3-inline-link">Why we work this way</Link>
+              {' · '}
+              <Link to="/journal/ai-agents-for-customer-support" className="v3-inline-link">What stays human in support</Link>
             </div>
             <div className="v3-cell v3-c-6 v3-cell-white">
               <span className="v3-cell-ic"><Icon name="check" /></span>

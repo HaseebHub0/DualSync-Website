@@ -125,7 +125,7 @@ const WhatsappBusinessApi: React.FC = () => {
             by Meta — DualSync does not invent or republish figures. Check the official{' '}
             <a
               className="v3-inline-link"
-              href="https://developers.facebook.com/docs/whatsapp/pricing"
+              href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
               target="_blank"
               rel="noopener noreferrer"
             >

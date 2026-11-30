@@ -309,7 +309,7 @@ const Home: React.FC = () => {
             <div className="ds-eyebrow">FAQ</div>
             <h2 className="ds-h2" id="home-faq-h">Questions people <Em>ask first</Em></h2>
             <p className="v3-faq-lead">
-              Still unsure? <Link to="/contact">Ask us directly</Link> or message us on WhatsApp. A founder replies within one business day. How is the price decided? <Link to="/erp-software-price-pakistan">Read the ERP price guide</Link>.
+              Still unsure? <Link to="/contact">Ask us directly</Link> or message us on WhatsApp. A founder replies within one business day. How is the price decided? <Link to="/erp-software-price-pakistan">Read the ERP price guide</Link>. Deeper notes live in the <Link to="/journal">journal</Link> — start with <Link to="/journal/custom-erp-vs-off-the-shelf">custom ERP vs off-the-shelf</Link> or <Link to="/journal/ai-agents-for-customer-support">AI support agents</Link>.
             </p>
           </div>
           <FaqList items={HOME_FAQ} />

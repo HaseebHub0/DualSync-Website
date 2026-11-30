@@ -61,14 +61,24 @@ const Footer: React.FC = () => (
           <Link to="/process">How we work</Link>
         </div>
         <div>
+          <div className="v3-foot-h">Guides</div>
+          <Link to="/journal">All journal notes</Link>
+          <Link to="/journal/custom-erp-vs-off-the-shelf">Custom ERP vs off-the-shelf</Link>
+          <Link to="/journal/offline-first-field-app-no-signal">Offline field apps</Link>
+          <Link to="/journal/ai-agents-for-customer-support">AI support agents</Link>
+          <Link to="/journal/n8n-vs-make-for-smbs">n8n vs Make</Link>
+          <Link to="/journal/whatsapp-cloud-api-order-updates">WhatsApp Cloud API</Link>
+          <Link to="/journal/ai-receptionist-retell-n8n">AI receptionist build</Link>
+          <Link to="/journal/weekly-friday-builds">Friday builds</Link>
+        </div>
+        <div>
           <div className="v3-foot-h">Company</div>
           <Link to="/about">Team</Link>
           <Link to="/journal">Journal</Link>
           <Link to="/careers">Careers</Link>
           <Link to="/contact">Contact</Link>
-        </div>
-        <div>
-          <div className="v3-foot-h">Elsewhere</div>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
           {SOCIAL.map(([label, href]) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
           ))}

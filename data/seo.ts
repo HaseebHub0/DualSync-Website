@@ -444,9 +444,9 @@ const STATIC: Seo[] = [
   {
     path: '/whatsapp-business-api-pakistan',
     title: 'WhatsApp Business API in Pakistan | DualSync',
-    description: 'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta’s per-message rates apply; fixed quote for the build.',
+    description: 'DualSync implements Meta’s WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta rates apply; fixed quote for the build.',
     schema: [
-      webPage('/whatsapp-business-api-pakistan', 'WhatsApp Business API in Pakistan', 'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates.'),
+      webPage('/whatsapp-business-api-pakistan', 'WhatsApp Business API in Pakistan', 'DualSync implements Meta’s WhatsApp Cloud API in Pakistan: templates, webhooks and order updates.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
@@ -640,11 +640,11 @@ const META: Record<string, [string, string]> = {
   ],
   '/whatsapp-business-api-pakistan': [
     'WhatsApp Business API in Pakistan | DualSync',
-    'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta’s per-message rates apply; fixed quote for the build.',
+    'DualSync implements Meta’s WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta rates apply; fixed quote for the build.',
   ],
   '/n8n-automation-pakistan': [
     'n8n Automation Agency in Pakistan | DualSync',
-    'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, human in the loop. Founder reply within one business day.',
+    'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, with a human in the loop.',
   ],
   '/ai-receptionist-pakistan': [
     'AI Receptionist in Pakistan | DualSync',
@@ -668,7 +668,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/journal/offline-first-field-app-no-signal': [
     CLIENT.journalOfflineTitle,
-    'How the offline-first order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.',
+    'How an offline-first order app keeps visits, orders and payments safe on the phone when the network drops, then delivers each one exactly once.',
   ],
   '/journal/postgresql-schema-orders-routes-targets': [
     'PostgreSQL Schema for Orders, Routes and Targets | DualSync',
@@ -681,7 +681,19 @@ const META: Record<string, [string, string]> = {
   '/journal/whatsapp-cloud-api-order-updates': [
     'WhatsApp Order Updates on the Official Cloud API | DualSync',
     'Send order and delivery updates on WhatsApp the reliable way: Meta’s official Cloud API, approved templates, the 24-hour window and delivery webhooks.'
-  ]
+  ],
+  '/journal/custom-erp-vs-off-the-shelf': [
+    'Custom ERP vs Off-the-Shelf Software in Pakistan | DualSync',
+    'When a ready-made ERP is enough, when a custom build is worth it, and what DualSync asks before quoting.',
+  ],
+  '/journal/ai-agents-for-customer-support': [
+    'AI Agents for Customer Support: What Stays Human | DualSync',
+    'How DualSync designs support agents so they answer FAQs alone and hand over money, refunds and unclear cases with full context.',
+  ],
+  '/journal/n8n-vs-make-for-smbs': [
+    'n8n vs Make for Small Businesses | DualSync',
+    'A practical comparison for SMBs that need WhatsApp and ERP hooks: when DualSync self-hosts n8n, and when a simpler tool is enough.',
+  ],
 };
 
 export const ALL_SEO: Seo[] = [...STATIC, ...POST_SEO].map((s) =>

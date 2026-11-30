@@ -40,7 +40,10 @@ const Article: React.FC<{ slug: string }> = ({ slug }) => {
   const post = getPost(slug)!;
   useSEO(seoProps(`/journal/${post.slug}`));
   useV3Motion(root);
-  const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = [
+    ...POSTS.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 3);
 
   return (
     <div ref={root} className="sx-page">

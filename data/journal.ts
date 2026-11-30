@@ -63,8 +63,8 @@ export const POSTS: Post[] = [
     "slug": "offline-first-field-app-no-signal",
     "title": SHOW_CLIENT_NAME ? 'How we made PaFood work with no signal' : 'How we made an offline field app work with no signal',
     "description": SHOW_CLIENT_NAME
-      ? 'How the PaFood order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.'
-      : 'How the offline-first order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.',
+      ? 'How the PaFood order app keeps visits, orders and payments safe on the phone when the network drops, then delivers each one to the server exactly once.'
+      : 'How an offline-first order app keeps visits, orders and payments safe on the phone when the network drops, then delivers each one exactly once.',
     "category": "ERP",
     "topic": "Offline-first sync",
     "published": "2026-11-27",
@@ -84,7 +84,7 @@ export const POSTS: Post[] = [
   {
     "slug": "ai-receptionist-retell-n8n",
     "title": "Building a receptionist with Retell AI and n8n",
-    "description": "The architecture behind a phone receptionist that answers calls, books appointments and writes every call back to the business’s systems, using Retell AI for voice and n8n for the workflows.",
+    "description": "How we built a phone receptionist that answers calls, books appointments and logs every call, using Retell AI for voice and n8n webhooks for the logic.",
     "category": "Voice AI",
     "topic": "Voice + booking",
     "published": "2026-11-27",

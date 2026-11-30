@@ -59,7 +59,7 @@ const Process: React.FC = () => {
             <div>
               <div className="sx-pp-when">Every Friday</div>
               <h2 className="sx-pp-t">Build</h2>
-              <p className="sx-pp-p">Weekly builds on a live staging link you can click, test and show your team. You see progress, not status reports.</p>
+              <p className="sx-pp-p">Weekly builds on a live staging link you can click, test and show your team. You see progress, not status reports. Why we work this way: <Link to="/journal/weekly-friday-builds" className="v3-inline-link">a working build every Friday</Link>.</p>
             </div>
             <div className="sx-pp-get">
               <div className="sx-pp-get-l">You get</div>

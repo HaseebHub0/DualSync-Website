@@ -22,6 +22,9 @@ export default defineConfig(({ isSsrBuild }) => {
         // Hashed output gets its own folder so it can be cached immutably
         // without also freezing the unhashed media in public/assets.
         assetsDir: '_app',
+        minify: 'esbuild',
+        cssMinify: true,
+        sourcemap: false,
         rollupOptions: {
           output: {
             // Split long-lived vendor code from app code so a copy change does

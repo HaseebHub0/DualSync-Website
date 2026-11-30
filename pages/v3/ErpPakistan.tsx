@@ -195,7 +195,9 @@ const ErpPakistan: React.FC = () => {
             Cost drivers without invented price lists:{' '}
             <Link to="/erp-software-price-pakistan" className="v3-inline-link">ERP software price in Pakistan</Link>
             {' · '}
-            <Link to="/journal/custom-erp-vs-off-the-shelf" className="v3-inline-link">Custom ERP vs off-the-shelf</Link>.
+            <Link to="/journal/custom-erp-vs-off-the-shelf" className="v3-inline-link">Custom ERP vs off-the-shelf</Link>
+            {' · '}
+            <Link to="/journal/postgresql-schema-orders-routes-targets" className="v3-inline-link">orders, routes and targets schema</Link>.
           </p>
         </div>
       </section>

@@ -48,7 +48,7 @@ export const CLIENT = SHOW_CLIENT_NAME
       footerCaseStudy: 'PaFood case study',
       journalOfflineTitle: 'How We Made PaFood Work With No Signal | DualSync Journal',
       projectsMeta:
-        'Systems in production: Pakasian ERP and the PaFood sales system for Pak Asian Foods in Multan, plus HiTasky, FilingKeeper and our creative production work.',
+        'Systems in production: Pakasian ERP and PaFood for Pak Asian Foods in Multan, plus HiTasky, FilingKeeper and creative production work.',
       pkFaqWho:
         'DualSync, a founder-led software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025.',
       pkFaqBuilt:
@@ -114,7 +114,7 @@ export const CLIENT = SHOW_CLIENT_NAME
       footerCaseStudy: 'Sales system case study',
       journalOfflineTitle: 'How We Made an Offline Field App Work With No Signal | DualSync',
       projectsMeta:
-        'Systems in production: a manufacturing ERP and sales system for an FMCG manufacturer in Multan, plus HiTasky, FilingKeeper and our creative production work.',
+        'Systems in production: a manufacturing ERP and sales system for an FMCG manufacturer in Multan, plus HiTasky, FilingKeeper and creative work.',
       pkFaqWho:
         'DualSync, a founder-led software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at an FMCG manufacturer in Multan since 2025.',
       pkFaqBuilt:
