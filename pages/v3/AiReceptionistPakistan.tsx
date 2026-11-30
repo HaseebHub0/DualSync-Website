@@ -100,7 +100,11 @@ const AiReceptionistPakistan: React.FC = () => {
           </p>
           <div className="v3-demo-grid" style={{ marginTop: 28 }}>
             <div className="v3-demo-copy">
-              <p>Built with Retell AI for the voice layer and workflows that book and log. Schema and page copy both label this as a demo.</p>
+              <p>
+                DualSync builds this pattern on{' '}
+                <a className="v3-inline-link" href="https://www.retellai.com" target="_blank" rel="noopener noreferrer">Retell AI</a>
+                {' '}for the voice layer, then workflows that book and log. Retell runs the call; DualSync owns the agent design and integrations. Schema and page copy both label this as a demo.
+              </p>
               <p>
                 Full product page:{' '}
                 <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>

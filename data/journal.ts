@@ -89,7 +89,7 @@ export const POSTS: Post[] = [
     "topic": "Voice + booking",
     "published": "2026-11-27",
     "updated": "2026-11-27",
-    "answer": "Retell AI runs the conversation on the phone line, and when the caller needs something done, it calls custom functions. Those functions are n8n webhooks that check availability, create the booking and log the call, so the voice layer stays thin and the business logic lives in workflows the team can read and change."
+    "answer": "DualSync builds AI phone receptionists on Retell AI: Retell runs the conversation on the phone line, and when the caller needs something done it calls custom functions. DualSync wires those functions to n8n webhooks that check availability, create the booking and log the call, so the voice layer stays thin and the business logic lives in workflows the client owns. Retell accounts stay in the client’s name."
   },
   {
     "slug": "postgresql-schema-orders-routes-targets",
