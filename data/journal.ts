@@ -30,6 +30,36 @@ export const POST_AUTHORS = [
 
 export const POSTS: Post[] = [
   {
+    slug: 'voice-agent-qualify-book-crm',
+    title: 'How AI voice agents qualify leads, book appointments and write back to CRM',
+    description: 'The call flow DualSync builds on Retell AI: qualify, book, hand off when needed, and log every detail to systems you own.',
+    category: 'Voice AI',
+    topic: 'Qualify · book · CRM',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'A DualSync voice agent answers, asks a fixed qualifying checklist, books from live availability when rules allow, transfers unclear or urgent calls to a person, and writes the transcript and outcome to your calendar or CRM through APIs. Retell AI runs the phone conversation; DualSync owns the rules, n8n workflows and integrations. Accounts stay in your name.',
+  },
+  {
+    slug: 'multi-tenant-saas-architecture',
+    title: 'Multi-tenant SaaS architecture: tenancy, roles and billing',
+    description: 'What DualSync puts in a SaaS MVP from week one: tenant isolation, roles, and billing-ready foundations without inventing a price list.',
+    category: 'SaaS',
+    topic: 'Architecture',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'A multi-tenant SaaS needs separate data per customer, role-based access, and a clear place for plans or entitlements when you charge. DualSync designs tenancy and roles in the week-one scope, builds with React or similar front ends, Django or Node APIs, PostgreSQL and Docker, and only adds billing when the MVP needs paid seats. You own the code.',
+  },
+  {
+    slug: 'manufacturing-erp-cost-factors',
+    title: 'Manufacturing ERP cost in 2026: what actually drives the quote',
+    description: 'Cost drivers for a mid-sized manufacturer — users, modules, field apps, migration, FBR, support — without invented DualSync list prices.',
+    category: 'ERP',
+    topic: 'Cost drivers',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'There is no honest single price for a manufacturing ERP. Quotes turn on users, modules (inventory, production, sales, finance), whether you need an offline field app, data migration, FBR invoicing and yearly support. DualSync gives a fixed quote after a one-week scope; compare any vendor over three years with the calculator on our ERP price guide.',
+  },
+  {
     slug: 'custom-erp-vs-off-the-shelf',
     title: 'Custom ERP vs off-the-shelf software in Pakistan',
     description: 'When a ready-made ERP is enough, when a custom build is worth it, and what DualSync asks before quoting.',

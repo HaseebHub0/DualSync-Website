@@ -88,7 +88,8 @@ const MobileAppPakistan: React.FC = () => {
               <div className="v3-cell-t">Exactly-once sync</div>
               <p className="v3-cell-p">
                 Client-generated IDs and server unique indexes so retries never duplicate an order. Engineering notes:{' '}
-                <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>.
+                <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>
+                . Framework choice is secondary to offline sync — see the FAQ on React Native vs Flutter below.
               </p>
             </div>
           </div>

@@ -63,13 +63,13 @@ const Footer: React.FC = () => (
         <div>
           <div className="v3-foot-h">Guides</div>
           <Link to="/journal">All journal notes</Link>
+          <Link to="/journal/voice-agent-qualify-book-crm">Voice agents: qualify &amp; CRM</Link>
+          <Link to="/journal/multi-tenant-saas-architecture">Multi-tenant SaaS</Link>
+          <Link to="/journal/manufacturing-erp-cost-factors">ERP cost drivers</Link>
           <Link to="/journal/custom-erp-vs-off-the-shelf">Custom ERP vs off-the-shelf</Link>
           <Link to="/journal/offline-first-field-app-no-signal">Offline field apps</Link>
           <Link to="/journal/ai-agents-for-customer-support">AI support agents</Link>
-          <Link to="/journal/n8n-vs-make-for-smbs">n8n vs Make</Link>
-          <Link to="/journal/whatsapp-cloud-api-order-updates">WhatsApp Cloud API</Link>
-          <Link to="/journal/ai-receptionist-retell-n8n">AI receptionist build</Link>
-          <Link to="/journal/weekly-friday-builds">Friday builds</Link>
+          <Link to="/journal/ai-receptionist-retell-n8n">Retell + n8n build</Link>
         </div>
         <div>
           <div className="v3-foot-h">Company</div>

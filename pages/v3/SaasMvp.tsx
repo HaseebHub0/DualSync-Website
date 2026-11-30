@@ -119,12 +119,14 @@ const SaasMvp: React.FC = () => {
             </div>
           </div>
           <p className="v3-flow-note">
-            For distribution and manufacturing systems, see{' '}
-            <Link to="/erp-software-pakistan" className="v3-inline-link">custom ERP</Link> and the{' '}
-            <Link to="/projects" className="v3-inline-link">work page</Link>. How we ship:{' '}
-            <Link to="/journal/weekly-friday-builds" className="v3-inline-link">a working build every Friday</Link>.
-            Automations often sit beside the product —{' '}
-            <Link to="/journal/n8n-vs-make-for-smbs" className="v3-inline-link">n8n vs Make</Link>.
+            Architecture notes:{' '}
+            <Link to="/journal/multi-tenant-saas-architecture" className="v3-inline-link">multi-tenant SaaS (tenancy, roles, billing)</Link>
+            . How we ship:{' '}
+            <Link to="/journal/weekly-friday-builds" className="v3-inline-link">a working build every Friday</Link>
+            . For manufacturing systems see{' '}
+            <Link to="/erp-software-pakistan" className="v3-inline-link">custom ERP</Link>
+            {' '}and the{' '}
+            <Link to="/projects" className="v3-inline-link">work page</Link>.
           </p>
         </div>
       </section>

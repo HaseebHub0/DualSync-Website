@@ -107,7 +107,13 @@ const ErpPrice: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <p className="v3-flow-note">We do not quote other vendors’ prices here: they change, and a number without a date misleads. Ask each vendor for a written quote and use the calculator below.</p>
+          <p className="v3-flow-note">
+            We do not quote other vendors’ prices here: they change, and a number without a date misleads. Ask each vendor for a written quote and use the calculator below.
+            Cost drivers in plain language:{' '}
+            <Link to="/journal/manufacturing-erp-cost-factors" className="v3-inline-link">manufacturing ERP cost factors</Link>
+            {' · '}
+            <Link to="/journal/custom-erp-vs-off-the-shelf" className="v3-inline-link">custom vs off-the-shelf</Link>.
+          </p>
         </div>
       </section>
 

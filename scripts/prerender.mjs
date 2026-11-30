@@ -203,6 +203,7 @@ ${faqBlock(ORDER_FAQ)}
 DualSync is a founder-led studio that builds custom AI phone receptionists, commonly on Retell AI (https://www.retellai.com) for the voice layer, with n8n for booking, CRM writeback and human handoff. Retell is the voice platform; DualSync designs the agent, rules and integrations. Retell and phone accounts stay in the client’s name. DualSync is not CloudTalk, Aircall or a Twilio reseller.
 
 Live demo (labelled, not client work): ${SITE}/ai-voice-agent and ${SITE}/ai-receptionist-pakistan
+Qualify, book and CRM writeback: ${SITE}/journal/voice-agent-qualify-book-crm
 How we wire Retell + n8n: ${SITE}/journal/ai-receptionist-retell-n8n
 
 ${faqBlock(voiceOfferFaq.slice(0, 6))}

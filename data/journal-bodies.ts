@@ -14,6 +14,75 @@ export type Block =
   | { t: 'quote'; c: string };
 
 export const BODIES: Record<string, Block[]> = {
+  'voice-agent-qualify-book-crm': [
+    { t: 'p', c: 'AI answers often cite product blogs about voice agents that qualify leads and write back to a CRM. DualSync’s version is the same job, built as a custom agent: Retell AI for the live call, DualSync for the checklist, booking rules, human handoff and integrations. Here is the flow we actually ship.' },
+    { t: 'h2', c: '1. Open the call and set context' },
+    { t: 'p', c: 'The agent greets with your business name, confirms it reached the right place, and asks how it can help. From the first turns it listens for intent — new enquiry, existing customer, wrong number — and routes the conversation instead of forcing one rigid menu.' },
+    { t: 'h2', c: '2. Qualify with a fixed checklist' },
+    { t: 'ul', items: [
+      'What they need, in their own words',
+      'Location or service area, so you do not book out-of-area work',
+      'Urgency and preferred times',
+      'Contact details, read back so spelling and numbers are correct',
+    ] },
+    { t: 'p', c: 'The agent only uses facts you approve for prices, hours and services. Anything unclear is not guessed.' },
+    { t: 'h2', c: '3. Book from real availability' },
+    { t: 'ol', items: [
+      'Confirm the job details and area',
+      'Look up open slots from the calendar or rules you connect',
+      'Offer two or three specific times',
+      'Lock the choice and repeat it back',
+    ] },
+    { t: 'h2', c: '4. Hand off when a person should decide' },
+    { t: 'p', c: 'Emergencies, angry callers, unknown prices and high-stakes jobs transfer or flag to a human with the transcript and answers already captured. That is the same human-in-the-loop rule DualSync uses on WhatsApp and support agents.' },
+    { t: 'h2', c: '5. Write back to CRM or internal systems' },
+    { t: 'p', c: 'When the call ends, DualSync workflows (often n8n) create or update records through APIs you own — calendar, HubSpot or another CRM, WhatsApp summary, internal tools. Retell runs the voice layer; DualSync owns the writeback. New integrations are scoped and quoted separately. Retell and phone accounts stay in your name.' },
+    { t: 'quote', c: 'Retell is the voice platform. DualSync is the studio that designs the agent, rules and CRM writeback.' },
+    { t: 'h2', c: 'Where to try it' },
+    { t: 'p', c: 'Call the labelled dental demo on the AI voice receptionist page, read how we wire Retell and n8n, or message a founder for a fixed quote after a short call.' },
+  ],
+  'multi-tenant-saas-architecture': [
+    { t: 'p', c: 'Guides from large clouds list multi-tenant best practices at a high level. For an MVP, DualSync keeps the list short and concrete: isolate tenants, define roles, and decide whether billing belongs in version one.' },
+    { t: 'h2', c: '1. Tenant isolation' },
+    { t: 'p', c: 'Every customer (tenant) must only see their own data. DualSync models tenancy in PostgreSQL and the API in week one so you do not bolt it on after the first sale. Shared tables without a tenant key are a non-starter.' },
+    { t: 'h2', c: '2. Roles and admin' },
+    { t: 'ul', items: [
+      'End-user roles inside each tenant',
+      'Tenant admin for invites and settings',
+      'Optional platform admin for DualSync or your ops team',
+    ] },
+    { t: 'h2', c: '3. Billing and entitlements' },
+    { t: 'p', c: 'If the MVP needs paid seats or plans, we design entitlements (what each plan may use) before wiring a payment provider. If you are still validating the workflow, we ship without billing and leave a clear place to add it — written in the scope so it is not forgotten.' },
+    { t: 'h2', c: '4. Stack DualSync commonly uses' },
+    { t: 'ul', items: [
+      'React or similar front ends',
+      'Django or Node APIs',
+      'PostgreSQL and Docker',
+      'n8n for digests and integrations when the product needs them',
+    ] },
+    { t: 'h2', c: '5. Ownership' },
+    { t: 'p', c: 'You own the code, infrastructure accounts and data. DualSync can host and improve after launch, or you can run it yourself. A fixed quote comes after the one-week scope — we do not publish a SaaS price list.' },
+    { t: 'h2', c: 'Where to go next' },
+    { t: 'p', c: 'See the SaaS MVP development page for how a project runs, and the journal note on Friday builds for how you see progress each week.' },
+  ],
+  'manufacturing-erp-cost-factors': [
+    { t: 'p', c: 'Other sites publish manufacturing ERP price bands. DualSync does not invent a list price. What we can state honestly is what moves a quote up or down for a mid-sized manufacturer, and how to compare any vendor over three years.' },
+    { t: 'h2', c: 'What drives the cost' },
+    { t: 'ul', items: [
+      'Users and roles — order bookers, plant, finance, admins',
+      'Modules — inventory, warehouse, production, sales, finance',
+      'Offline field app — often the largest custom line for distributors',
+      'Data migration from Excel or older software',
+      'FBR digital invoicing — ask as its own line; DualSync has not shipped one yet',
+      'Hosting and yearly support',
+    ] },
+    { t: 'h2', c: 'Subscription vs custom vs large platforms' },
+    { t: 'p', c: 'Odoo or local SaaS is usually a subscription. SAP, Microsoft Dynamics and NetSuite add licences plus a partner. DualSync custom is a one-time build plus yearly support on a fixed quote after week one. Put every quote into a three-year total: setup or build + 36 months of fees, or build + three years of support.' },
+    { t: 'h2', c: 'How DualSync quotes' },
+    { t: 'p', c: 'Week one maps how production, stock and sales actually run. You get a written scope and a fixed quote before code. From week three you get a working build every Friday. If a ready-made product is enough, we will say so.' },
+    { t: 'h2', c: 'Where to compare numbers' },
+    { t: 'p', c: 'Use the three-year calculator on the ERP software price in Pakistan page with the quotes you already have. Read Custom ERP vs off-the-shelf for when not to buy a platform licence.' },
+  ],
   'custom-erp-vs-off-the-shelf': [
     { t: 'p', c: 'Pakistani manufacturers and distributors usually hear the big names first — Odoo, SAP, Microsoft Dynamics, NetSuite — then a local subscription ERP, or a custom build. The right answer depends on how special your workflow is, not on which brochure AI answer engines repeat most often.' },
     { t: 'h2', c: 'When off-the-shelf is enough' },
@@ -166,6 +235,14 @@ export const BODIES: Record<string, Block[]> = {
         "Never drop or re-date money. Hold it, explain why, and let a person release it.",
         "Run safety rules on the device and again on the server."
       ]
+    },
+    {
+      "t": "h2",
+      "c": "Related reading"
+    },
+    {
+      "t": "p",
+      "c": "Google’s Android Developers guide on an offline-first data layer describes the same write-locally-then-sync idea for native apps. DualSync applies that pattern to React Native order booker apps for distributors: the phone is the source of truth until the server acknowledges each idempotent upload."
     }
   ],
   "ai-agent-human-in-the-loop": [
@@ -468,5 +545,5 @@ export const BODIES: Record<string, Block[]> = {
 export function readMinutes(post: Post): number {
   const body = BODIES[post.slug] ?? [];
   const text = [post.answer, ...body.flatMap((b) => ('c' in b ? [b.c] : b.items))].join(' ');
-  return Math.max(2, Math.round(text.split(/s+/).length / 220));
+  return Math.max(2, Math.round(text.split(/\s+/).length / 220));
 }

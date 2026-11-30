@@ -699,6 +699,18 @@ const META: Record<string, [string, string]> = {
     'Custom ERP vs Off-the-Shelf Software in Pakistan | DualSync',
     'When a ready-made ERP is enough, when a custom build is worth it, and what DualSync asks before quoting.',
   ],
+  '/journal/voice-agent-qualify-book-crm': [
+    'How AI Voice Agents Qualify, Book and Write to CRM | DualSync',
+    'The call flow DualSync builds on Retell AI: qualify, book, hand off when needed, and log every detail to systems you own.',
+  ],
+  '/journal/multi-tenant-saas-architecture': [
+    'Multi-Tenant SaaS: Tenancy, Roles and Billing | DualSync',
+    'What DualSync puts in a SaaS MVP from week one: tenant isolation, roles, and billing-ready foundations. You own the code.',
+  ],
+  '/journal/manufacturing-erp-cost-factors': [
+    'Manufacturing ERP Cost Drivers (2026) | DualSync',
+    'What drives a manufacturing ERP quote — users, modules, field apps, migration, FBR, support — without invented list prices.',
+  ],
   '/journal/ai-agents-for-customer-support': [
     'AI Agents for Customer Support: What Stays Human | DualSync',
     'How DualSync designs support agents so they answer FAQs alone and hand over money, refunds and unclear cases with full context.',
