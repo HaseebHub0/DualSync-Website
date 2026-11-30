@@ -8,6 +8,7 @@
  */
 import { POSTS, POST_AUTHORS, getPost, type Post } from './journal';
 import { OFFERS } from './offers';
+import { CLIENT } from './siteFlags';
 
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -47,9 +48,9 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 /** Questions answered on /process (visible on the page, mirrored here). */
 /** Questions answered on /erp-software-pakistan (visible there, mirrored as FAQPage). */
 export const PK_FAQ: { q: string; a: string }[] = [
-  { q: 'Who builds custom ERP software for companies in Pakistan?', a: 'DualSync, a founder-led software studio in Rawalpindi, builds custom ERP systems, field sales apps and AI automation for Pakistani companies. Its ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025.' },
-  { q: 'Have you built an ERP for a Pakistani company before?', a: 'Yes. For Pak Asian Foods, an FMCG company in Multan, we built Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system: an Android order app for order bookers and salesmen, a web admin and a KPO desk that verifies every order before dispatch. Three systems are in production and the partnership has run since 2025.' },
-  { q: 'Can the app work where mobile signal is weak?', a: 'Yes. The PaFood order app is offline-first: orders, visits and payments are saved on the phone and sent when the network returns, and each record reaches the server exactly once.' },
+  { q: 'Who builds custom ERP software for companies in Pakistan?', a: CLIENT.pkFaqWho },
+  { q: 'Have you built an ERP for a Pakistani company before?', a: CLIENT.pkFaqBuilt },
+  { q: 'Can the app work where mobile signal is weak?', a: CLIENT.pkFaqOffline },
   { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan and worldwide. Our longest-running client is in Multan.' },
   { q: 'Is it an off-the-shelf ERP?', a: 'No. Each system is designed around how your business already runs, and you own the source code, infrastructure, accounts and data from day one.' },
   { q: 'How do we start?', a: 'Send two questions and your email through the contact page. A founder replies within one business day. In the first week we map how your business runs and give you a written scope and a fixed quote.' },
@@ -86,11 +87,36 @@ export const HOME_FAQ: { q: string; a: string }[] = [
 export const ORDER_FAQ: { q: string; a: string }[] = [
   { q: 'What is an order booker app?', a: 'An order booker app is a mobile app that FMCG field staff use to take shop orders on their phone instead of on paper. It saves orders offline, sends them to the office when signal returns, and shows routes and targets.' },
   { q: 'Should a distributor buy an order booking app or build a custom one?', a: 'A ready-made app suits a small distributor with a standard workflow. A custom build makes sense when you have your own approval desk, your own rules, an ERP to connect to, or you want to own the code. That is DualSync’s view, and if a ready-made app is enough for you we will say so.' },
-  { q: 'Does an order booker app work without internet?', a: 'Yes, if it is built offline-first. The PaFood app saves each visit and order on the phone first and delivers each record to the server exactly once when the network returns.' },
-  { q: 'Can the office check orders before they are dispatched?', a: 'Yes. In PaFood a verification desk (KPO) reviews every order before it reaches dispatch. We build the same kind of check around your own approval process.' },
+  { q: 'Does an order booker app work without internet?', a: CLIENT.orderFaqOffline },
+  { q: 'Can the office check orders before they are dispatched?', a: CLIENT.orderFaqKpo },
   { q: 'Who owns the code and the data?', a: 'You do. The client owns the code and the data.' },
   { q: 'How does a project start and how long does it take?', a: 'In week one we map how your distribution runs and give you a written scope and a fixed quote. Week two is clickable screens and a build plan, and from week three you get a working build to try every Friday. We do not promise a delivery date before the scope is written.' },
   { q: 'How much does it cost?', a: 'A fixed quote after week one, before any build starts. The price depends on the size of your team and what the app must connect to, so we do not publish a price list.' },
+];
+
+/** FAQs for /whatsapp-business-api-pakistan. */
+export const WA_API_FAQ: { q: string; a: string }[] = [
+  { q: 'What is the WhatsApp Business API?', a: 'It is Meta’s official Cloud API for businesses to send and receive WhatsApp messages with approved templates, webhooks and delivery reports. DualSync implements it; we do not use unofficial account bridges.' },
+  { q: 'Is DualSync a Meta Business Solution Provider?', a: 'We implement the Cloud API for your business (templates, webhooks, order updates). We do not claim to be a Meta BSP. Accounts and numbers stay in your name where Meta’s process allows.' },
+  { q: 'How much does WhatsApp messaging cost?', a: 'Meta charges per conversation category for business-initiated messages. Those rates are published by Meta and change over time — check Meta’s official pricing docs. DualSync’s build fee is a separate fixed quote after a short call.' },
+  { q: 'Can you send order and delivery updates?', a: 'Yes. That is a common build: templates for confirmed, dispatched and delivered, triggered from your ERP or n8n, with statuses logged from webhooks.' },
+  { q: 'How do we start?', a: 'Message us on WhatsApp at +92 310 7951063 or use the contact form. A founder replies within one business day.' },
+];
+
+/** FAQs for /n8n-automation-pakistan. */
+export const N8N_FAQ: { q: string; a: string }[] = [
+  { q: 'Should I hire an n8n expert or buy templates?', a: 'Templates suit a standard workflow you can run yourself. Hire an expert when you need self-hosted setup, custom nodes, WhatsApp or ERP hooks, or a human-in-the-loop design. If a template is enough, DualSync will say so.' },
+  { q: 'Does DualSync work with companies outside Islamabad and Rawalpindi?', a: 'Yes. We work remotely with companies across Pakistan and worldwide. DualSync is based in Rawalpindi.' },
+  { q: 'Do you self-host n8n?', a: 'Yes. We commonly self-host n8n on AWS or Hetzner with your credentials, so you own the workflows and the data.' },
+  { q: 'How do we start?', a: 'Tell us the one job that wastes the most hours. A founder replies within one business day with whether n8n is the right tool and a path to a fixed quote.' },
+];
+
+/** FAQs for /ai-receptionist-pakistan. The dental agent is a demo. */
+export const RECEPTIONIST_FAQ: { q: string; a: string }[] = [
+  { q: 'Is the dental receptionist on this page a real DualSync client?', a: 'No. The Smile Dental Clinic agent is a live DEMO of a made-up clinic. It is labelled demo in the heading, body and schema. Your receptionist would use your services, hours and rules.' },
+  { q: 'Who is an AI receptionist for?', a: 'Clinics, dental practices and other enquiry-heavy businesses that miss calls after hours or when the desk is busy.' },
+  { q: 'Will callers know it is an AI?', a: 'We recommend telling them, and the agent can say so at the start. Many callers just want the answer or the booking.' },
+  { q: 'How do we start?', a: 'Message us on WhatsApp or use the contact form. A founder replies within one business day. You can also try the demo call on this page.' },
 ];
 
 /** FAQs for /erp-software-price-pakistan. */
@@ -183,30 +209,29 @@ const STATIC: Seo[] = [
   },
   {
     path: '/pafood-case-study',
-    title: 'PaFood case study: replacing paper and WhatsApp orders | DualSync',
-    description: 'How DualSync replaced paper and WhatsApp orders with one system for Pak Asian Foods in Multan, Pakistan.',
+    title: CLIENT.caseStudyTitle,
+    description: CLIENT.caseStudyMeta,
     schema: [
       {
-        ...webPage('/pafood-case-study', 'PaFood case study', 'How DualSync replaced paper and WhatsApp orders with one system for Pak Asian Foods in Multan, Pakistan.'),
-        about: { '@type': 'Organization', name: 'Pak Asian Foods', address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
+        ...webPage('/pafood-case-study', CLIENT.caseStudyCrumb, CLIENT.caseStudyMeta),
+        about: { '@type': 'Organization', name: CLIENT.schemaOrgName, address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
       },
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
         '@id': `${SITE}/pafood-case-study#article`,
-        headline: 'PaFood: from paper and WhatsApp orders to one system',
-        description: 'How DualSync replaced paper and WhatsApp orders at Pak Asian Foods in Multan with an offline-first order app, a web admin and a KPO desk.',
+        headline: CLIENT.caseStudyHeadline,
+        description: CLIENT.caseStudyDesc,
         articleSection: 'Case study',
         datePublished: '2026-11-27',
-        dateModified: '2026-11-28',
-        image: [`${SITE}/assets/work/pafood-overview.webp`, `${SITE}/assets/work/pafood-analytics.webp`],
+        dateModified: '2026-11-30',
         inLanguage: 'en',
         mainEntityOfPage: `${SITE}/pafood-case-study`,
         author: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
-        about: { '@type': 'Organization', name: 'Pak Asian Foods', address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
+        about: { '@type': 'Organization', name: CLIENT.schemaOrgName, address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
       },
-      crumbs([['Work', '/projects'], ['PaFood case study', '/pafood-case-study']]),
+      crumbs([['Work', '/projects'], [CLIENT.caseStudyCrumb, '/pafood-case-study']]),
     ],
   },
   {
@@ -283,7 +308,7 @@ const STATIC: Seo[] = [
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'Pakistan' },
         audience: { '@type': 'BusinessAudience', audienceType: 'FMCG, distribution, manufacturing and retail companies' },
-        subjectOf: { '@type': 'CreativeWork', name: 'PaFood case study', url: 'https://dualsyncagency.com/pafood-case-study' },
+        subjectOf: { '@type': 'CreativeWork', name: CLIENT.creativeWorkName, url: 'https://dualsyncagency.com/pafood-case-study' },
       },
       {
         '@context': 'https://schema.org',
@@ -294,9 +319,9 @@ const STATIC: Seo[] = [
     ],
   },
   {
-    path: '/order-booker-app',
-    title: 'Order Booker App for FMCG Distributors | DualSync',
-    description: 'An offline-first order booker app built around how your distribution runs: GPS routes, an order check before dispatch and reports. You own the code.',
+    path:   '/order-booker-app',
+    title: 'Order Booker App for FMCG Distributors in Pakistan | DualSync',
+    description: 'An offline-first order booker app for FMCG distributors in Pakistan: GPS routes, order checks before dispatch and reports. You own the code.',
     schema: [
       webPage('/order-booker-app', 'Order booker app for FMCG distributors', 'An offline-first order booker app built around how your distribution runs: GPS routes, an order check before dispatch and reports. You own the code.'),
       {
@@ -307,7 +332,7 @@ const STATIC: Seo[] = [
         description: 'An offline-first order booker app, web admin and order verification desk, built around how a distributor already works. The client owns the code and data.',
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'Pakistan' },
-        subjectOf: { '@type': 'CreativeWork', name: 'PaFood case study', url: 'https://dualsyncagency.com/pafood-case-study' },
+        subjectOf: { '@type': 'CreativeWork', name: CLIENT.creativeWorkName, url: 'https://dualsyncagency.com/pafood-case-study' },
       },
       {
         '@context': 'https://schema.org',
@@ -361,6 +386,75 @@ const STATIC: Seo[] = [
         areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
       },
       crumbs([['AI agents and automation', '/ai-automations']]),
+    ],
+  },
+  {
+    path: '/whatsapp-business-api-pakistan',
+    title: 'WhatsApp Business API in Pakistan | DualSync',
+    description: 'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta’s per-message rates apply; fixed quote for the build.',
+    schema: [
+      webPage('/whatsapp-business-api-pakistan', 'WhatsApp Business API in Pakistan', 'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'WhatsApp Business API implementation in Pakistan',
+        serviceType: 'WhatsApp Cloud API setup, templates and webhooks',
+        description: 'Implementation of Meta’s official WhatsApp Cloud API for order updates, templates and webhooks. Meta’s per-message pricing applies separately. Fixed quote for DualSync’s build after a short call.',
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'Pakistan' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: WA_API_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['WhatsApp Business API in Pakistan', '/whatsapp-business-api-pakistan']]),
+    ],
+  },
+  {
+    path: '/n8n-automation-pakistan',
+    title: 'n8n Automation Agency in Pakistan | DualSync',
+    description: 'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, human in the loop. Founder reply within one business day.',
+    schema: [
+      webPage('/n8n-automation-pakistan', 'n8n automation agency in Pakistan', 'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, human in the loop.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'n8n automation agency in Pakistan',
+        serviceType: 'Self-hosted n8n workflow automation',
+        description: 'Self-hosted n8n on AWS or Hetzner, custom nodes, lead routing, WhatsApp and ERP hooks, with human approval for customer-facing steps.',
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: N8N_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['n8n automation in Pakistan', '/n8n-automation-pakistan']]),
+    ],
+  },
+  {
+    path: '/ai-receptionist-pakistan',
+    title: 'AI Receptionist in Pakistan | DualSync',
+    description: 'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
+    schema: [
+      webPage('/ai-receptionist-pakistan', 'AI receptionist in Pakistan', 'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call.'),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AI receptionist in Pakistan',
+        serviceType: 'AI phone receptionist for clinics and enquiry-heavy businesses',
+        description: 'AI phone receptionist that answers calls, books appointments and logs summaries. The Smile Dental Clinic agent on this page is a DEMO of a made-up clinic, not client work.',
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'Pakistan' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: RECEPTIONIST_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+      crumbs([['AI receptionist in Pakistan', '/ai-receptionist-pakistan']]),
     ],
   },
   ...OFFERS.map((o): Seo => {
@@ -433,11 +527,11 @@ const META: Record<string, [string, string]> = {
   ],
   '/projects': [
     'Work: ERP, Field Apps, AI and SaaS in Production | DualSync',
-    'Systems in production: Pakasian ERP and the PaFood sales system for Pak Asian Foods in Multan, plus HiTasky, FilingKeeper and our creative production work.'
+    CLIENT.projectsMeta,
   ],
   '/pafood-case-study': [
-    'PaFood Case Study: Paper Orders to One System | DualSync',
-    'How DualSync replaced paper and WhatsApp orders at Pak Asian Foods in Multan with an offline-first order app, a web admin and a KPO desk.'
+    CLIENT.caseStudyTitle,
+    CLIENT.caseStudyDesc,
   ],
   '/process': [
     'Our Process: Listen, Architect, Build and Run | DualSync',
@@ -463,9 +557,33 @@ const META: Record<string, [string, string]> = {
     'Custom ERP Software in Pakistan | DualSync',
     'DualSync builds custom ERP for Pakistani manufacturers and distributors: inventory, production, sales, finance and offline field apps. You own the code.'
   ],
+  '/order-booker-app': [
+    'Order Booker App for FMCG Distributors in Pakistan | DualSync',
+    'An offline-first order booker app for FMCG distributors in Pakistan: GPS routes, order checks before dispatch and reports. You own the code.',
+  ],
+  '/ai-voice-agent': [
+    'AI Voice Receptionist in Pakistan | DualSync',
+    'An AI phone receptionist that answers every call, books appointments and sends you a summary. Try the live demo call. Quote after a short call.',
+  ],
+  '/whatsapp-automation': [
+    'WhatsApp Business API & Chat Assistant, Pakistan | DualSync',
+    'An AI assistant for your WhatsApp and website that answers questions and passes you the leads. Official Cloud API. Quote after a short call.',
+  ],
   '/ai-automations': [
     'AI Agents and n8n Automation Services in Pakistan | DualSync',
     'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'
+  ],
+  '/whatsapp-business-api-pakistan': [
+    'WhatsApp Business API in Pakistan | DualSync',
+    'DualSync implements Meta’s official WhatsApp Cloud API in Pakistan: templates, webhooks and order updates. Meta’s per-message rates apply; fixed quote for the build.',
+  ],
+  '/n8n-automation-pakistan': [
+    'n8n Automation Agency in Pakistan | DualSync',
+    'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, human in the loop. Founder reply within one business day.',
+  ],
+  '/ai-receptionist-pakistan': [
+    'AI Receptionist in Pakistan | DualSync',
+    'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',
@@ -484,8 +602,8 @@ const META: Record<string, [string, string]> = {
     'How we built a phone receptionist that answers calls, books appointments and logs every call, using Retell AI for the voice and n8n webhooks for the logic.'
   ],
   '/journal/offline-first-field-app-no-signal': [
-    'How We Made PaFood Work With No Signal | DualSync Journal',
-    'How the PaFood order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.'
+    CLIENT.journalOfflineTitle,
+    'How the offline-first order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.',
   ],
   '/journal/postgresql-schema-orders-routes-targets': [
     'PostgreSQL Schema for Orders, Routes and Targets | DualSync',

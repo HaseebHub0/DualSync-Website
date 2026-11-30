@@ -8,7 +8,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/v3/Home';
 import Services from './pages/v3/Services';
 import Projects from './pages/v3/Projects';
@@ -24,12 +24,16 @@ import Automations from './pages/v3/Automations';
 import OfferPage from './pages/v3/OfferPage';
 import OrderBooker from './pages/v3/OrderBooker';
 import ErpPrice from './pages/v3/ErpPrice';
+import WhatsappBusinessApi from './pages/v3/WhatsappBusinessApi';
+import N8nPakistan from './pages/v3/N8nPakistan';
+import AiReceptionistPakistan from './pages/v3/AiReceptionistPakistan';
 import NotFound from './pages/v3/NotFound';
 import { Privacy, Terms } from './pages/v3/Legal';
 import { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES } from './data/seo';
 import { POSTS } from './data/journal';
+import { CLIENT, SHOW_CLIENT_NAME } from './data/siteFlags';
 
-export { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES, POSTS };
+export { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, SERVICES, POSTS, CLIENT, SHOW_CLIENT_NAME };
 
 export function render(url: string): string {
   return renderToString(
@@ -54,9 +58,15 @@ export function render(url: string): string {
           <Route path="/erp-software-price-pakistan" element={<ErpPrice />} />
           <Route path="/ai-voice-agent" element={<OfferPage path="/ai-voice-agent" />} />
           <Route path="/whatsapp-automation" element={<OfferPage path="/whatsapp-automation" />} />
+          <Route path="/whatsapp-business-api-pakistan" element={<WhatsappBusinessApi />} />
+          <Route path="/n8n-automation-pakistan" element={<N8nPakistan />} />
+          <Route path="/ai-receptionist-pakistan" element={<AiReceptionistPakistan />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/hire-n8n-expert" element={<Navigate to="/n8n-automation-pakistan" replace />} />
+          <Route path="/ai-receptionist" element={<Navigate to="/ai-receptionist-pakistan" replace />} />
+          <Route path="/ai-dental-receptionist" element={<Navigate to="/ai-receptionist-pakistan" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </React.Suspense>

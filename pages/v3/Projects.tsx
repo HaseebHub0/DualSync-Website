@@ -5,8 +5,10 @@ import CreativeVideo from '../../components/v3/CreativeVideo';
 import Footer from '../../components/v3/Footer';
 import LiveDemos from '../../components/v3/LiveDemos';
 import { Em } from '../../components/v3/Type';
+import DemoShot from '../../components/v3/DemoShot';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/projects"]). */
@@ -32,8 +34,8 @@ const Projects: React.FC = () => {
           <h2 className="sx-label sx-label-d v3-h-label">Systems</h2>
           <Link to="/pafood-case-study" className="sx-feature sx-feature-top">
             <div>
-              <div className="sx-label sx-label-d">Pak Asian Foods · ERP &amp; sales ecosystem</div>
-              <h3 className="sx-feature-title">PaFood: one system for orders, routes and sales targets.</h3>
+              <div className="sx-label sx-label-d">{CLIENT.projectsLabel}</div>
+              <h3 className="sx-feature-title">{CLIENT.salesLabel}: one system for orders, routes and sales targets.</h3>
               <div className="sx-feature-meta">
                 <div className="sx-fm">
                   <div className="sx-fm-v">3</div>
@@ -46,21 +48,14 @@ const Projects: React.FC = () => {
               </div>
               <div className="sx-feature-link">Read the case study</div>
             </div>
-            <figure className="sx-dash v3-shot">
-              <div className="sx-dash-top">
-                <span className="sx-dash-dot" />
-                <span className="sx-dash-dot" />
-                <span className="sx-dash-dot" />
-                <span className="sx-dash-title">PaFood · Admin overview</span>
-              </div>
-              <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt="PaFood admin console overview with sales performance and revenue analytics" />
-            </figure>
+            {/* TODO(Haseeb): replace with demo-data screenshot — do not re-use pafood-overview.webp until +171% is gone */}
+            <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} />
           </Link>
-          {/* Real screenshots of the live Pakasian ERP (money figures blurred). */}
+          {/* ERP screenshots keep money figures blurred; labels follow SHOW_CLIENT_NAME. */}
           <div className="sx-feature sx-feature-top v3-shot-feature">
             <div>
-              <div className="sx-label sx-label-d">Pak Asian Foods · Manufacturing ERP</div>
-              <h3 className="sx-feature-title">Pakasian ERP: procurement, stock and production in one system.</h3>
+              <div className="sx-label sx-label-d">{CLIENT.projectsErpLabel}</div>
+              <h3 className="sx-feature-title">{CLIENT.projectsErpTitle}</h3>
               <div className="sx-feature-meta">
                 <div className="sx-fm">
                   <div className="sx-fm-v">8</div>
@@ -77,9 +72,9 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
-                <span className="sx-dash-title">Pakasian ERP · Dashboard</span>
+                <span className="sx-dash-title">{CLIENT.erpDashTitle}</span>
               </div>
-              <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt="Pakasian ERP dashboard showing revenue, liquidity, stock value and production today" />
+              <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.erp} dashboard showing revenue, liquidity, stock value and production today`} />
             </figure>
           </div>
           <div className="v3-shots">
@@ -88,7 +83,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
-                <span className="sx-dash-title">Pakasian ERP · Stock summary</span>
+                <span className="sx-dash-title">{CLIENT.erp} · Stock summary</span>
               </div>
               <img src="/assets/work/erp-stock.webp" width={1600} height={922} loading="lazy" alt="Stock summary listing raw materials with available, reserved and in-transit quantities by warehouse" />
             </figure>
@@ -97,7 +92,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-dot" />
-                <span className="sx-dash-title">Pakasian ERP · Inventory analytics</span>
+                <span className="sx-dash-title">{CLIENT.erp} · Inventory analytics</span>
               </div>
               <img src="/assets/work/erp-analytics.webp" width={1600} height={922} loading="lazy" alt="Inventory analytics with stock by warehouse, allocation status and top items charts" />
             </figure>
@@ -181,10 +176,10 @@ const Projects: React.FC = () => {
               <CreativeVideo
                 className="sx-cr-art-2"
                 src="/assets/Videos/WhatsApp%20Video%202026-02-19%20at%201.22.35%20PM.mp4"
-                label="Pak Asian Foods social reel"
+                label={CLIENT.socialReel}
               />
               <div className="sx-cr-title">Social media</div>
-              <p className="sx-cr-p">Reels and edits for Pak Asian Foods.</p>
+              <p className="sx-cr-p">{CLIENT.socialReelP}</p>
             </div>
             <div className="sx-cr sx-reveal">
               <a

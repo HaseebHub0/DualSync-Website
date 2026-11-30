@@ -1,6 +1,7 @@
 import { getStore } from '@netlify/blobs';
 import { randomUUID } from 'node:crypto';
 import nodemailer from 'nodemailer';
+import { CLIENT } from '../../data/siteFlags';
 
 /**
  * The AI assistant brain shared by the website chat (/api/chat) and the
@@ -27,7 +28,7 @@ const DUALSYNC_PROMPT = `You are the assistant for DualSync. ${FOUNDERS}
 
 What DualSync builds: custom ERP systems (procurement, inventory, warehouse, sales, manufacturing, finance), field sales and order-booking apps that work offline, AI agents and AI voice receptionists, WhatsApp and website chat assistants, n8n workflow automation, custom SaaS platforms and mobile apps.
 
-Proof you may mention: for Pak Asian Foods, an FMCG company in Multan, DualSync built Pakasian ERP and the PaFood sales system (an offline-first Android app for order bookers and salesmen, a web admin, and a KPO desk that verifies every order). Running since 2025. Case study: https://dualsyncagency.com/pafood-case-study
+${CLIENT.assistantProof}
 
 How work starts: week 1 we map how the business runs and give a written scope and a fixed quote; week 2 clickable screens and a build plan; from week 3 a working build every Friday. The client owns the code and data. A founder replies within one business day.
 

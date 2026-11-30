@@ -6,6 +6,7 @@ import FaqList from '../../components/v3/FaqList';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { PRICE_FAQ, seoProps } from '../../data/seo';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 
@@ -167,7 +168,7 @@ const ErpPrice: React.FC = () => {
           <h2 className="sx-h2">The cases where <Em>building beats renting.</Em></h2>
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Your own rules</div><p className="v3-cell-p">Your own schemes, approvals and reports that a standard product forces you to work around.</p></div>
-            <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Field booking and verification</div><p className="v3-cell-p">An offline order app and a desk that checks each order before dispatch, as in <Link to="/pafood-case-study" className="v3-inline-link">the PaFood system</Link>.</p></div>
+            <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Field booking and verification</div><p className="v3-cell-p">An offline order app and a desk that checks each order before dispatch, as in <Link to="/pafood-case-study" className="v3-inline-link">{CLIENT.salesSystem}</Link>.</p></div>
             <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Production orders</div><p className="v3-cell-p">Manufacturing and inventory that follow how your plant really runs.</p></div>
             <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Owning the code</div><p className="v3-cell-p">No vendor lock-in and no monthly fee for software you depend on. If a ready-made product is enough, we will say so.</p></div>
           </div>

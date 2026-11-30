@@ -2,11 +2,13 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import DemoShot from '../../components/v3/DemoShot';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Hl, Em } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/pafood-case-study"]). */
@@ -22,13 +24,13 @@ const PafoodCaseStudy: React.FC = () => {
         <div className="sx-ph-ring sx-ph-ring-a" />
         <div className="sx-ph-ring sx-ph-ring-b" />
         <div className="sx-ph-inner">
-          <div className="sx-ph-label">Case study · Pak Asian Foods</div>
+          <div className="sx-ph-label">Case study · {CLIENT.legalLabel}</div>
           <h1 className="sx-ph-title">From paper and WhatsApp to <span className="sx-green">one system.</span></h1>
           <p className="sx-ph-lead">How a 2-year partnership replaced scattered order slips with an ERP, a field app and a verification desk that all speak the same language.</p>
           <div className="sx-meta">
             <div className="sx-meta-i">
               <div className="sx-meta-l">Client</div>
-              <div className="sx-meta-v">Pak Asian Foods · Multan · FMCG</div>
+              <div className="sx-meta-v">{CLIENT.legalMultanFmcg}</div>
             </div>
             <div className="sx-meta-i">
               <div className="sx-meta-l">Since</div>
@@ -75,25 +77,9 @@ const PafoodCaseStudy: React.FC = () => {
               <p className="v3-cell-p">Every order is verified before it reaches dispatch, so bad orders stop at the door.</p>
             </div>
           </div>
-          {/* Real screenshots of the live PaFood console (amounts blurred). */}
-          <figure className="sx-dash v3-shot sx-dash-wide">
-            <div className="sx-dash-top">
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-title">PaFood · Admin overview</span>
-            </div>
-            <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt="PaFood admin console overview with sales performance, cash flow and revenue analytics" />
-          </figure>
-          <figure className="sx-dash v3-shot sx-dash-wide">
-            <div className="sx-dash-top">
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-dot" />
-              <span className="sx-dash-title">PaFood · Analytics &amp; reports</span>
-            </div>
-            <img src="/assets/work/pafood-analytics.webp" width={1600} height={922} loading="lazy" alt="PaFood analytics and reports with period filters, booker day view and sales, cash and credit cards" />
-          </figure>
+          {/* TODO(Haseeb): replace with demo-data screenshots — do not re-use pafood-overview/analytics.webp until live metrics are gone */}
+          <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} wide />
+          <DemoShot title={`${CLIENT.salesLabel} · Analytics & reports`} wide />
         </div>
       </section>
       <section className="v3-sec v3-sec-paper">
@@ -134,7 +120,7 @@ const PafoodCaseStudy: React.FC = () => {
             Money is handled more carefully still. If the office has already closed the day, a payment entry is never
             dropped and never re-dated: it is held with its original time and shown to the booker, until a person at the
             office releases it. The full engineering story is in{' '}
-            <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">how we made PaFood work with no signal</Link>.
+            <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>.
           </p>
         </div>
       </section>
@@ -143,7 +129,7 @@ const PafoodCaseStudy: React.FC = () => {
           <div className="sx-label">How we worked</div>
           <h2 className="sx-h2">A partnership, <Hl>not a handover.</Hl></h2>
           <p className="v3-prose">
-            We have worked with Pak Asian Foods since 2025, and the systems are still in daily use and still being
+            We have worked with {CLIENT.legal} since 2025, and the systems are still in daily use and still being
             improved. The pieces were built on one shared core: the ERP, the field app, the web admin and the KPO desk
             all read the same records, which is why they stay consistent when a rule changes. We start every project
             the same way: a written scope and a fixed quote in week one, clickable screens in week two, and a working
@@ -205,7 +191,7 @@ const PafoodCaseStudy: React.FC = () => {
             <div className="sx-quote-avatar">AA</div>
             <div>
               <div className="sx-quote-name">Abdullah Akhtar</div>
-              <div className="sx-quote-role">Director of Strategy, Pak Asian Foods</div>
+              <div className="sx-quote-role">{CLIENT.quoteRole}</div>
             </div>
           </div>
         </div>

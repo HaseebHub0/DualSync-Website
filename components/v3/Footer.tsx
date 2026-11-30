@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
+import { CLIENT } from '../../data/siteFlags';
 
 const SERVICES = ['AI agents', 'Voice AI', 'Custom SaaS', 'ERP & enterprise', 'Mobile apps'];
 
@@ -39,13 +40,16 @@ const Footer: React.FC = () => (
         <div>
           <div className="v3-foot-h">Work</div>
           <Link to="/projects">All work</Link>
-          <Link to="/pafood-case-study">PaFood case study</Link>
+          <Link to="/pafood-case-study">{CLIENT.footerCaseStudy}</Link>
           <Link to="/erp-software-pakistan">ERP software in Pakistan</Link>
           <Link to="/ai-automations">AI agents &amp; automation</Link>
           <Link to="/order-booker-app">Order booker app</Link>
           <Link to="/erp-software-price-pakistan">ERP price guide</Link>
           <Link to="/ai-voice-agent">AI voice receptionist</Link>
           <Link to="/whatsapp-automation">WhatsApp AI assistant</Link>
+          <Link to="/whatsapp-business-api-pakistan">WhatsApp Business API</Link>
+          <Link to="/n8n-automation-pakistan">n8n automation</Link>
+          <Link to="/ai-receptionist-pakistan">AI receptionist</Link>
           <Link to="/process">How we work</Link>
         </div>
         <div>

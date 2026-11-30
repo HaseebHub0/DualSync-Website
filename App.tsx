@@ -18,6 +18,9 @@ const Automations = React.lazy(() => import('./pages/v3/Automations'));
 const OfferPage = React.lazy(() => import('./pages/v3/OfferPage'));
 const OrderBooker = React.lazy(() => import('./pages/v3/OrderBooker'));
 const ErpPrice = React.lazy(() => import('./pages/v3/ErpPrice'));
+const WhatsappBusinessApi = React.lazy(() => import('./pages/v3/WhatsappBusinessApi'));
+const N8nPakistan = React.lazy(() => import('./pages/v3/N8nPakistan'));
+const AiReceptionistPakistan = React.lazy(() => import('./pages/v3/AiReceptionistPakistan'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
@@ -61,6 +64,9 @@ const App: React.FC = () => (
           <Route path="/erp-software-price-pakistan" element={<ErpPrice />} />
           <Route path="/ai-voice-agent" element={<OfferPage path="/ai-voice-agent" />} />
           <Route path="/whatsapp-automation" element={<OfferPage path="/whatsapp-automation" />} />
+          <Route path="/whatsapp-business-api-pakistan" element={<WhatsappBusinessApi />} />
+          <Route path="/n8n-automation-pakistan" element={<N8nPakistan />} />
+          <Route path="/ai-receptionist-pakistan" element={<AiReceptionistPakistan />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
@@ -69,6 +75,9 @@ const App: React.FC = () => (
           <Route path="/work" element={<Navigate to="/projects" replace />} />
           <Route path="/blog" element={<Navigate to="/journal" replace />} />
           <Route path="/blog/*" element={<Navigate to="/journal" replace />} />
+          <Route path="/hire-n8n-expert" element={<Navigate to="/n8n-automation-pakistan" replace />} />
+          <Route path="/ai-receptionist" element={<Navigate to="/ai-receptionist-pakistan" replace />} />
+          <Route path="/ai-dental-receptionist" element={<Navigate to="/ai-receptionist-pakistan" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </React.Suspense>

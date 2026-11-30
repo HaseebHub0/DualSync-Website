@@ -7,6 +7,8 @@ import { useSEO } from '../../hooks/useSEO';
 import { HOME_FAQ, seoProps } from '../../data/seo';
 import FaqList from '../../components/v3/FaqList';
 import LiveDemos from '../../components/v3/LiveDemos';
+import DemoShot from '../../components/v3/DemoShot';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/"]). */
@@ -172,7 +174,7 @@ const Home: React.FC = () => {
             <div className="ds-tile-foot">Five core engineering services and four supporting crafts.</div>
           </div>
           <div className="ds-tile ds-tile-green">
-            <div className="ds-tile-small ds-ink">PaFood sales system</div>
+            <div className="ds-tile-small ds-ink">{CLIENT.salesLabel}</div>
             <div className="ds-tile-num">7 modules</div>
             <div className="ds-tile-foot ds-ink">Orders, stock, salesmen, order bookers and admin dashboards.</div>
           </div>
@@ -249,15 +251,16 @@ const Home: React.FC = () => {
         </div>
         <div className="ds-work">
           <Link to="/pafood-case-study" className="ds-work-main">
-            <div className="ds-eyebrow ds-on-dark">Case study · PaFood</div>
+            <div className="ds-eyebrow ds-on-dark">{CLIENT.homeWorkTitle}</div>
             <div className="ds-work-title">Paper and WhatsApp orders, replaced with one system.</div>
-            <img className="v3-work-shot" src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt="PaFood admin console overview" />
+            {/* TODO(Haseeb): replace with demo-data screenshot — do not re-use pafood-overview.webp until +171% is gone */}
+            <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} />
           </Link>
           <div className="ds-work-side">
             <Link to="/projects" className="ds-work-card ds-work-card-g">
               <div className="ds-eyebrow">ERP</div>
               <div className="ds-work-name">FMCG manufacturing ERP</div>
-              <p className="ds-work-p">Inventory and production for a Pakistani manufacturer, built on the same core as PaFood.</p>
+              <p className="ds-work-p">{CLIENT.homeErpBlurb}</p>
             </Link>
             <Link to="/ai-voice-agent#demo" className="ds-work-card">
               <div className="ds-eyebrow">Voice AI · live demo</div>

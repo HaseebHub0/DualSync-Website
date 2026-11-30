@@ -6,6 +6,7 @@ import Icon from '../../components/v3/Icon';
 import { Em, Hl, Note } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { PK_FAQ, seoProps } from '../../data/seo';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /**
@@ -27,17 +28,14 @@ const ErpPakistan: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">ERP and business software in Pakistan</div>
           <h1 className="sx-ph-title">Custom ERP development in Pakistan, <span className="sx-green">built around how you actually work.</span></h1>
-          <p className="sx-ph-lead">
-            DualSync is a founder-led software studio in Rawalpindi. We build ERP systems, field sales apps and AI
-            automation for Pakistani companies, and we have run Pak Asian Foods’ systems in Multan since 2025.
-          </p>
+          <p className="sx-ph-lead">{CLIENT.erpLead}</p>
         </div>
       </section>
 
       <section className="sx-paper">
         <div className="sx-wrap sx-split">
           <div className="sx-label">In short</div>
-          <h2 className="sx-statement">DualSync builds <Hl>custom ERP systems</Hl> for manufacturers, distributors and retailers: inventory, warehouse, production, sales, finance and an offline field app for order bookers. Our ERP and sales systems have run in production at Pak Asian Foods in Multan since 2025. You own the code and the data.</h2>
+          <h2 className="sx-statement">DualSync builds <Hl>custom ERP systems</Hl> for manufacturers, distributors and retailers: inventory, warehouse, production, sales, finance and an offline field app for order bookers. {CLIENT.erpStatement} You own the code and the data.</h2>
         </div>
       </section>
 
@@ -107,7 +105,7 @@ const ErpPakistan: React.FC = () => {
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">In production in Multan</div>
-          <h2 className="sx-h2">Two years with <Hl>Pak Asian Foods.</Hl><Note>Since 2025</Note></h2>
+          <h2 className="sx-h2">Two years with <Hl>{CLIENT.erpProofH2}</Hl><Note>Since 2025</Note></h2>
           <div className="v3-bento">
             <Link to="/pafood-case-study" className="v3-cell v3-c-8 v3-r-2 v3-cell-big v3-cell-white v3-pk-shot">
               <figure className="sx-dash v3-shot">
@@ -115,11 +113,11 @@ const ErpPakistan: React.FC = () => {
                   <span className="sx-dash-dot" />
                   <span className="sx-dash-dot" />
                   <span className="sx-dash-dot" />
-                  <span className="sx-dash-title">Pakasian ERP · Dashboard</span>
+                  <span className="sx-dash-title">{CLIENT.erpDashTitle}</span>
                 </div>
-                <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt="Pakasian ERP dashboard used by Pak Asian Foods in Multan" />
+                <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt={CLIENT.erpDashAlt} />
               </figure>
-              <div className="v3-cell-k">Pakasian ERP</div>
+              <div className="v3-cell-k">{CLIENT.erpCellK}</div>
               <div className="v3-cell-t">Procurement, inventory, warehouse, sales, manufacturing and finance in one system.</div>
             </Link>
             <div className="v3-cell v3-c-4 v3-cell-mist">
@@ -134,7 +132,7 @@ const ErpPakistan: React.FC = () => {
             </div>
             <div className="v3-cell v3-c-6">
               <span className="v3-cell-ic"><Icon name="phone" /></span>
-              <div className="v3-cell-k">PaFood order app</div>
+              <div className="v3-cell-k">{CLIENT.erpOrderAppK}</div>
               <div className="v3-cell-t">Order bookers book in the shop, signal or not.</div>
               <p className="v3-cell-p">Orders, visits and payments are saved on the phone and sync when the network returns, exactly once.</p>
             </div>
@@ -145,7 +143,7 @@ const ErpPakistan: React.FC = () => {
               <p className="v3-cell-p">Routes, targets, cash and team performance by region, branch and salesman.</p>
             </div>
           </div>
-          <p className="v3-flow-note">Built with: Pakasian ERP uses Django (Python), React, PostgreSQL and Docker. The PaFood field app uses React Native, Node and PostgreSQL. Workflows and AI agents run on n8n.</p>
+          <p className="v3-flow-note">{CLIENT.erpBuiltWith}</p>
           <Link to="/pafood-case-study" className="sx-btn-ink">Read the full case study<span className="sx-btn-dot-g" /></Link>
         </div>
       </section>

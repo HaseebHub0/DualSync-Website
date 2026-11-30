@@ -43,6 +43,24 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/hire-n8n-expert"
+  to = "/n8n-automation-pakistan"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-receptionist"
+  to = "/ai-receptionist-pakistan"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ai-dental-receptionist"
+  to = "/ai-receptionist-pakistan"
+  status = 301
+  force = true
+
 # Every public page is prerendered to its own file (scripts/prerender.mjs), so
 # there is deliberately NO catch-all to index.html: an unknown URL gets
 # dist/404.html with a real 404 status instead of a "soft 404".

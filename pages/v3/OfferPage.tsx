@@ -144,6 +144,19 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
           <div className="sx-label">Questions</div>
           <h2 className="sx-h2">Before you <Em>message us.</Em></h2>
           <FaqList items={o.faq} />
+          {path === '/whatsapp-automation' && (
+            <p className="v3-flow-note">
+              Need the official Cloud API for order updates? See{' '}
+              <Link to="/whatsapp-business-api-pakistan" className="v3-inline-link">WhatsApp Business API in Pakistan</Link>.
+            </p>
+          )}
+          {path === '/ai-voice-agent' && (
+            <p className="v3-flow-note">
+              Looking specifically for clinic receptionists? See{' '}
+              <Link to="/ai-receptionist-pakistan" className="v3-inline-link">AI receptionist in Pakistan</Link>
+              {' '}(dental demo labelled demo).
+            </p>
+          )}
         </div>
       </section>
 

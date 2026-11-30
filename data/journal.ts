@@ -3,9 +3,11 @@
  * Kept separate from the article bodies (journal-bodies.ts) so SEO data and
  * the home page never download the full text of every article.
  *
- * Rule: no invented numbers, clients or results. Where an article describes
- * PaFood it describes how the system is actually built.
+ * Rule: no invented numbers, clients or results. Client legal names follow
+ * SHOW_CLIENT_NAME in siteFlags.ts.
  */
+
+import { CLIENT, SHOW_CLIENT_NAME } from './siteFlags';
 
 export type Post = {
   slug: string;
@@ -29,8 +31,10 @@ export const POST_AUTHORS = [
 export const POSTS: Post[] = [
   {
     "slug": "offline-first-field-app-no-signal",
-    "title": "How we made PaFood work with no signal",
-    "description": "How the PaFood order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.",
+    "title": SHOW_CLIENT_NAME ? 'How we made PaFood work with no signal' : 'How we made an offline field app work with no signal',
+    "description": SHOW_CLIENT_NAME
+      ? 'How the PaFood order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.'
+      : 'How the offline-first order app keeps every visit, order and payment safe on the phone when the network drops, and delivers each one to the server exactly once.',
     "category": "ERP",
     "topic": "Offline-first sync",
     "published": "2026-11-27",
@@ -60,7 +64,9 @@ export const POSTS: Post[] = [
   {
     "slug": "postgresql-schema-orders-routes-targets",
     "title": "Designing a PostgreSQL schema for orders, routes and targets",
-    "description": "The principles behind the PaFood database: separating plan from reality, keeping history instead of overwriting it, and making retries safe with idempotency keys.",
+    "description": SHOW_CLIENT_NAME
+      ? 'The principles behind the PaFood database: separating plan from reality, keeping history instead of overwriting it, and making retries safe with idempotency keys.'
+      : 'The principles behind a field-sales database: separating plan from reality, keeping history instead of overwriting it, and making retries safe with idempotency keys.',
     "category": "Data",
     "topic": "Schema first",
     "published": "2026-11-27",

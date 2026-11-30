@@ -14,6 +14,9 @@ import { useV3Motion } from '../../hooks/useV3Motion';
  * the real workflows DualSync built for its own lead pipeline
  * (n8n-local/workflows in the DualSync workspace). Keep them in step.
  */
+const OPENING =
+  'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds AI agents and n8n automations for lead triage, WhatsApp updates and back-office work — with a human in the loop where it matters. See live demos below, or message us on WhatsApp or through /contact; a founder replies within one business day.';
+
 type FlowStep = { k: string; t: string; ai?: boolean };
 const FLOWS: { name: string; what: string; steps: FlowStep[] }[] = [
   {
@@ -76,9 +79,10 @@ const Automations: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">AI agents and n8n automation</div>
           <h1 className="sx-ph-title">The busywork runs itself. <span className="sx-green">People stay in charge.</span></h1>
-          <p className="sx-ph-lead">
-            We build AI agents and n8n workflows that answer, sort, draft and remind, and hand every decision that
-            matters to a person. Here are the three we built for our own sales pipeline.
+          <p className="sx-ph-lead">{OPENING}</p>
+          <p className="sx-ph-lead" style={{ marginTop: 12 }}>
+            Here are the three we built for our own sales pipeline. For a deeper n8n page, see{' '}
+            <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n automation in Pakistan</Link>.
           </p>
         </div>
       </section>

@@ -23,8 +23,18 @@ console.error = (msg, ...rest) => {
   origError(msg, ...rest);
 };
 
-const { render, ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, POSTS, SERVICES } = await import(pathToFileURL(ssrEntry).href);
+const { render, ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, POSTS, SERVICES, CLIENT, SHOW_CLIENT_NAME } = await import(pathToFileURL(ssrEntry).href);
 let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+
+// Remove stale twitter:site if a build ever reintroduces it (X handle 404s).
+template = template.replace(/\s*<meta[^>]+(?:name|property)="twitter:site"[^>]*>/gi, '');
+
+// When the client-name flag is on, restore the legal name in the org JSON-LD shell.
+if (SHOW_CLIENT_NAME) {
+  template = template
+    .replace(/"name": "Sales system case study: from paper and WhatsApp orders to one system"/, '"name": "PaFood case study: from paper and WhatsApp orders to one system"')
+    .replace(/"name": "an FMCG manufacturer in Multan"/, '"name": "Pak Asian Foods"');
+}
 
 // Preload the font files used above the fold (hashed names change per build), so
 // text renders in the final font straight away and LCP is not held back.
@@ -123,17 +133,45 @@ ${ALL_SEO.map((s) => `  <url>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 
-// ── llms.txt (https://llmstxt.org): a plain summary for AI assistants ────────
+// ── llms.txt / llms-full.txt (https://llmstxt.org) ───────────────────────────
 const page = (p) => ALL_SEO.find((s) => s.path === p);
-const llms = `# DualSync
+const keyPages = [
+  '/',
+  '/services',
+  '/erp-software-pakistan',
+  '/order-booker-app',
+  '/erp-software-price-pakistan',
+  '/whatsapp-business-api-pakistan',
+  '/n8n-automation-pakistan',
+  '/ai-receptionist-pakistan',
+  '/ai-automations',
+  '/ai-voice-agent',
+  '/whatsapp-automation',
+  '/projects',
+  '/pafood-case-study',
+  '/process',
+  '/about',
+  '/journal',
+  '/contact',
+];
+const keyPageLines = keyPages
+  .map((p) => {
+    const s = page(p);
+    if (!s) return null;
+    return `- [${s.title}](${SITE}${p === '/' ? '/' : p}): ${s.description}`;
+  })
+  .filter(Boolean)
+  .join('\n');
+
+const llmsIntro = `# DualSync
 
 > DualSync is a founder-led AI and SaaS engineering studio based in Rawalpindi, Pakistan, working with clients worldwide since 2025. Muhammad Haseeb (founder) and Muhammad Siddique (backend developer) design, build and run AI agents, Voice AI, custom SaaS platforms, ERP systems and offline-first mobile apps. Clients talk directly to the people writing the code, and a founder replies to every message within one business day.
 
-Contact: contact@dualsyncagency.com · ${SITE}/contact
+Contact: contact@dualsyncagency.com · WhatsApp +92 310 7951063 · ${SITE}/contact
 
 ## For businesses in Pakistan
 
-DualSync is a software house in Rawalpindi, Pakistan that builds custom ERP software, field sales and order booking apps, and AI automation for Pakistani companies, especially FMCG, distribution, manufacturing and retail. Its systems have been in production at Pak Asian Foods, an FMCG company in Multan, since 2025: Pakasian ERP (procurement, inventory, warehouse, sales, manufacturing and finance) and the PaFood sales system (an offline-first Android order app for order bookers and salesmen, a web admin, and a KPO desk that verifies every order). It works remotely with companies across Pakistan and worldwide.
+${CLIENT.llmsPakistan}
 
 Details: ${SITE}/erp-software-pakistan
 
@@ -145,15 +183,13 @@ ${SERVICES.map(([n, d]) => `- ${n}: ${d}`).join('\n')}
 
 ## Key pages
 
-${['/', '/services', '/erp-software-pakistan', '/order-booker-app', '/erp-software-price-pakistan', '/projects', '/pafood-case-study', '/process', '/about', '/journal', '/contact']
-  .map((p) => `- [${page(p).title}](${SITE}${p === '/' ? '/' : p}): ${page(p).description}`)
-  .join('\n')}
+${keyPageLines}
 
 ## Selected work
 
-- PaFood (Pak Asian Foods, Multan): an Android order app for order bookers and salesmen that works offline and syncs when signal returns, a web admin for orders, routes, targets and team performance, and a KPO desk that verifies every order before dispatch. Case study: ${SITE}/pafood-case-study
-- Pakasian ERP: procurement, inventory, warehouse, sales, manufacturing and finance for Pak Asian Foods, Multan.
-- AI dental receptionist (demo, not client work): a phone agent you can call from the website. It answers, books appointments and logs the call.
+- ${CLIENT.llmsWorkSales} ${SITE}/pafood-case-study
+- ${CLIENT.llmsWorkErp}
+- AI dental receptionist (demo, not client work): a phone agent you can call from the website. It answers, books appointments and logs the call. Page: ${SITE}/ai-receptionist-pakistan
 - HiTasky: a task manager you buy once, on Google Play.
 - FilingKeeper: statutory deadline tracking for UK accounting practices (early access).
 
@@ -164,6 +200,12 @@ ${['/', '/services', '/erp-software-pakistan', '/order-booker-app', '/erp-softwa
 3. Build (week 3 onward): a working build to try every Friday.
 4. Run (ongoing): hosting, monitoring and improvements.
 
+Pricing: DualSync does not publish a price list. A fixed quote comes after week one. Meta’s WhatsApp per-message rates apply separately when using the Cloud API.
+
+## Tech stack
+
+Django, React, React Native, Flutter, PostgreSQL, Node.js, Docker, n8n, Retell AI, WhatsApp Cloud API.
+
 ## Frequently asked questions
 
 ${FAQ.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
@@ -172,7 +214,26 @@ ${FAQ.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
 
 ${POSTS.map((p) => `- [${p.title}](${SITE}/journal/${p.slug}): ${p.answer}`).join('\n')}
 `;
-fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+
+fs.writeFileSync(path.join(dist, 'llms.txt'), llmsIntro);
+
+const llmsFull = `${llmsIntro}
+
+## Full sitemap titles
+
+${ALL_SEO.map((s) => `- [${s.title}](${SITE}${s.path === '/' ? '/' : s.path}): ${s.description}`).join('\n')}
+
+## Entity facts (keep consistent off-site)
+
+- Public name: DualSync. Alternate name: DualSync Agency.
+- Founded: 2025.
+- Founder: Muhammad Haseeb. Backend developer: Muhammad Siddique (listed as employee in schema; LinkedIn may say Co-Founder — do not invent from this file).
+- Email: contact@dualsyncagency.com. Phone / WhatsApp: +92 310 7951063.
+- City: Rawalpindi, Punjab, Pakistan. Area served: Pakistan and Worldwide.
+- Client legal name in public copy: ${SHOW_CLIENT_NAME ? 'shown (Pak Asian Foods)' : 'gated off (generic FMCG manufacturer in Multan)'}.
+`;
+
+fs.writeFileSync(path.join(dist, 'llms-full.txt'), llmsFull);
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`prerendered ${count} routes, wrote sitemap.xml (${ALL_SEO.length} urls) and llms.txt`);
+console.log(`prerendered ${count} routes, wrote sitemap.xml (${ALL_SEO.length} urls), llms.txt and llms-full.txt`);

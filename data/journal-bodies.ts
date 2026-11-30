@@ -4,6 +4,7 @@
  */
 
 import type { Post } from './journal';
+import { CLIENT, SHOW_CLIENT_NAME } from './siteFlags';
 
 export type Block =
   | { t: 'p'; c: string }
@@ -16,7 +17,9 @@ export const BODIES: Record<string, Block[]> = {
   "offline-first-field-app-no-signal": [
     {
       "t": "p",
-      "c": "Order bookers for Pak Asian Foods work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So PaFood follows one rule: the phone is the first place a record lives, and the network is just how it travels."
+      "c": SHOW_CLIENT_NAME
+        ? 'Order bookers for Pak Asian Foods work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So PaFood follows one rule: the phone is the first place a record lives, and the network is just how it travels.'
+        : `Order bookers for ${CLIENT.legal} work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So the sales system follows one rule: the phone is the first place a record lives, and the network is just how it travels.`,
     },
     {
       "t": "h2",
@@ -245,7 +248,9 @@ export const BODIES: Record<string, Block[]> = {
   "postgresql-schema-orders-routes-targets": [
     {
       "t": "p",
-      "c": "We design the schema before the screens, because everything else sits on it. PaFood runs orders, routes, targets and cash for a food distributor, and the decisions below are the ones that kept it understandable as it grew."
+      "c": SHOW_CLIENT_NAME
+        ? 'We design the schema before the screens, because everything else sits on it. PaFood runs orders, routes, targets and cash for a food distributor, and the decisions below are the ones that kept it understandable as it grew.'
+        : 'We design the schema before the screens, because everything else sits on it. The sales system runs orders, routes, targets and cash for a food distributor, and the decisions below are the ones that kept it understandable as it grew.',
     },
     {
       "t": "h2",
@@ -253,7 +258,9 @@ export const BODIES: Record<string, Block[]> = {
     },
     {
       "t": "p",
-      "c": "A route is a plan: which shops a booker should visit. What happened on a given day is different: when the route was started, which shops were actually visited, and where the phone was. PaFood keeps these apart, with `routes` and `route_shops` for the plan and `route_sessions` and `visits` for reality."
+      "c": SHOW_CLIENT_NAME
+        ? 'A route is a plan: which shops a booker should visit. What happened on a given day is different: when the route was started, which shops were actually visited, and where the phone was. PaFood keeps these apart, with `routes` and `route_shops` for the plan and `route_sessions` and `visits` for reality.'
+        : 'A route is a plan: which shops a booker should visit. What happened on a given day is different: when the route was started, which shops were actually visited, and where the phone was. The sales system keeps these apart, with `routes` and `route_shops` for the plan and `route_sessions` and `visits` for reality.',
     },
     {
       "t": "p",

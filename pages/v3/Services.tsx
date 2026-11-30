@@ -24,7 +24,12 @@ const Services: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">Services</div>
           <h1 className="sx-ph-title">Nine ways we make your business <span className="sx-green">run itself.</span></h1>
-          <p className="sx-ph-lead">Five core engineering services, four supporting crafts. Every one is scoped and built by the founder you talk to.</p>
+          <p className="sx-ph-lead">
+            DualSync is a founder-led software studio in Rawalpindi, Pakistan. Five core engineering services and four
+            supporting crafts cover AI agents, Voice AI, custom SaaS, ERP and mobile apps — every one scoped and built
+            by the founder you talk to. Start on WhatsApp or through <Link to="/contact">contact</Link>; a founder
+            replies within one business day.
+          </p>
         </div>
       </section>
       <section className="sx-paper">
@@ -54,6 +59,9 @@ const Services: React.FC = () => {
               <div>
                 <h2 className="sx-svc-title">Voice AI</h2>
                 <p className="sx-svc-desc">Phone agents that answer every call, qualify, book and write it all back to your systems.</p>
+                <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>
+                {' · '}
+                <Link to="/ai-receptionist-pakistan" className="v3-inline-link">AI receptionist in Pakistan</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">Inbound support and reception</li>
@@ -118,12 +126,18 @@ const Services: React.FC = () => {
               <div className="v3-cell-k">Automation</div>
               <div className="v3-cell-t">n8n workflows</div>
               <p className="v3-cell-p">Custom nodes, lead routing, invoices and reports, self-hosted on AWS or Hetzner.</p>
+              <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n automation in Pakistan</Link>
+              {' · '}
+              <Link to="/ai-automations" className="v3-inline-link">AI agents &amp; demos</Link>
             </div>
             <div className="v3-cell v3-c-5 v3-cell-white">
                             <Illo name="chat" className="v3-illo-sm" />
                             <div className="v3-cell-k">Messaging</div>
               <div className="v3-cell-t">WhatsApp systems</div>
               <p className="v3-cell-p">Order and shipping updates, routing, a shared inbox and broadcasts on the official Cloud API.</p>
+              <Link to="/whatsapp-business-api-pakistan" className="v3-inline-link">WhatsApp Business API</Link>
+              {' · '}
+              <Link to="/whatsapp-automation" className="v3-inline-link">Chat assistant</Link>
             </div>
             <div className="v3-cell">
               <span className="v3-cell-ic"><Icon name="pen" /></span>

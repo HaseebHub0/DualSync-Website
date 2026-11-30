@@ -3,22 +3,23 @@ import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import FaqList from '../../components/v3/FaqList';
+import DemoShot from '../../components/v3/DemoShot';
 import Icon from '../../components/v3/Icon';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { ORDER_FAQ, seoProps } from '../../data/seo';
+import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 
 /**
  * /order-booker-app: the landing page for field-sales / order booking, and the
  * page WhatsApp ads should send people to. Every fact here is something the
- * PaFood system really does (see /pafood-case-study and the offline-first
+ * sales system really does (see /pafood-case-study and the offline-first
  * journal post). No prices, no results, no client numbers.
  *
- * TODO(Haseeb): add 2 or 3 screenshots with demo data (not the real PaFood
- * console: it shows the client's real percentages) in a "What it looks like"
- * section, and a team size only if it is a real number you can share.
+ * TODO(Haseeb): drop in three demo-data screenshots (phone / laptop frames)
+ * once Studio has them — never re-use live PaFood console shots with real %.
  */
 const NUMBER = '923107951063';
 const BASE_TEXT = 'Order booker app ke baare mein baat karni hai';
@@ -128,11 +129,25 @@ const OrderBooker: React.FC = () => {
               <p className="v3-cell-p">Shops and orders created with no signal show as not yet synced, so nothing seems to vanish.</p>
             </div>
           </div>
-          <p className="v3-flow-note">The engineering behind it: <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">how we made PaFood work with no signal</Link>.</p>
+          <p className="v3-flow-note">The engineering behind it: <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>.</p>
         </div>
       </section>
 
       <section className="v3-sec">
+        <div className="sx-wrap">
+          <div className="sx-label">What it looks like</div>
+          <h2 className="sx-h2">Phone and admin, <Em>on demo data.</Em></h2>
+          <p className="v3-prose">Screenshots use demo data only. Live client metrics are never shown here.</p>
+          {/* TODO(Haseeb): replace these three placeholders with demo-data .webp frames */}
+          <div className="v3-demo-shots">
+            <DemoShot title="Order booker app · Phone route" />
+            <DemoShot title="Order booker app · Shop order" />
+            <DemoShot title="Order booker app · Web admin" />
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">
           <div className="sx-label">What the office gets</div>
           <h2 className="sx-h2">One place to see <Em>the whole field.</Em></h2>
@@ -151,7 +166,7 @@ const OrderBooker: React.FC = () => {
         </div>
       </section>
 
-      <section className="v3-sec v3-sec-paper">
+      <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">Custom or a monthly app?</div>
           <h2 className="sx-h2">An honest <Hl>comparison.</Hl></h2>
@@ -172,19 +187,16 @@ const OrderBooker: React.FC = () => {
         </div>
       </section>
 
-      <section className="v3-sec">
+      <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">
           <div className="sx-label">Proof</div>
-          <h2 className="sx-h2">Running at <Hl>Pak Asian Foods.</Hl></h2>
-          <p className="v3-prose">
-            PaFood is an Android order app for order bookers and salesmen, a web admin and a KPO desk, in production at
-            Pak Asian Foods in Multan since 2025. It replaced paper slips and WhatsApp photos with one system.
-          </p>
-          <p className="v3-prose"><Link to="/pafood-case-study" className="v3-inline-link">Read the PaFood case study</Link></p>
+          <h2 className="sx-h2">Running at <Hl>{CLIENT.proofH2}</Hl></h2>
+          <p className="v3-prose">{CLIENT.proofBody}</p>
+          <p className="v3-prose"><Link to="/pafood-case-study" className="v3-inline-link">{CLIENT.proofLink}</Link></p>
         </div>
       </section>
 
-      <section className="v3-sec v3-sec-paper">
+      <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">How a project runs</div>
           <h2 className="sx-h2">A fixed quote <Em>before we build.</Em></h2>

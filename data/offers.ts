@@ -39,7 +39,7 @@ export const OFFERS: Offer[] = [
     title: 'Never miss a call again.',
     titleEm: 'An AI answers, books and logs it.',
     lead:
-      'An AI phone agent answers every call in your voice and language, answers common questions, books the appointment in your calendar and sends you a written summary. Anything it cannot handle goes to a person.',
+      'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds AI voice receptionists for clinics and other enquiry-heavy businesses. An AI phone agent answers every call in your voice and language, books appointments and sends you a written summary; anything it cannot handle goes to a person. Message us on WhatsApp or through /contact — a founder replies within one business day.',
     forWho: ['Clinics and dental practices', 'Real estate agencies', 'Salons, gyms and schools', 'Home-service and repair companies', 'Restaurants taking bookings'],
     does: [
       { t: 'Answers every call', p: 'Day, night and when your team is busy. No hold music, no voicemail.' },
@@ -82,7 +82,7 @@ export const OFFERS: Offer[] = [
     title: 'Answer every message in seconds.',
     titleEm: 'Keep the leads, hand over the sale.',
     lead:
-      'An AI assistant on your WhatsApp Business number and website that answers common questions, collects the customer’s details and passes a qualified lead to you with a short summary. You stay in charge of prices and promises.',
+      'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds WhatsApp Business API chat assistants for shops and local services. An AI assistant on your WhatsApp Business number and website answers common questions, collects details and passes qualified leads to you — you stay in charge of prices and promises. Message us on WhatsApp or through /contact; a founder replies within one business day.',
     forWho: ['Online shops and fashion brands', 'Clinics and salons', 'Real estate agents', 'Agencies and local services', 'Anyone who gets the same ten questions every day'],
     does: [
       { t: 'Instant first reply', p: 'Customers get an answer in seconds instead of waiting for someone to pick up the phone.' },
