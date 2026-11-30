@@ -225,6 +225,7 @@ const STATIC: Seo[] = [
         articleSection: 'Case study',
         datePublished: '2026-11-27',
         dateModified: '2026-11-30',
+        image: [`${SITE}/assets/work/pafood-overview.webp`, `${SITE}/assets/work/pafood-analytics.webp`],
         inLanguage: 'en',
         mainEntityOfPage: `${SITE}/pafood-case-study`,
         author: { '@id': ORG_ID },

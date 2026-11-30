@@ -7,7 +7,6 @@ import { useSEO } from '../../hooks/useSEO';
 import { HOME_FAQ, seoProps } from '../../data/seo';
 import FaqList from '../../components/v3/FaqList';
 import LiveDemos from '../../components/v3/LiveDemos';
-import DemoShot from '../../components/v3/DemoShot';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
@@ -253,8 +252,7 @@ const Home: React.FC = () => {
           <Link to="/pafood-case-study" className="ds-work-main">
             <div className="ds-eyebrow ds-on-dark">{CLIENT.homeWorkTitle}</div>
             <div className="ds-work-title">Paper and WhatsApp orders, replaced with one system.</div>
-            {/* TODO(Haseeb): replace with demo-data screenshot — do not re-use pafood-overview.webp until +171% is gone */}
-            <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} />
+            <img className="v3-work-shot" src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} admin console overview`} />
           </Link>
           <div className="ds-work-side">
             <Link to="/projects" className="ds-work-card ds-work-card-g">

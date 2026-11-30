@@ -5,7 +5,6 @@ import CreativeVideo from '../../components/v3/CreativeVideo';
 import Footer from '../../components/v3/Footer';
 import LiveDemos from '../../components/v3/LiveDemos';
 import { Em } from '../../components/v3/Type';
-import DemoShot from '../../components/v3/DemoShot';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
@@ -48,8 +47,15 @@ const Projects: React.FC = () => {
               </div>
               <div className="sx-feature-link">Read the case study</div>
             </div>
-            {/* TODO(Haseeb): replace with demo-data screenshot — do not re-use pafood-overview.webp until +171% is gone */}
-            <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} />
+            <figure className="sx-dash v3-shot">
+              <div className="sx-dash-top">
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-title">{CLIENT.salesLabel} · Admin overview</span>
+              </div>
+              <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} admin console overview with sales performance and revenue analytics`} />
+            </figure>
           </Link>
           {/* ERP screenshots keep money figures blurred; labels follow SHOW_CLIENT_NAME. */}
           <div className="sx-feature sx-feature-top v3-shot-feature">

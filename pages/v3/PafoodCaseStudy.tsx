@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
-import DemoShot from '../../components/v3/DemoShot';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Hl, Em } from '../../components/v3/Type';
@@ -77,9 +76,24 @@ const PafoodCaseStudy: React.FC = () => {
               <p className="v3-cell-p">Every order is verified before it reaches dispatch, so bad orders stop at the door.</p>
             </div>
           </div>
-          {/* TODO(Haseeb): replace with demo-data screenshots — do not re-use pafood-overview/analytics.webp until live metrics are gone */}
-          <DemoShot title={`${CLIENT.salesLabel} · Admin overview`} wide />
-          <DemoShot title={`${CLIENT.salesLabel} · Analytics & reports`} wide />
+          <figure className="sx-dash v3-shot sx-dash-wide">
+            <div className="sx-dash-top">
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-title">{CLIENT.salesLabel} · Admin overview</span>
+            </div>
+            <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} admin console overview with sales performance, cash flow and revenue analytics`} />
+          </figure>
+          <figure className="sx-dash v3-shot sx-dash-wide">
+            <div className="sx-dash-top">
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-dot" />
+              <span className="sx-dash-title">{CLIENT.salesLabel} · Analytics &amp; reports</span>
+            </div>
+            <img src="/assets/work/pafood-analytics.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} analytics and reports with period filters, booker day view and sales, cash and credit cards`} />
+          </figure>
         </div>
       </section>
       <section className="v3-sec v3-sec-paper">

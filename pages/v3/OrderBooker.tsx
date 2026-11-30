@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import FaqList from '../../components/v3/FaqList';
-import DemoShot from '../../components/v3/DemoShot';
 import Icon from '../../components/v3/Icon';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
@@ -15,11 +14,8 @@ import { track } from '../../lib/analytics';
 /**
  * /order-booker-app: the landing page for field-sales / order booking, and the
  * page WhatsApp ads should send people to. Every fact here is something the
- * sales system really does (see /pafood-case-study and the offline-first
- * journal post). No prices, no results, no client numbers.
- *
- * TODO(Haseeb): drop in three demo-data screenshots (phone / laptop frames)
- * once Studio has them — never re-use live PaFood console shots with real %.
+ * PaFood system really does (see /pafood-case-study and the offline-first
+ * journal post). No prices, no invented results.
  */
 const NUMBER = '923107951063';
 const BASE_TEXT = 'Order booker app ke baare mein baat karni hai';
@@ -136,13 +132,38 @@ const OrderBooker: React.FC = () => {
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">What it looks like</div>
-          <h2 className="sx-h2">Phone and admin, <Em>on demo data.</Em></h2>
-          <p className="v3-prose">Screenshots use demo data only. Live client metrics are never shown here.</p>
-          {/* TODO(Haseeb): replace these three placeholders with demo-data .webp frames */}
+          <h2 className="sx-h2">Admin and reports <Em>in production.</Em></h2>
+          <p className="v3-prose">
+            Real screens from the {CLIENT.salesLabel} sales system running at {CLIENT.legalInMultan}.
+          </p>
           <div className="v3-demo-shots">
-            <DemoShot title="Order booker app · Phone route" />
-            <DemoShot title="Order booker app · Shop order" />
-            <DemoShot title="Order booker app · Web admin" />
+            <figure className="sx-dash v3-shot">
+              <div className="sx-dash-top">
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-title">{CLIENT.salesLabel} · Admin overview</span>
+              </div>
+              <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} admin console overview`} />
+            </figure>
+            <figure className="sx-dash v3-shot">
+              <div className="sx-dash-top">
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-title">{CLIENT.salesLabel} · Analytics</span>
+              </div>
+              <img src="/assets/work/pafood-analytics.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} analytics and reports`} />
+            </figure>
+            <figure className="sx-dash v3-shot">
+              <div className="sx-dash-top">
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-dot" />
+                <span className="sx-dash-title">{CLIENT.erpDashTitle}</span>
+              </div>
+              <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt={CLIENT.erpDashAlt} />
+            </figure>
           </div>
         </div>
       </section>
