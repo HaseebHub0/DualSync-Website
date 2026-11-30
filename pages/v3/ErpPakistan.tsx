@@ -102,9 +102,7 @@ const ErpPakistan: React.FC = () => {
           <p className="v3-prose">
             Search for “best ERP software in Pakistan” and you will see subscription products,{' '}
             <a className="v3-inline-link" href="https://www.odoo.com/" target="_blank" rel="noopener noreferrer">Odoo</a>
-            {' '}and ERPNext partners,{' '}
-            <a className="v3-inline-link" href="https://www.sap.com/products/erp/business-one.html" target="_blank" rel="noopener noreferrer">SAP Business One</a>
-            {' '}and Dynamics 365 Business Central implementers, and custom ERP development companies.
+            {' '}and ERPNext partners, SAP Business One and Dynamics 365 Business Central implementers, and custom ERP development companies.
             DualSync sits in the last group: we build custom ERP software Pakistan manufacturers actually run, including the offline field layer those product lists often treat as an add-on.
             Read more on{' '}
             <Link to="/services" className="v3-inline-link">our services</Link>
