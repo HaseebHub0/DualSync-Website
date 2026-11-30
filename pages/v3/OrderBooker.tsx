@@ -204,7 +204,12 @@ const OrderBooker: React.FC = () => {
               </tbody>
             </table>
           </div>
-          <p className="v3-flow-note">If a ready-made app is enough for you, we will say so. See also <Link to="/erp-software-price-pakistan" className="v3-inline-link">what an ERP and its apps cost</Link>.</p>
+          <p className="v3-flow-note">
+            If a ready-made app is enough for you, we will say so. Full comparison:{' '}
+            <Link to="/journal/offline-field-sales-apps-comparison" className="v3-inline-link">offline field sales apps for distributors</Link>
+            {' · '}
+            <Link to="/erp-software-price-pakistan" className="v3-inline-link">what an ERP and its apps cost</Link>.
+          </p>
         </div>
       </section>
 

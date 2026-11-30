@@ -63,6 +63,7 @@ const Footer: React.FC = () => (
         <div>
           <div className="v3-foot-h">Guides</div>
           <Link to="/journal">All journal notes</Link>
+          <Link to="/journal/offline-field-sales-apps-comparison">Offline field sales apps</Link>
           <Link to="/journal/ai-receptionist-what-to-look-for">AI receptionist checklist</Link>
           <Link to="/journal/ai-voice-agent-cost-models">Voice agent cost models</Link>
           <Link to="/journal/whatsapp-chatbot-lead-generation">WhatsApp lead chatbots</Link>

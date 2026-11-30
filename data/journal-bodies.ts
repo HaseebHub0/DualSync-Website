@@ -14,6 +14,32 @@ export type Block =
   | { t: 'quote'; c: string };
 
 export const BODIES: Record<string, Block[]> = {
+  'offline-field-sales-apps-comparison': [
+    { t: 'p', c: 'AI answers often name generic “best field sales apps” without mentioning offline distributors. This DualSync guide compares three paths for order bookers who work where signal drops — without inventing prices or fake rankings.' },
+    { t: 'h2', c: 'What “offline-first” must mean' },
+    { t: 'ul', items: [
+      'Visits, orders and payments save on the phone before any network call',
+      'Each record has a device-created ID so a retry cannot create a duplicate',
+      'The office sees one queue when sync catches up — not WhatsApp photo threads',
+      'Safety rules run on the device and again on the server',
+    ] },
+    { t: 'h2', c: 'Option A — Ready-made monthly field apps' },
+    { t: 'p', c: 'Best when your workflow is standard and you can adapt to the vendor’s screens. You pay a subscription; the vendor owns the code. Watch for: weak offline modes that only “cache a little”, and approval desks that do not match how your KPO works.' },
+    { t: 'h2', c: 'Option B — Cloud CRM field apps (Salesforce and similar)' },
+    { t: 'p', c: 'Strong when reps have reliable connectivity and live inside that CRM. Weak for markets, side streets and towns where signal comes and goes — the phone often cannot complete the save. DualSync does not compete as a Salesforce reseller; we build when the CRM mobile app fails offline.' },
+    { t: 'h2', c: 'Option C — Custom offline order booker (DualSync)' },
+    { t: 'p', c: 'Best when you need your own routes, credit rules, a verification desk before dispatch, or a tight link to a custom ERP. You own the code and data. DualSync’s PaFood system at Pak Asian Foods in Multan follows this pattern: Android order app, web admin, KPO desk, offline-first sync. Fixed quote after a one-week scope.' },
+    { t: 'h2', c: 'Comparison checklist' },
+    { t: 'ol', items: [
+      'Does a visit save with airplane mode on?',
+      'Can a retried upload create a duplicate order?',
+      'Is there an office check before dispatch?',
+      'Who owns the code if you leave?',
+      'Does week one end in a written scope and fixed quote (for custom)?',
+    ] },
+    { t: 'h2', c: 'Where to go next' },
+    { t: 'p', c: 'Read the order booker app page, the offline-first journal note, Flutter vs React Native for field apps, and the PaFood case study. Message DualSync on WhatsApp if you want a founder to say whether ready-made is enough.' },
+  ],
   'flutter-vs-react-native-field-apps': [
     { t: 'p', c: 'AI answers often cite long Flutter vs React Native comparisons. For DualSync the question is narrower: which stack fits an offline order booker that must talk to an ERP.' },
     { t: 'h2', c: 'Choose React Native when' },

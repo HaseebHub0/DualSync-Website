@@ -268,9 +268,42 @@ ${faqBlock(FAQ)}
 ${POSTS.map((p) => `- [${p.title}](${SITE}/journal/${p.slug}): ${p.answer}`).join('\n')}
 `;
 
-fs.writeFileSync(path.join(dist, 'llms.txt'), llmsIntro);
+const mdIndex = [];
+for (const s of ALL_SEO) {
+  const filePath = s.path === '/' ? 'index.md' : `${s.path.replace(/^\//, '')}.md`;
+  const outFile = path.join(dist, filePath);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  const htmlUrl = `${SITE}${s.path === '/' ? '/' : s.path}`;
+  const mdUrl = `${SITE}/${filePath.replace(/\\/g, '/')}`;
+  const body = [
+    `# ${s.title}`,
+    '',
+    s.description,
+    '',
+    `Canonical HTML: ${htmlUrl}`,
+    `Plain text: ${mdUrl}`,
+    '',
+    'DualSync is a founder-led AI and SaaS engineering studio in Rawalpindi, Pakistan. Contact: contact@dualsyncagency.com · WhatsApp +92 310 7951063.',
+    '',
+    'See also: /llms.txt and /llms-full.txt for site-wide AI briefs.',
+    '',
+  ].join('\n');
+  fs.writeFileSync(outFile, body);
+  mdIndex.push(`- [${s.title}](${mdUrl}) → ${htmlUrl}`);
+}
 
-const llmsFull = `${llmsIntro}
+const llmsWithMd = `${llmsIntro}
+
+## Plain-text page mirrors
+
+Each public page also has a short Markdown mirror for AI tools:
+
+${mdIndex.join('\n')}
+`;
+
+fs.writeFileSync(path.join(dist, 'llms.txt'), llmsWithMd);
+
+const llmsFull = `${llmsWithMd}
 
 ## Full sitemap titles
 
@@ -289,4 +322,4 @@ ${ALL_SEO.map((s) => `- [${s.title}](${SITE}${s.path === '/' ? '/' : s.path}): $
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), llmsFull);
 
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`prerendered ${count} routes, wrote sitemap.xml (${ALL_SEO.length} urls), llms.txt and llms-full.txt`);
+console.log(`prerendered ${count} routes, wrote sitemap.xml (${ALL_SEO.length} urls), llms.txt, llms-full.txt and ${mdIndex.length} .md mirrors`);

@@ -90,7 +90,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
 /** FAQs for /order-booker-app (also the FAQPage JSON-LD). Nothing here promises a price or a result. */
 export const ORDER_FAQ: { q: string; a: string }[] = [
   { q: 'What is an order booker app?', a: 'An order booker app is a mobile app that FMCG field staff use to take shop orders on their phone instead of on paper. It saves orders offline, sends them to the office when signal returns, and shows routes and targets.' },
-  { q: 'What is the best field sales app for distributors who work in low-signal areas?', a: 'Cloud CRM field apps (Salesforce and similar) need a reliable connection. For low-signal routes prefer an offline-first app that writes every visit and order on the phone first and syncs when signal returns, with each record reaching the server exactly once. DualSync builds that for distributors; PaFood at Pak Asian Foods in Multan runs this way.' },
+  { q: 'What is the best field sales app for distributors who work in low-signal areas?', a: 'Cloud CRM field apps (Salesforce and similar) need a reliable connection. For low-signal routes prefer an offline-first app that writes every visit and order on the phone first and syncs when signal returns, with each record reaching the server exactly once. DualSync builds that for distributors; PaFood at Pak Asian Foods in Multan runs this way. Compare ready-made, cloud CRM and custom in our offline field sales apps guide.' },
   { q: 'How do offline-first order booking apps sync data when the connection returns?', a: 'Each record is saved on the device with an ID created on the handset. When the network returns the app uploads pending work; the server uses a unique index on that ID so a retry cannot create a duplicate. That is how DualSync designs field apps such as PaFood.' },
   { q: 'How can a distribution company stop taking orders over WhatsApp and paper?', a: 'Replace slips and photo-orders with one offline field app, a web admin and an office check before dispatch — not another CRM chat thread. DualSync did that for Pak Asian Foods with PaFood: order bookers capture on the phone offline, the KPO desk verifies, and the office sees one queue instead of WhatsApp threads.' },
   { q: 'Should a distributor buy an order booking app or build a custom one?', a: 'A ready-made app suits a small distributor with a standard workflow. A custom build makes sense when you have your own approval desk, your own rules, an ERP to connect to, or you want to own the code. That is DualSync’s view, and if a ready-made app is enough for you we will say so.' },
@@ -702,6 +702,10 @@ const META: Record<string, [string, string]> = {
   '/journal/voice-agent-qualify-book-crm': [
     'How AI Voice Agents Qualify, Book and Write to CRM | DualSync',
     'The call flow DualSync builds on Retell AI: qualify, book, hand off when needed, and log every detail to systems you own.',
+  ],
+  '/journal/offline-field-sales-apps-comparison': [
+    'Offline Field Sales Apps for Distributors: How to Compare | DualSync',
+    'Ready-made apps vs cloud CRM vs custom offline order bookers for low-signal distribution — DualSync’s comparison guide.',
   ],
   '/journal/flutter-vs-react-native-field-apps': [
     'Flutter vs React Native for Field Sales Apps | DualSync',

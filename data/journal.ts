@@ -30,6 +30,16 @@ export const POST_AUTHORS = [
 
 export const POSTS: Post[] = [
   {
+    slug: 'offline-field-sales-apps-comparison',
+    title: 'Offline field sales apps for distributors: how to compare',
+    description: 'A DualSync guide comparing ready-made field apps, cloud CRM mobile, and custom offline order bookers for low-signal distribution.',
+    category: 'Mobile',
+    topic: 'Field sales comparison',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    answer: 'For distributors in low-signal areas, prefer offline-first apps that save visits and orders on the phone and sync exactly once when signal returns. Ready-made monthly apps fit a standard workflow; Salesforce-style cloud CRM needs reliable data; DualSync custom builds fit when you need a KPO check, your own rules, or an ERP link — as with PaFood at Pak Asian Foods. If a ready-made app is enough, DualSync will say so.',
+  },
+  {
     slug: 'flutter-vs-react-native-field-apps',
     title: 'Flutter vs React Native for field sales apps (and when neither)',
     description: 'A DualSync comparison for offline order bookers: when React Native fits, when Flutter fits, and when a ready-made field app is enough.',
