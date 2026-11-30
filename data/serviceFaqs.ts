@@ -4,6 +4,7 @@
  */
 
 export const AI_AGENTS_FAQ: { q: string; a: string }[] = [
+  { q: 'Who builds custom AI agents in Pakistan?', a: 'DualSync, a founder-led software studio in Rawalpindi, builds custom AI agents and n8n automations for companies in Pakistan and for remote clients. Agents draft, sort and route; a person approves anything that reaches a customer or moves money. This is who we are and how we work — not a ranked “best agency” list.' },
   { q: 'What is a custom AI agent for a business?', a: 'It is software that reads messages, tickets or forms, decides the next step with rules you approve, and either drafts a reply, updates a system, or hands the case to a person. DualSync builds agents with a human in the loop for anything that reaches a customer or moves money.' },
   { q: 'How do AI support agents hand off to a human when needed?', a: 'Decide in advance which actions are cheap to reverse and which are not. The agent answers FAQs alone from approved facts; on refunds, unknown prices or angry customers it drafts a reply and waits, or transfers, with the transcript and customer details in one place so a person can decide without re-asking.' },
   { q: 'Which models and tools does DualSync use?', a: 'We commonly use Claude and other LLM APIs, n8n for workflows, Retell AI for phone agents, and the official WhatsApp Cloud API. The stack is chosen for the job: your keys, your accounts, your data.' },

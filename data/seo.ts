@@ -15,6 +15,33 @@ export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 const ORG_ID = `${SITE}/#organization`;
 
+/** One public entity. Wordmark stays DualSync; DualSync Agency is the alternate name. */
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'Organization'],
+  '@id': ORG_ID,
+  name: 'DualSync',
+  alternateName: 'DualSync Agency',
+  url: SITE,
+  email: 'contact@dualsyncagency.com',
+  telephone: '+92-310-7951063',
+  image: OG_IMAGE,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Rawalpindi',
+    addressRegion: 'Punjab',
+    addressCountry: 'PK',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Pakistan' },
+    { '@type': 'Place', name: 'Worldwide' },
+  ],
+  founder: { '@type': 'Person', name: 'Muhammad Haseeb', jobTitle: 'Founder' },
+  disambiguatingDescription:
+    'DualSync is a founder-led software studio in Rawalpindi, Pakistan that builds custom ERP, AI agents and SaaS. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com).',
+  sameAs: ['https://www.linkedin.com/company/dualsync-agency/'],
+};
+
 export type Seo = {
   path: string;
   title: string;
@@ -203,6 +230,7 @@ const STATIC: Seo[] = [
     title: 'DualSync | Custom ERP, AI agents and SaaS, built by a founder-led team in Pakistan',
     description: 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.',
     schema: [
+      organization,
       webPage('/', 'DualSync — AI & SaaS engineering studio', 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.'),
       {
         '@context': 'https://schema.org',
@@ -214,9 +242,9 @@ const STATIC: Seo[] = [
   {
     path: '/services',
     title: 'Services: AI agents, Voice AI, custom SaaS and ERP | DualSync',
-    description: 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the founder you talk to.',
+    description: 'Offer menu of what DualSync can build: AI agents, Voice AI, SaaS, ERP and mobile apps. Not a list of shipped case studies.',
     schema: [
-      webPage('/services', 'Services', 'AI agents, Voice AI, custom SaaS, enterprise systems and mobile apps, built by the founder you talk to.'),
+      webPage('/services', 'Services', 'Offer menu of what DualSync can build: AI agents, Voice AI, SaaS, ERP and mobile apps. Not a list of shipped case studies.'),
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -233,8 +261,8 @@ const STATIC: Seo[] = [
   {
     path: '/projects',
     title: 'Work: ERP, field apps, AI and SaaS in production | DualSync',
-    description: 'Systems that run real businesses: ERP, storefronts, mobile apps and AI.',
-    schema: [webPage('/projects', 'Work', 'Systems that run real businesses: ERP, storefronts, mobile apps and AI.', 'CollectionPage'), crumbs([['Work', '/projects']])],
+    description: 'Shipped systems already in production: ERP, field apps, AI and SaaS. This page is case studies, not the services menu.',
+    schema: [webPage('/projects', 'Work', 'Shipped systems already in production: ERP, field apps, AI and SaaS. This page is case studies, not the services menu.', 'CollectionPage'), crumbs([['Work', '/projects']])],
   },
   {
     path: '/pafood-case-study',
@@ -617,11 +645,11 @@ const META: Record<string, [string, string]> = {
   ],
   '/services': [
     'Services: AI Agents, Voice AI, SaaS and ERP | DualSync',
-    'AI agents, Voice AI, custom SaaS, ERP and offline-first mobile apps, plus n8n and WhatsApp automation, all built and run by the founder you talk to.'
+    'Offer menu: AI agents, Voice AI, SaaS, ERP, mobile apps, n8n and WhatsApp. What DualSync can build. Not shipped case studies.',
   ],
   '/projects': [
     'Work: ERP, Field Apps, AI and SaaS in Production | DualSync',
-    CLIENT.projectsMeta,
+    'Shipped work, not the services menu: ERP, field order apps, AI and SaaS already running in production.',
   ],
   '/pafood-case-study': [
     CLIENT.caseStudyTitle,

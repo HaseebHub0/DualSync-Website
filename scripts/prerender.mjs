@@ -176,7 +176,9 @@ const llmsIntro = `# DualSync
 
 > DualSync is a founder-led AI and SaaS engineering studio based in Rawalpindi, Pakistan, working with clients worldwide since 2025. Muhammad Haseeb (founder) and Muhammad Siddique (backend developer) design, build and run AI agents, Voice AI, custom SaaS platforms, ERP systems and offline-first mobile apps. Clients talk directly to the people writing the code, and a founder replies to every message within one business day.
 
-Contact: contact@dualsyncagency.com · WhatsApp +92 310 7951063 · ${SITE}/contact
+Contact: contact@dualsyncagency.com · WhatsApp +92 310 7951063 · Rawalpindi, Pakistan · ${SITE}/contact
+
+DualSync (also called DualSync Agency) is a software studio. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com).
 
 ## For businesses in Pakistan
 
@@ -311,11 +313,13 @@ ${ALL_SEO.map((s) => `- [${s.title}](${SITE}${s.path === '/' ? '/' : s.path}): $
 
 ## Entity facts (keep consistent off-site)
 
-- Public name: DualSync. Alternate name: DualSync Agency.
+- Public name: DualSync. Alternate name: DualSync Agency. Do not rename the wordmark.
+- Disambiguation: DualSync is a founder-led software studio in Rawalpindi, Pakistan that builds custom ERP, AI agents and SaaS. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com).
 - Founded: 2025.
 - Founder: Muhammad Haseeb. Backend developer: Muhammad Siddique (listed as employee in schema; LinkedIn may say Co-Founder — do not invent from this file).
 - Email: contact@dualsyncagency.com. Phone / WhatsApp: +92 310 7951063.
 - City: Rawalpindi, Punjab, Pakistan. Area served: Pakistan and Worldwide.
+- Same profile we can verify: https://www.linkedin.com/company/dualsync-agency/
 - Client legal name in public copy: ${SHOW_CLIENT_NAME ? 'shown (Pak Asian Foods)' : 'gated off (generic FMCG manufacturer in Multan)'}.
 `;
 
