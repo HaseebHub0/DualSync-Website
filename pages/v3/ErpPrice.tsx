@@ -24,7 +24,7 @@ import Week0Offer from '../../components/v3/Week0Offer';
  * them on the day (vendor pages change).
  */
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('ERP ke price ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about ERP pricing.')}`;
 
 const DRIVERS: [string, string][] = [
   ['Users and branches', 'More people and more locations mean more setup, more training and more to support.'],
@@ -89,17 +89,12 @@ const ErpPrice: React.FC = () => {
         <div className="sx-wrap sx-split">
           <div className="sx-label">The short answer</div>
           <h2 className="sx-statement">There is <Hl>no single price.</Hl> A subscription ERP is charged monthly, a custom ERP is a one-time build plus yearly support, and an international ERP adds a partner’s setup. Users, modules, a field app, FBR invoicing and support decide the total.</h2>
-          <p className="v3-urdu">
-            Pakistan mein ERP ka ek fixed rate nahi hota — users, modules, field app aur FBR se quote badalta hai.
-            Hum week one mein scope likh kar fixed quote dete hain; list price invent nahi karte.
-            Neeche calculator mein aap apni quotes daal kar teen saal ka farq dekh sakte ho.
-          </p>
         </div>
       </section>
 
       <section className="v3-sec">
         <div className="sx-wrap">
-          <YouOwnBox urdu note="Custom ERP path: code aur data aap ke. Hosting aap ke account mein — hum chala sakte hain." />
+          <YouOwnBox note="Custom ERP path: the code and data are yours. Hosting sits in your accounts — we can run it for you." />
         </div>
       </section>
 
@@ -231,7 +226,7 @@ const ErpPrice: React.FC = () => {
           <p className="sx-cta-p">A written scope and a fixed quote, in week one, before any build starts.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'ERP price WhatsApp')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
           <Link to="/contact" className="v3-inline-link v3-cta-alt">or use the contact form</Link>
         </div>

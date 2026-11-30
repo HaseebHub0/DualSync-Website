@@ -1383,18 +1383,6 @@ main:focus { outline: none; }
   .v3-ba-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Roman Urdu asides ────────────────────────────────────────────────────── */
-.v3-urdu {
-  margin: 20px 0 0;
-  max-width: 48ch;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: var(--v3-mist);
-  color: var(--v3-ink);
-  font-size: 16px;
-  line-height: 1.55;
-}
-
 /* ── Usage cost calculators ───────────────────────────────────────────────── */
 .v3-usage-block { margin-top: 36px; }
 .v3-usage-h {

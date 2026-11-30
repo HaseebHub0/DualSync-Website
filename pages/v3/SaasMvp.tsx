@@ -14,7 +14,7 @@ import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('SaaS MVP development ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about SaaS MVP development.')}`;
 
 /** /saas-mvp-development — custom SaaS and MVP builds for Pakistan + global founders. */
 const SaasMvp: React.FC = () => {
@@ -39,7 +39,7 @@ const SaasMvp: React.FC = () => {
           </p>
           <div className="v3-offer-cta">
             <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'SaaS WA')}>
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/process" className="v3-inline-link">how a project runs</Link>
           </div>
@@ -169,7 +169,7 @@ const SaasMvp: React.FC = () => {
           <p className="sx-cta-p">Tell us the workflow. A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'SaaS CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>

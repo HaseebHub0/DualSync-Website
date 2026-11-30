@@ -394,7 +394,7 @@ const ErpPakistan: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
-          <YouOwnBox urdu />
+          <YouOwnBox />
         </div>
       </section>
 

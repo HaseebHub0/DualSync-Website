@@ -18,7 +18,7 @@ const DEMOS: { to: string; tag: string; title: string; p: string; cta: string }[
     to: '/whatsapp-automation#demo',
     tag: 'Live chat',
     title: 'WhatsApp and website assistant',
-    p: 'Chat with a demo shop assistant in English or Roman Urdu. It takes orders and passes leads on.',
+    p: 'Chat with a demo shop assistant in English. It takes orders and passes leads on.',
     cta: 'Chat with the demo',
   },
   {

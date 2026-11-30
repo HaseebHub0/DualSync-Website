@@ -123,11 +123,11 @@ export const OFFERS: Offer[] = [
     chatDemo: {
       title: 'Chat with the demo assistant',
       p: [
-        'This is a live AI assistant for Noor Boutique, a made-up clothing shop. Ask about timings, delivery or sizes, or try placing an order, in English or Roman Urdu.',
+        'This is a live AI assistant for Noor Boutique, a made-up clothing shop. Ask about timings, delivery or sizes, or try placing an order in English.',
         'Your own assistant would know your products and rules, and would send every order or lead to you.',
       ],
-      intro: 'Assalam o Alaikum! Welcome to Noor Boutique (demo). How can I help you today?',
-      starters: ['Sunday ko shop khuli hai?', 'Do you deliver to Lahore?', 'I want to order a lawn suit'],
+      intro: 'Hi — welcome to Noor Boutique (demo). How can I help you today?',
+      starters: ['Is the shop open on Sunday?', 'Do you deliver to Lahore?', 'I want to order a lawn suit'],
     },
   },
 ];

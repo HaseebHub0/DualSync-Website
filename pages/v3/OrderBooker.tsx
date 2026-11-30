@@ -22,7 +22,7 @@ import Week0Offer from '../../components/v3/Week0Offer';
  * journal post). No prices, no invented results.
  */
 const NUMBER = '923107951063';
-const BASE_TEXT = 'Order booker app ke baare mein baat karni hai';
+const BASE_TEXT = 'Hi DualSync, I would like to talk about an order booker app.';
 
 /** WhatsApp link that carries the ad source (utm_source / utm_campaign) in the message, so you can tell which ad it came from. */
 function waHref() {
@@ -46,7 +46,7 @@ const Cta: React.FC<{ where: string; className?: string; children?: React.ReactN
       track('cta_click', `Order booker WhatsApp: ${where}`);
     }}
   >
-    {children ?? 'WhatsApp par baat karein'}
+    {children ?? 'Chat on WhatsApp'}
     <span className="sx-btn-dot-g" />
   </a>
 );
@@ -88,11 +88,6 @@ const OrderBooker: React.FC = () => {
         <div className="sx-wrap sx-split">
           <div className="sx-label">The problem</div>
           <h2 className="sx-statement">Orders on <Hl>paper and WhatsApp photos.</Hl> Head office re-types every one, chases the missing ones, and cannot see where the bookers are or how close they are to target.</h2>
-          <p className="v3-urdu">
-            Pehle orders kaagaz aur WhatsApp photos par aate thay — office har line dubara type karti thi.
-            Ab booker phone par order book karta hai; signal na ho to bhi save ho jata hai, aur office ko live dikhta hai.
-            Koi percentage claim nahi — sirf ye farq.
-          </p>
         </div>
       </section>
 
@@ -100,7 +95,7 @@ const OrderBooker: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
-          <YouOwnBox urdu />
+          <YouOwnBox />
         </div>
       </section>
 
@@ -299,7 +294,7 @@ const OrderBooker: React.FC = () => {
       <Footer />
 
       <div className="v3-sticky-cta">
-        <Cta where="sticky" className="v3-sticky-btn">WhatsApp par baat karein</Cta>
+        <Cta where="sticky" className="v3-sticky-btn">Chat on WhatsApp</Cta>
       </div>
     </div>
   );

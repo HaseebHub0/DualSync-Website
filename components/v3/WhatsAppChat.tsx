@@ -88,14 +88,14 @@ const WhatsAppChat: React.FC = () => {
             <LiveChat
               persona="dualsync"
               label="widget"
-              intro="Assalam o Alaikum! I am DualSync's AI assistant. Tell me what you need built, or ask about our work."
+              intro="Hi — I am DualSync's AI assistant. Tell me what you need built, or ask about our work."
               starters={['What do you build?', 'I need an ERP for my business', 'I want an AI agent or chatbot']}
             />
           ) : (
             <>
           <div className="v3-wa-body">
             <div className="v3-wa-bubble">
-              Assalam o Alaikum! Tell us what you need built and send it straight to our WhatsApp. Haseeb will reply there.
+              Hi — tell us what you need built and send it straight to our WhatsApp. Haseeb will reply there.
             </div>
             <div className="v3-wa-quick" aria-label="Quick messages">
               {QUICK.map((q) => (

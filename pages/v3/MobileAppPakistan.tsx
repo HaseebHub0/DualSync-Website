@@ -15,7 +15,7 @@ import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Mobile app development ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about mobile app development.')}`;
 
 /** /mobile-app-development-pakistan — offline-first and field apps for Pakistan + remote clients. */
 const MobileAppPakistan: React.FC = () => {
@@ -40,7 +40,7 @@ const MobileAppPakistan: React.FC = () => {
           </p>
           <div className="v3-offer-cta">
             <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'Mobile WA')}>
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/order-booker-app" className="v3-inline-link">see the order booker app</Link>
           </div>
@@ -159,7 +159,7 @@ const MobileAppPakistan: React.FC = () => {
 
       <section className="v3-sec">
         <div className="sx-wrap">
-          <YouOwnBox urdu />
+          <YouOwnBox />
         </div>
       </section>
 
@@ -172,7 +172,7 @@ const MobileAppPakistan: React.FC = () => {
           <p className="sx-cta-p">A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'Mobile CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>

@@ -18,7 +18,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
  * the real workflows DualSync built for its own lead pipeline.
  */
-const WA = 'https://wa.me/923107951063?text=' + encodeURIComponent('AI agents ke baare mein baat karni hai');
+const WA = 'https://wa.me/923107951063?text=' + encodeURIComponent('Hi DualSync, I would like to talk about AI agents.');
 const OPENING =
   'DualSync is a founder-led software studio in Rawalpindi, Pakistan, that builds custom AI agents for lead triage, WhatsApp updates, phone reception and back-office work — with a human in the loop where it matters. Try the live demos below, or message us on WhatsApp; a founder replies within one business day.';
 
@@ -87,7 +87,7 @@ const Automations: React.FC = () => {
           <p className="sx-ph-lead">{OPENING}</p>
           <div className="v3-offer-cta">
             <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI agents WA')}>
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n automation in Pakistan</Link>
           </div>
@@ -251,7 +251,7 @@ const Automations: React.FC = () => {
           <p className="sx-cta-p">Tell us the task your team repeats every day. A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI agents CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>

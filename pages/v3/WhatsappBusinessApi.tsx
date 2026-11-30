@@ -14,7 +14,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
 import UsageCostCalc from '../../components/v3/UsageCostCalc';
 
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('WhatsApp Business API ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about WhatsApp Business API.')}`;
 
 /**
  * /whatsapp-business-api-pakistan — answers “how do I get WhatsApp Business API
@@ -49,7 +49,7 @@ const WhatsappBusinessApi: React.FC = () => {
               rel="noopener noreferrer"
               onClick={() => track('cta_click', 'WhatsApp Business API WhatsApp')}
             >
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/contact" className="v3-inline-link">or send us a short note</Link>
           </div>
@@ -165,7 +165,7 @@ const WhatsappBusinessApi: React.FC = () => {
           <p className="sx-cta-p">Tell us how orders reach customers today. A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'WhatsApp Business API CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>

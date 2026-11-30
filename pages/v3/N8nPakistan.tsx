@@ -13,7 +13,7 @@ import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('n8n automation ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about n8n automation.')}`;
 
 /**
  * /n8n-automation-pakistan — hire-an-n8n-expert intent for Pakistan.
@@ -46,7 +46,7 @@ const N8nPakistan: React.FC = () => {
               rel="noopener noreferrer"
               onClick={() => track('cta_click', 'n8n Pakistan WhatsApp')}
             >
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/contact" className="v3-inline-link">or send us a short note</Link>
           </div>
@@ -176,7 +176,7 @@ const N8nPakistan: React.FC = () => {
           <p className="sx-cta-p">Tell us the task your team repeats every day. A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'n8n Pakistan CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>

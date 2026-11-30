@@ -15,7 +15,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
 import UsageCostCalc from '../../components/v3/UsageCostCalc';
 
 const NUMBER = '923107951063';
-const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('AI receptionist ke baare mein baat karni hai')}`;
+const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about an AI receptionist.')}`;
 /** Same demo agent as /ai-voice-agent — labelled DEMO everywhere. */
 const DEMO_AGENT = 'agent_85792a22d6b914d49b5b365e2f';
 
@@ -51,7 +51,7 @@ const AiReceptionistPakistan: React.FC = () => {
               rel="noopener noreferrer"
               onClick={() => track('cta_click', 'AI receptionist WhatsApp')}
             >
-              WhatsApp par baat karein<span className="sx-btn-dot-g" />
+              Chat on WhatsApp<span className="sx-btn-dot-g" />
             </a>
             <Link to="/ai-voice-agent" className="v3-inline-link">parent Voice AI page</Link>
           </div>
@@ -147,7 +147,7 @@ const AiReceptionistPakistan: React.FC = () => {
           <p className="sx-cta-p">Message us on WhatsApp. A founder replies within one business day.</p>
           <FounderFaces className="v3-faces-on-ink" />
           <a href={WA} className="sx-btn-ink" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', 'AI receptionist CTA')}>
-            WhatsApp par baat karein<span className="sx-btn-dot-g" />
+            Chat on WhatsApp<span className="sx-btn-dot-g" />
           </a>
         </div>
       </section>
