@@ -7,7 +7,6 @@ import Week0Offer from '../../components/v3/Week0Offer';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import CommissionCalc from '../../components/v3/CommissionCalc';
 import RestaurantLeadForm from '../../components/v3/RestaurantLeadForm';
-import Monogram from '../../components/v3/Monogram';
 import TeamLinks from '../../components/v3/TeamLinks';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
@@ -252,17 +251,19 @@ const Restaurants: React.FC = () => {
                 <React.Fragment key={c.layer}>
                   {i > 0 && <div className="v3-rest-eco-join" aria-hidden="true" />}
                   <article className="v3-rest-eco-card" role="listitem">
-                    {c.member.id === 'zahid' ? (
-                      <div className="v3-rest-eco-face sx-cimg-zah" role="img" aria-label={who} />
-                    ) : c.member.id === 'sajid' ? (
-                      <div className="v3-rest-eco-face sx-cimg-saj" role="img" aria-label={who} />
-                    ) : c.member.id === 'kiran' ? (
-                      <div className="v3-rest-eco-face sx-cimg-kir" role="img" aria-label={who} />
-                    ) : c.member.id === 'haseeb' ? (
-                      <div className="v3-rest-eco-face sx-cimg-has" role="img" aria-label={who} />
-                    ) : (
-                      <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
-                    )}
+                    <div
+                      className={`v3-rest-eco-face ${
+                        c.member.id === 'zahid'
+                          ? 'sx-cimg-zah'
+                          : c.member.id === 'sajid'
+                            ? 'sx-cimg-saj'
+                            : c.member.id === 'kiran'
+                              ? 'sx-cimg-kir'
+                              : 'sx-cimg-has'
+                      }`}
+                      role="img"
+                      aria-label={who}
+                    />
                     <div className="v3-rest-eco-layer">{c.layer}</div>
                     <h3 className="v3-rest-eco-who">{who}</h3>
                     <div className="v3-rest-eco-role">{role}</div>
