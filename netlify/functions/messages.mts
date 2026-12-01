@@ -370,21 +370,31 @@ export default async function handler(req: Request, context: Context) {
     const wait = await rateLimited('submit', context.ip ?? 'unknown');
     if (wait) return tooMany(wait);
 
+    const source = clean(body.source) || 'contact';
     const email = clean(body.email, 254);
+    const phone = clean(body.phone, 40);
     const message = clean(body.message, 5000);
-    if (!email || !EMAIL_RE.test(email)) return json({ error: 'A valid email is required.' }, 400);
+    const isRestaurants = source === 'restaurants';
+    // Restaurants leads are WhatsApp-first: phone is required, email optional.
+    if (isRestaurants) {
+      if (phone.replace(/\D/g, '').length < 10) return json({ error: 'A valid WhatsApp number is required.' }, 400);
+      if (email && !EMAIL_RE.test(email)) return json({ error: 'A valid email is required.' }, 400);
+    } else if (!email || !EMAIL_RE.test(email)) {
+      return json({ error: 'A valid email is required.' }, 400);
+    }
     if (message.length < 2) return json({ error: 'A message is required.' }, 400);
 
     const record: Message = {
       id: randomUUID(),
       name: clean(body.name, 120) || 'Anonymous',
-      email,
+      email: email || `${phone.replace(/\D/g, '')}@whatsapp.lead`,
       projectType: clean(body.projectType, 80) || 'Unspecified',
       message,
       createdAt: new Date().toISOString(),
       read: false,
-      source: clean(body.source) || 'contact',
+      source,
       ip: context.ip,
+      ...(phone ? { phone } : {}),
     };
 
     // Store first, so the lead exists even if the alert email fails.
@@ -400,7 +410,7 @@ export default async function handler(req: Request, context: Context) {
           to,
           replyTo: { name: record.name, address: record.email },
           subject: `New enquiry: ${record.projectType} from ${record.name}`.slice(0, 160),
-          text: `New enquiry from the website.\n\nName: ${record.name}\nEmail: ${record.email}\nNeeds: ${record.projectType}\nReceived: ${record.createdAt}\n\n${record.message}\n\n—\nReply to this email to answer them, or open https://dualsyncagency.com/admin`,
+          text: `New enquiry from the website.\n\nName: ${record.name}\nEmail: ${record.email}\nPhone: ${record.phone || '—'}\nSource: ${record.source}\nNeeds: ${record.projectType}\nReceived: ${record.createdAt}\n\n${record.message}\n\n—\nReply to this email to answer them, or open https://dualsyncagency.com/admin`,
         })
         .catch((err: unknown) => console.error('Lead alert failed (lead is stored):', err));
       await Promise.race([send, new Promise((r) => setTimeout(r, 6000))]);

@@ -6,7 +6,7 @@ import { track } from '../../lib/analytics';
 const STORAGE_KEY = 'ds_leak_popup_until';
 const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const MIN_DWELL_MS = 15_000;
-const SKIP = new Set(['/leak-check', '/contact']);
+const SKIP = new Set(['/leak-check', '/contact', '/restaurants']);
 
 const WA_HREF = `https://wa.me/923107951063?text=${encodeURIComponent(
   'Hi DualSync, I saw the Leak Check prompt and would like to talk.',

@@ -26,6 +26,7 @@ const MobileAppPakistan = React.lazy(() => import('./pages/v3/MobileAppPakistan'
 const SaasMvp = React.lazy(() => import('./pages/v3/SaasMvp'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const LeakCheck = React.lazy(() => import('./pages/v3/LeakCheck'));
+const Restaurants = React.lazy(() => import('./pages/v3/Restaurants'));
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
 const NotFound = React.lazy(() => import('./pages/v3/NotFound'));
@@ -75,6 +76,7 @@ const App: React.FC = () => (
           <Route path="/saas-mvp-development" element={<SaasMvp />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/leak-check" element={<LeakCheck />} />
+          <Route path="/restaurants" element={<Restaurants />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/admin" element={<AdminRoute />} />

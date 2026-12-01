@@ -20,6 +20,7 @@ import JournalPost from './pages/v3/JournalPost';
 import Careers from './pages/v3/Careers';
 import Contact from './pages/v3/Contact';
 import LeakCheck from './pages/v3/LeakCheck';
+import Restaurants from './pages/v3/Restaurants';
 import ErpPakistan from './pages/v3/ErpPakistan';
 import Automations from './pages/v3/Automations';
 import OfferPage from './pages/v3/OfferPage';
@@ -73,6 +74,7 @@ export function render(url: string): string {
           <Route path="/saas-mvp-development" element={<SaasMvp />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/leak-check" element={<LeakCheck />} />
+          <Route path="/restaurants" element={<Restaurants />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/hire-n8n-expert" element={<Navigate to="/n8n-automation-pakistan" replace />} />
