@@ -10,9 +10,9 @@ const DEMOS: { to: string; tag: string; title: string; p: string; cta: string }[
   {
     to: '/ai-voice-agent#demo',
     tag: 'Live call',
-    title: 'AI voice receptionist',
-    p: 'Call a demo clinic from your browser. It answers, books and refuses to guess a price.',
-    cta: 'Start a demo call',
+    title: 'Voice AI, built to order',
+    p: 'A demo phone agent you can call from your browser. It answers, books and refuses to guess a price. Labelled Demo.',
+    cta: 'Start a demo call'
   },
   {
     to: '/whatsapp-automation#demo',

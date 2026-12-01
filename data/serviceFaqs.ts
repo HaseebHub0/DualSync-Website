@@ -11,7 +11,7 @@ export const AI_AGENTS_FAQ: { q: string; a: string }[] = [
   { q: 'Will the agent invent prices or promises?', a: 'No. Agents only use facts you approve. Anything unclear is drafted for a person, or transferred, instead of guessing.' },
   { q: 'Do you work with companies outside Rawalpindi?', a: 'Yes. DualSync is based in Rawalpindi and works remotely with clients across Pakistan and worldwide.' },
   { q: 'How does a project start?', a: 'Tell us the job that wastes the most hours. A founder replies within one business day. Week one is a written scope and a fixed quote; then you get something you can try before a long build.' },
-  { q: 'Can I try something before buying?', a: 'Yes. This site has live demos for a WhatsApp-style chat assistant and an AI phone receptionist (labelled demo). Message us on WhatsApp to walk through them with a founder.' },
+  { q: 'Can I try something before buying?', a: 'Yes. This site has live demos for a WhatsApp-style chat assistant and a voice agent (labelled demo). Message us on WhatsApp to walk through them with a founder.' },
 ];
 
 export const MOBILE_FAQ: { q: string; a: string }[] = [

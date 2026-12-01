@@ -7,7 +7,8 @@ import LiveDemos from '../../components/v3/LiveDemos';
 import { Em } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
-import { CLIENT } from '../../data/siteFlags';
+import { CLIENT, SHOW_CRAFT_PORTFOLIO } from '../../data/siteFlags';
+import { TEAM } from '../../data/team';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/projects"]). */
@@ -187,20 +188,43 @@ const Projects: React.FC = () => {
               <div className="sx-cr-title">Social media</div>
               <p className="sx-cr-p">{CLIENT.socialReelP}</p>
             </div>
-            <div className="sx-cr sx-reveal">
-              <a
-                className="sx-cr-art sx-cr-art-3 sx-cr-link"
-                href="https://www.behance.net/gallery/205183763/3D-Realistic-Animation-And-Renderings"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="3D work by Sajid Rahim on Behance (opens in a new tab)"
-              >
-                <div className="sx-cube" />
-                <span className="sx-cr-badge">View on Behance</span>
-              </a>
-              <div className="sx-cr-title">3D &amp; animation</div>
-              <p className="sx-cr-p">Product renders, character rigging and environments by Sajid Rahim.</p>
-            </div>
+            {SHOW_CRAFT_PORTFOLIO ? (
+              <>
+                <div className="sx-cr sx-reveal">
+                  <a
+                    className="sx-cr-art sx-cr-art-3 sx-cr-link"
+                    href={TEAM.sajid.links.behance!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="3D work by Sajid Rahim on Behance (opens in a new tab)"
+                  >
+                    <div className="sx-cube" />
+                    <span className="sx-cr-badge">View on Behance</span>
+                  </a>
+                  <div className="sx-cr-title">3D &amp; animation</div>
+                  <p className="sx-cr-p">Product renders, character rigging and environments by Sajid Rahim.</p>
+                </div>
+                <div className="sx-cr sx-reveal">
+                  <a
+                    className="sx-cr-art sx-cr-art-3 sx-cr-link"
+                    href={TEAM.zahid.links.behance!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Branding and packaging by Zahid Rahim on Behance (opens in a new tab)"
+                  >
+                    <div className="sx-cube" />
+                    <span className="sx-cr-badge">View on Behance</span>
+                  </a>
+                  <div className="sx-cr-title">Branding &amp; packaging</div>
+                  <p className="sx-cr-p">Brand identity, packaging and digital media by Zahid Rahim.</p>
+                </div>
+              </>
+            ) : (
+              <div className="sx-cr sx-reveal">
+                <div className="sx-cr-title">Craft portfolio</div>
+                <p className="sx-cr-p">Craft samples will appear here once cleared.</p>
+              </div>
+            )}
           </div>
         </div>
       </section>

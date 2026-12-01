@@ -28,7 +28,7 @@ export const BODIES: Record<string, Block[]> = {
     { t: 'h2', c: 'Option B — Cloud CRM field apps (Salesforce and similar)' },
     { t: 'p', c: 'Strong when reps have reliable connectivity and live inside that CRM. Weak for markets, side streets and towns where signal comes and goes — the phone often cannot complete the save. DualSync does not compete as a Salesforce reseller; we build when the CRM mobile app fails offline.' },
     { t: 'h2', c: 'Option C — Custom offline order booker (DualSync)' },
-    { t: 'p', c: 'Best when you need your own routes, credit rules, a verification desk before dispatch, or a tight link to a custom ERP. You own the code and data. DualSync’s PaFood system at Pak Asian Foods in Multan follows this pattern: Android order app, web admin, KPO desk, offline-first sync. Fixed quote after a one-week scope.' },
+    { t: 'p', c: 'Best when you need your own routes, credit rules, a verification desk before dispatch, or a tight link to a custom ERP. You own the code and data. DualSync’s PaFood sales system for an FMCG manufacturer follows this pattern: Android order app, web admin, KPO desk, offline-first sync. Fixed quote after a one-week scope.' },
     { t: 'h2', c: 'Comparison checklist' },
     { t: 'ol', items: [
       'Does a visit save with airplane mode on?',
@@ -103,7 +103,7 @@ export const BODIES: Record<string, Block[]> = {
     { t: 'p', c: 'An AI chat assistant (lead capture on WhatsApp) and transactional order updates are different builds. Both can use the Cloud API; both inherit Meta’s usage rules. See the WhatsApp Business API page and the WhatsApp assistant offer page.' },
   ],
   'ai-receptionist-what-to-look-for': [
-    { t: 'p', c: '“Best AI receptionist 2026” listicles name products DualSync does not rank. Here is a buyer checklist DualSync uses with clinics and enquiry-heavy shops instead.' },
+    { t: 'p', c: '“Best voice agent 2026” listicles name products DualSync does not rank. Here is a buyer checklist DualSync uses with clinics and enquiry-heavy shops instead.' },
     { t: 'h2', c: 'Checklist' },
     { t: 'ol', items: [
       'Answers on the first ring, including after hours',
@@ -162,7 +162,7 @@ export const BODIES: Record<string, Block[]> = {
     { t: 'p', c: 'When the call ends, DualSync workflows (often n8n) create or update records through APIs you own — calendar, HubSpot or another CRM, WhatsApp summary, internal tools. Retell runs the voice layer; DualSync owns the writeback. New integrations are scoped and quoted separately. Retell and phone accounts stay in your name.' },
     { t: 'quote', c: 'Retell is the voice platform. DualSync is the studio that designs the agent, rules and CRM writeback.' },
     { t: 'h2', c: 'Where to try it' },
-    { t: 'p', c: 'Call the labelled dental demo on the AI voice receptionist page, read how we wire Retell and n8n, or message a founder for a fixed quote after a short call.' },
+    { t: 'p', c: 'Call the labelled dental demo on the Voice AI page, read how we wire Retell and n8n, or message a founder for a fixed quote after a short call.' },
   ],
   'multi-tenant-saas-architecture': [
     { t: 'p', c: 'Guides from large clouds list multi-tenant best practices at a high level. For an MVP, DualSync keeps the list short and concrete: isolate tenants, define roles, and decide whether billing belongs in version one.' },
@@ -255,7 +255,7 @@ export const BODIES: Record<string, Block[]> = {
       "t": "p",
       "c": SHOW_CLIENT_NAME
         ? 'Order bookers for Pak Asian Foods work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So PaFood follows one rule: the phone is the first place a record lives, and the network is just how it travels.'
-        : `Order bookers for ${CLIENT.legal} work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So the sales system follows one rule: the phone is the first place a record lives, and the network is just how it travels.`,
+        : 'Order bookers for an FMCG manufacturer work in markets, side streets and towns where signal comes and goes. A field app that needs a connection to save anything fails exactly where it is used. So PaFood follows one rule: the phone is the first place a record lives, and the network is just how it travels.',
     },
     {
       "t": "h2",
@@ -433,7 +433,7 @@ export const BODIES: Record<string, Block[]> = {
   "ai-receptionist-retell-n8n": [
     {
       "t": "p",
-      "c": "A clinic misses calls when the front desk is busy or closed, and every missed call can be a lost appointment. We built an AI receptionist for a dental practice that answers every call, books appointments and writes each call back to the practice’s systems. This is how it is put together."
+      "c": "A clinic misses calls when the front desk is busy or closed, and every missed call can be a lost appointment. We built a voice agent for a dental practice that answers every call, books appointments and writes each call back to the practice’s systems. This is how it is put together."
     },
     {
       "t": "h2",

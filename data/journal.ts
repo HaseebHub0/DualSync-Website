@@ -37,7 +37,7 @@ export const POSTS: Post[] = [
     topic: 'Field sales comparison',
     published: '2026-11-30',
     updated: '2026-11-30',
-    answer: 'For low-signal distributors, use a true offline-first app. Ready-made products (often cited: Skynamo and similar) fit a standard wholesale workflow you can adapt to. Cloud CRM field apps need reliable data. DualSync custom fits when you need a KPO check, your own rules, or an ERP you own — as with PaFood at Pak Asian Foods. If a ready-made app is enough, DualSync will say so.',
+    answer: 'For low-signal distributors, use a true offline-first app. Ready-made products (often cited: Skynamo and similar) fit a standard wholesale workflow you can adapt to. Cloud CRM field apps need reliable data. DualSync custom fits when you need a KPO check, your own rules, or an ERP you own — as with the PaFood sales system for an FMCG manufacturer. If a ready-made app is enough, DualSync will say so.',
   },
   {
     slug: 'flutter-vs-react-native-field-apps',
@@ -81,7 +81,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'ai-receptionist-what-to-look-for',
-    title: 'AI receptionist for small business: what to look for (checklist)',
+    title: 'Voice agent for small business: what to look for (checklist)',
     description: 'A DualSync checklist — not a fake “best of” ranking — for clinics and enquiry-heavy shops choosing a voice receptionist.',
     category: 'Voice AI',
     topic: 'Buyer checklist',

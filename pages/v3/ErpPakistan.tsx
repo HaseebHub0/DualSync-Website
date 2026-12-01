@@ -52,7 +52,7 @@ const ErpPakistan: React.FC = () => {
           <div className="v3-bento">
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Manufacturing ERP</div><p className="v3-cell-p">Procurement, stock, shop-floor production and finance for plants that need their own approvals — not a generic manufacturing pack alone.</p></div>
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Distribution and retail</div><p className="v3-cell-p">Multi-branch inventory, routes, credit and recoveries for distribution companies that still take orders on paper or WhatsApp.</p></div>
-            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Food and FMCG</div><p className="v3-cell-p">Batch-aware stock and field sales when offline order bookers are part of the business, as with our Multan production work.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Food and FMCG</div><p className="v3-cell-p">Batch-aware stock and field sales when offline order bookers are part of the business, as with our FMCG production work.</p></div>
           </div>
         </div>
       </section>
@@ -191,7 +191,7 @@ const ErpPakistan: React.FC = () => {
 
       <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">
-          <div className="sx-label">In production in Multan</div>
+          <div className="sx-label">In production</div>
           <h2 className="sx-h2">Two years with <Hl>{CLIENT.erpProofH2}</Hl><Note>Since 2025</Note></h2>
           <div className="v3-bento">
             <Link to="/pafood-case-study" className="v3-cell v3-c-8 v3-r-2 v3-cell-big v3-cell-white v3-pk-shot">

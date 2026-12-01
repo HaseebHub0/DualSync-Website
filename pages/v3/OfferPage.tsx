@@ -169,7 +169,7 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
           {path === '/ai-voice-agent' && (
             <p className="v3-flow-note">
               Looking specifically for clinic receptionists? See{' '}
-              <Link to="/ai-receptionist-pakistan" className="v3-inline-link">AI receptionist in Pakistan</Link>
+              <Link to="/ai-receptionist-pakistan" className="v3-inline-link">Voice agent in Pakistan</Link>
               {' '}(dental demo labelled demo).
             </p>
           )}

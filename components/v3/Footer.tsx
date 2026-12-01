@@ -52,18 +52,19 @@ const Footer: React.FC = () => (
           <Link to="/mobile-app-development-pakistan">Mobile apps</Link>
           <Link to="/saas-mvp-development">SaaS MVP</Link>
           <Link to="/erp-software-price-pakistan">ERP price guide</Link>
-          <Link to="/ai-voice-agent">AI voice receptionist</Link>
+          <Link to="/ai-voice-agent">Voice AI</Link>
           <Link to="/whatsapp-automation">WhatsApp AI assistant</Link>
           <Link to="/whatsapp-business-api-pakistan">WhatsApp Business API</Link>
           <Link to="/n8n-automation-pakistan">n8n automation</Link>
-          <Link to="/ai-receptionist-pakistan">AI receptionist</Link>
+          <Link to="/ai-receptionist-pakistan">Voice agent (Pakistan)</Link>
+          <Link to="/restaurants">Restaurants &amp; cafés</Link>
           <Link to="/process">How we work</Link>
         </div>
         <div>
           <div className="v3-foot-h">Guides</div>
           <Link to="/journal">All journal notes</Link>
           <Link to="/journal/offline-field-sales-apps-comparison">Offline field sales apps</Link>
-          <Link to="/journal/ai-receptionist-what-to-look-for">AI receptionist checklist</Link>
+          <Link to="/journal/ai-receptionist-what-to-look-for">Voice agent checklist</Link>
           <Link to="/journal/ai-voice-agent-cost-models">Voice agent cost models</Link>
           <Link to="/journal/whatsapp-chatbot-lead-generation">WhatsApp lead chatbots</Link>
           <Link to="/journal/whatsapp-business-api-pricing">WhatsApp API pricing</Link>

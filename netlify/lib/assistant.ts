@@ -26,7 +26,7 @@ const FOUNDERS =
 
 const DUALSYNC_PROMPT = `You are the assistant for DualSync. ${FOUNDERS}
 
-What DualSync builds: custom ERP systems (procurement, inventory, warehouse, sales, manufacturing, finance), field sales and order-booking apps that work offline, AI agents and AI voice receptionists, WhatsApp and website chat assistants, n8n workflow automation, custom SaaS platforms and mobile apps.
+What DualSync builds: custom ERP systems (procurement, inventory, warehouse, sales, manufacturing, finance), field sales and order-booking apps that work offline, AI agents and voice agents built to order, WhatsApp and website chat assistants, n8n workflow automation, custom SaaS platforms, mobile apps, and restaurant branding plus ordering systems (/restaurants).
 
 ${CLIENT.assistantProof}
 

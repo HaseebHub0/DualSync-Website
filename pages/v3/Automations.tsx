@@ -147,7 +147,7 @@ const Automations: React.FC = () => {
             </div>
             <div className="v3-cell v3-c-4 v3-cell-white">
               <span className="v3-cell-ic"><Icon name="phone" /></span>
-              <div className="v3-cell-t">AI phone receptionist</div>
+              <div className="v3-cell-t">Voice agent, built to order</div>
               <p className="v3-cell-p">Answers every call, books the appointment and writes it back to your system.</p>
               <Link to="/journal/ai-receptionist-retell-n8n" className="v3-inline-link">How we build it</Link>
             </div>
@@ -177,7 +177,7 @@ const Automations: React.FC = () => {
           <div className="v3-bento">
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Claude and other LLMs</div><p className="v3-cell-p">Drafting and classification with models you can swap; prompts and tools stay in your workflows.</p></div>
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">n8n</div><p className="v3-cell-p">Self-hosted orchestration on AWS or Hetzner. <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n agency page</Link>.</p></div>
-            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Retell AI</div><p className="v3-cell-p">Phone receptionists that book and log calls. <Link to="/ai-voice-agent" className="v3-inline-link">Voice AI</Link>.</p></div>
+            <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Retell AI</div><p className="v3-cell-p">Voice agents that book and log calls. <Link to="/ai-voice-agent" className="v3-inline-link">Voice AI</Link>.</p></div>
             <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">WhatsApp Cloud API</div><p className="v3-cell-p">Official Meta API for order updates and assistants. <Link to="/whatsapp-business-api-pakistan" className="v3-inline-link">API page</Link>.</p></div>
             <div className="v3-cell v3-c-6 v3-cell-white"><div className="v3-cell-t">Python · Node · PostgreSQL</div><p className="v3-cell-p">When the agent must write to your ERP or CRM, we use the same data discipline as our production systems.</p></div>
           </div>

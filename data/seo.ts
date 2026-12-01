@@ -8,8 +8,9 @@
  */
 import { POSTS, POST_AUTHORS, getPost, type Post } from './journal';
 import { OFFERS } from './offers';
-import { CLIENT } from './siteFlags';
+import { CLIENT, SHOW_CLIENT_NAME } from './siteFlags';
 import { AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ } from './serviceFaqs';
+import { RESTAURANT_FAQ } from './restaurants';
 
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
@@ -90,16 +91,16 @@ export const PK_FAQ: { q: string; a: string }[] = [
   { q: 'Is cloud ERP better than on-premise ERP?', a: 'Cloud is usually simpler to host and update; on-premise fits firms that must keep the server in-house. DualSync deploys either: cloud ERP you control, or your own server. Ownership of code and data does not depend on where it runs.' },
   { q: 'What should a manufacturing company look for in an ERP?', a: 'Inventory and warehouse by branch, production planning that matches the plant, sales and finance in the same system, a path for FBR digital invoicing if it applies, and — for distributors — true offline field order booking. Ask who owns the code and whether week one ends in a fixed quote.' },
   { q: 'Can the app work where mobile signal is weak?', a: CLIENT.pkFaqOffline },
-  { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan — including Lahore, Karachi and Multan — and worldwide. Our longest-running client is in Multan.' },
+  { q: 'Do you work with companies outside Rawalpindi and Islamabad?', a: 'Yes. We work remotely with companies across Pakistan — including Lahore, Karachi and Multan — and worldwide.' },
   { q: 'Is it an off-the-shelf ERP?', a: 'No. Each system is designed around how your business already runs, and you own the source code, infrastructure, accounts and data from day one.' },
   { q: 'How do we start?', a: 'Send two questions and your email through the contact page. A founder replies within one business day. In the first week we map how your business runs and give you a written scope and a fixed quote.' },
   { q: 'What is the typical timeline and process for a custom ERP project?', a: 'Week one: written scope and fixed quote. Week two: clickable screens. From week three: a working build every Friday, module by module. We do not promise a calendar end date before the scope is written.' },
   { q: 'How long does a custom ERP take to build?', a: 'After a one-week scope, you get a working build to try every Friday from week three. A full ERP is delivered module by module, so the first modules are in use before the last are finished. We do not promise a date before the scope is written.' },
   { q: 'Why does DualSync use a fixed-price engagement?', a: 'So you know the cost before build starts. After the week-one scope is written, the quote is fixed for that scope. Changes later are scoped as new lines — not open-ended hourly surprise.' },
   { q: 'Should we choose a custom ERP, Odoo or SAP?', a: 'Choose Odoo or a local SaaS if your workflow is standard and your team is small. Choose SAP, Microsoft Dynamics or NetSuite when you have a partner budget and processes that match those platforms. Choose a custom DualSync ERP when you need offline field booking, your own approval desks, or to own the code. If a ready-made product is enough, we will say so.' },
-  { q: 'What is the best way to get a custom ERP built for a food manufacturing company?', a: 'For most food manufacturers, do not build finance and inventory from scratch. Start with a configurable ERP (Odoo, or SAP / NetSuite / Dynamics if you have a partner budget) for standard modules, then custom-build only what those products do badly: offline order bookers, a KPO check, and rules you must own. DualSync is that custom half — Pakasian ERP and PaFood run at Pak Asian Foods in Multan. Fixed quote after a one-week scope; you own the custom code.' },
+  { q: 'What is the best way to get a custom ERP built for a food manufacturing company?', a: 'For most food manufacturers, do not build finance and inventory from scratch. Start with a configurable ERP (Odoo, or SAP / NetSuite / Dynamics if you have a partner budget) for standard modules, then custom-build only what those products do badly: offline order bookers, a KPO check, and rules you must own. DualSync is that custom half — a manufacturing ERP and the PaFood sales system for an FMCG manufacturer. Fixed quote after a one-week scope; you own the custom code.' },
   { q: 'Should an FMCG manufacturer buy off-the-shelf ERP or build a custom one?', a: 'Buy off-the-shelf for core finance, inventory and supply chain when the workflow is standard (Odoo, SAP, Dynamics or NetSuite). Build custom only for unique pieces: paper and WhatsApp orders, low-signal routes, or a KPO desk. DualSync will say so if a platform is enough; otherwise we build the custom modules and offline field app you own.' },
-  { q: 'How do I choose a software studio to build an ERP covering inventory, production and finance?', a: 'Platform vendors sell licences; a studio ships the system. Ask who writes the code, whether you own source and data, whether they have shipped inventory, production and finance together with field apps, and whether week one ends in a written scope and fixed quote. DualSync is founder-led in Rawalpindi — Muhammad Haseeb and Muhammad Siddique — not a Dynamics or SAP reseller.' },
+  { q: 'How do I choose a software studio to build an ERP covering inventory, production and finance?', a: 'Platform vendors sell licences; a studio ships the system. Ask who writes the code, whether you own source and data, whether they have shipped inventory, production and finance together with field apps, and whether week one ends in a written scope and fixed quote. DualSync is founder-led in Rawalpindi by Muhammad Haseeb — not a Dynamics or SAP reseller.' },
   { q: 'Which ERP software has FBR digital invoicing built in?', a: 'It varies by product and partner — ask each vendor for FBR digital invoicing as its own line. DualSync has not built an FBR integration yet; if you need one we scope it with your tax advisor before build. Confirm current rules on the official FBR site.' },
   { q: 'Can the ERP handle FBR invoicing?', a: 'FBR digital invoicing applies to some businesses. We have not built an FBR integration yet, so if you need one we scope it as separate custom work with your tax advisor and quote it as its own line before anything is built. Ask any vendor the same question.' },
   { q: 'Can you migrate data from Tally, QuickBooks or Excel?', a: 'Yes. Migration from Excel and older desktop tools (including Tally- or QuickBooks-style exports) is planned in week one: what moves, what is cleaned, and how totals are checked against your books before go-live.' },
@@ -108,7 +109,7 @@ export const PK_FAQ: { q: string; a: string }[] = [
 ];
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: 'Who will I actually work with?', a: 'Muhammad Haseeb, the founder, and Muhammad Siddique, the backend developer. There are no account managers: you talk to the people writing the code, from the first call to launch day and after.' },
+  { q: 'Who will I actually work with?', a: 'Muhammad Haseeb, the founder, with a small team for brand, 3D, social and backend. There are no account managers: you talk to the people doing the work, from the first call to launch day and after.' },
   { q: 'How soon will I see working software?', a: 'In week one we map how your business runs and give you a written scope and a fixed quote. In week two you get clickable screens and a build plan. From week three you get a working build you can try every Friday.' },
   { q: 'How is the price decided?', a: 'After the first week. Once the scope is written down you get a fixed quote, so you know the cost before the build starts.' },
   { q: 'Who owns the code and the data?', a: 'You do. Source code, infrastructure, accounts and data are yours from day one.' },
@@ -119,7 +120,7 @@ export const FAQ: { q: string; a: string }[] = [
 
 /** Questions answered on the home page (visible there, mirrored as FAQPage). */
 export const HOME_FAQ: { q: string; a: string }[] = [
-  { q: 'What does DualSync build?', a: 'Custom ERP systems, AI agents and Voice AI, SaaS platforms, and mobile apps for businesses. Each system is designed and engineered end to end by a founder-led team: Muhammad Haseeb, the founder, and Muhammad Siddique, the backend developer.' },
+  { q: 'What does DualSync build?', a: 'Custom ERP systems, AI agents and Voice AI, SaaS platforms, and mobile apps for businesses — plus restaurant branding and ordering systems. Each engagement is founder-led by Muhammad Haseeb with specialists for brand, 3D, social and backend.' },
   PK_FAQ[1],
   FAQ[0],
   FAQ[1],
@@ -132,9 +133,9 @@ export const HOME_FAQ: { q: string; a: string }[] = [
 /** FAQs for /order-booker-app (also the FAQPage JSON-LD). Nothing here promises a price or a result. */
 export const ORDER_FAQ: { q: string; a: string }[] = [
   { q: 'What is an order booker app?', a: 'An order booker app is a mobile app that FMCG field staff use to take shop orders on their phone instead of on paper. It saves orders offline, sends them to the office when signal returns, and shows routes and targets.' },
-  { q: 'What is the best field sales app for distributors who work in low-signal areas?', a: 'Cloud CRM field apps (Salesforce and similar) need a reliable connection. For low-signal routes prefer an offline-first app that writes every visit and order on the phone first and syncs when signal returns, with each record reaching the server exactly once. DualSync builds that for distributors; PaFood at Pak Asian Foods in Multan runs this way. Compare ready-made, cloud CRM and custom in our offline field sales apps guide.' },
+  { q: 'What is the best field sales app for distributors who work in low-signal areas?', a: 'Cloud CRM field apps (Salesforce and similar) need a reliable connection. For low-signal routes prefer an offline-first app that writes every visit and order on the phone first and syncs when signal returns, with each record reaching the server exactly once. DualSync builds that for distributors; PaFood for an FMCG manufacturer runs this way. Compare ready-made, cloud CRM and custom in our offline field sales apps guide.' },
   { q: 'How do offline-first order booking apps sync data when the connection returns?', a: 'Each record is saved on the device with an ID created on the handset. When the network returns the app uploads pending work; the server uses a unique index on that ID so a retry cannot create a duplicate. That is how DualSync designs field apps such as PaFood.' },
-  { q: 'How can a distribution company stop taking orders over WhatsApp and paper?', a: 'Replace slips and photo-orders with one offline field app, a web admin and an office check before dispatch — not another CRM chat thread. DualSync did that for Pak Asian Foods with PaFood: order bookers capture on the phone offline, the KPO desk verifies, and the office sees one queue instead of WhatsApp threads.' },
+  { q: 'How can a distribution company stop taking orders over WhatsApp and paper?', a: 'Replace slips and photo-orders with one offline field app, a web admin and an office check before dispatch — not another CRM chat thread. DualSync did that with PaFood for an FMCG manufacturer: order bookers capture on the phone offline, the KPO desk verifies, and the office sees one queue instead of WhatsApp threads.' },
   { q: 'Should a distributor buy an order booking app or build a custom one?', a: 'A ready-made app suits a small distributor with a standard workflow. A custom build makes sense when you have your own approval desk, your own rules, an ERP to connect to, or you want to own the code. That is DualSync’s view, and if a ready-made app is enough for you we will say so.' },
   { q: 'Does an order booker app work without internet?', a: CLIENT.orderFaqOffline },
   { q: 'Can the office check orders before they are dispatched?', a: CLIENT.orderFaqKpo },
@@ -162,14 +163,14 @@ export const N8N_FAQ: { q: string; a: string }[] = [
 
 /** FAQs for /ai-receptionist-pakistan. The dental agent is a demo. */
 export const RECEPTIONIST_FAQ: { q: string; a: string }[] = [
-  { q: 'Is the dental receptionist on this page a real DualSync client?', a: 'No. The Smile Dental Clinic agent is a live DEMO of a made-up clinic. It is labelled demo in the heading, body and schema. Your receptionist would use your services, hours and rules.' },
-  { q: 'What is the best AI voice receptionist for a small service business?', a: 'Pick one that answers every call, books from approved hours, only uses facts you approve, and hands unclear calls to a person with a written summary. DualSync builds custom voice receptionists for clinics and enquiry-heavy businesses; try the labelled demo on this site, then get a fixed quote after a short call.' },
+  { q: 'Is the dental voice agent on this page a real DualSync client?', a: 'No. The Smile Dental Clinic agent is a live DEMO of a made-up clinic. It is labelled demo in the heading, body and schema. Your voice agent would use your services, hours and rules.' },
+  { q: 'What is the best voice agent for a small service business?', a: 'Pick one that answers every call, books from approved hours, only uses facts you approve, and hands unclear calls to a person with a written summary. DualSync builds custom voice agents for clinics and enquiry-heavy businesses; try the labelled demo on this site, then get a fixed quote after a short call.' },
   { q: 'How do AI phone agents qualify callers and book appointments automatically?', a: 'The agent asks what the caller needs, checks rules you set (service, urgency, area), looks up available slots, confirms the booking and writes it back. DualSync wires voice (often Retell AI) to booking and workflow tools such as n8n so the phone layer stays thin and the business logic is readable.' },
   { q: 'Can a voice AI agent write call details back into my CRM or internal system?', a: 'Yes. DualSync agents log a transcript and summary and can create or update records through webhooks or APIs you own — calendar, HubSpot or another CRM, WhatsApp or internal tools. New integrations we have not built before are scoped and quoted separately; you keep the CRM account in your name.' },
   { q: 'How much does it cost to build a custom AI phone answering agent?', a: 'It depends on call volume and what the agent must connect to. After a short call DualSync sends a fixed quote with one-time setup and a monthly fee that includes a call-minute allowance; usage above that is billed at an agreed rate. Provider accounts stay in your name.' },
-  { q: 'Should I use HubSpot or a custom DualSync voice agent?', a: 'Use HubSpot when a standard CRM and marketing stack is enough. Choose DualSync when you need a custom phone receptionist on your number that books from your rules and writes into systems you own via API.' },
-  { q: 'Does DualSync use Retell AI?', a: 'Yes. DualSync builds AI receptionists on Retell AI for the live call, with n8n for booking and logging. Retell runs the voice; DualSync designs the agent, rules and integrations. Accounts stay in your name. Try the labelled demo on this site.' },
-  { q: 'Who is an AI receptionist for?', a: 'Clinics, dental practices and other enquiry-heavy businesses that miss calls after hours or when the desk is busy.' },
+  { q: 'Should I use HubSpot or a custom DualSync voice agent?', a: 'Use HubSpot when a standard CRM and marketing stack is enough. Choose DualSync when you need a custom voice agent on your number that books from your rules and writes into systems you own via API.' },
+  { q: 'Does DualSync use Retell AI?', a: 'Yes. DualSync builds voice agents on Retell AI for the live call, with n8n for booking and logging. Retell runs the voice; DualSync designs the agent, rules and integrations. Accounts stay in your name. Try the labelled demo on this site.' },
+  { q: 'Who is a DualSync voice agent for?', a: 'Clinics, dental practices and other enquiry-heavy businesses that miss calls after hours or when the desk is busy.' },
   { q: 'Will callers know it is an AI?', a: 'We recommend telling them, and the agent can say so at the start. Many callers just want the answer or the booking.' },
   { q: 'How do we start?', a: 'Message us on WhatsApp or use the contact form. A founder replies within one business day. You can also try the demo call on this page.' },
 ];
@@ -271,7 +272,13 @@ const STATIC: Seo[] = [
     schema: [
       {
         ...webPage('/pafood-case-study', CLIENT.caseStudyCrumb, CLIENT.caseStudyMeta),
-        about: { '@type': 'Organization', name: CLIENT.schemaOrgName, address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
+        about: {
+          '@type': 'Organization',
+          name: CLIENT.schemaOrgName,
+          ...(SHOW_CLIENT_NAME
+            ? { address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } }
+            : {}),
+        },
       },
       {
         '@context': 'https://schema.org',
@@ -287,7 +294,13 @@ const STATIC: Seo[] = [
         mainEntityOfPage: `${SITE}/pafood-case-study`,
         author: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
-        about: { '@type': 'Organization', name: CLIENT.schemaOrgName, address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } },
+        about: {
+          '@type': 'Organization',
+          name: CLIENT.schemaOrgName,
+          ...(SHOW_CLIENT_NAME
+            ? { address: { '@type': 'PostalAddress', addressLocality: 'Multan', addressCountry: 'PK' } }
+            : {}),
+        },
       },
       crumbs([['Work', '/projects'], [CLIENT.caseStudyCrumb, '/pafood-case-study']]),
     ],
@@ -309,10 +322,10 @@ const STATIC: Seo[] = [
   {
     path: '/about',
     title: 'Team: founder-led, zero handoffs | DualSync',
-    description: 'Founder-led, zero handoffs. Meet the DualSync team.',
+    description: 'Founder-led, zero handoffs. Meet DualSync including Zahid Rahim, creative designer.',
     schema: [
       {
-        ...webPage('/about', 'Team', 'Founder-led, zero handoffs. Meet the DualSync team.', 'AboutPage'),
+        ...webPage('/about', 'Team', 'Founder-led, zero handoffs. Meet the DualSync team including Zahid Rahim.', 'AboutPage'),
         mainEntity: {
           '@id': ORG_ID,
           '@type': 'Organization',
@@ -321,6 +334,7 @@ const STATIC: Seo[] = [
             person('Muhammad Siddique', 'Backend Developer', '/assets/siddique-720.webp'),
             person('Kiran Haroon', 'Video and social', '/assets/kiran-400.webp'),
             person('Sajid Rahim', '3D artist and animator', '/assets/sajid-400.webp'),
+            person('Zahid Rahim', 'Creative designer', '/assets/zahid-400.webp'),
           ],
         },
       },
@@ -431,15 +445,15 @@ const STATIC: Seo[] = [
   {
     path: '/ai-automations',
     title: 'Custom AI Agent Development in Pakistan | DualSync',
-    description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.',
+    description: 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, voice agents and reports. People in control.',
     schema: [
-      webPage('/ai-automations', 'Custom AI agent development', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.'),
+      webPage('/ai-automations', 'Custom AI agent development', 'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, voice agents and reports. People in control.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: 'Custom AI agent development',
         serviceType: 'AI agent development and business process automation',
-        description: 'AI agents and n8n workflows for lead triage, WhatsApp order updates, AI phone receptionists, reporting and data entry, with human approval for anything that goes out.',
+        description: 'AI agents and n8n workflows for lead triage, WhatsApp order updates, voice agents built to order, reporting and data entry, with human approval for anything that goes out.',
         provider: { '@id': ORG_ID },
         areaServed: [{ '@type': 'Country', name: 'Pakistan' }, { '@type': 'Place', name: 'Worldwide' }],
       },
@@ -545,16 +559,16 @@ const STATIC: Seo[] = [
   },
   {
     path: '/ai-receptionist-pakistan',
-    title: 'AI Receptionist in Pakistan | DualSync',
-    description: 'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
+    title: 'Voice AI Agent in Pakistan | DualSync',
+    description: 'DualSync builds voice agents to order for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
     schema: [
-      webPage('/ai-receptionist-pakistan', 'AI receptionist in Pakistan', 'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call.'),
+      webPage('/ai-receptionist-pakistan', 'Voice AI in Pakistan', 'DualSync builds voice agents to order for clinics in Pakistan. Try the labelled dental demo call.'),
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'AI receptionist in Pakistan',
-        serviceType: 'AI phone receptionist for clinics and enquiry-heavy businesses',
-        description: 'AI phone receptionist that answers calls, books appointments and logs summaries. The Smile Dental Clinic agent on this page is a DEMO of a made-up clinic, not client work.',
+        name: 'Voice AI agent in Pakistan',
+        serviceType: 'Custom voice agent for clinics and enquiry-heavy businesses',
+        description: 'Voice agent that answers calls, books appointments and logs summaries. The Smile Dental Clinic agent on this page is a DEMO of a made-up clinic, not client work.',
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'Country', name: 'Pakistan' },
       },
@@ -563,7 +577,7 @@ const STATIC: Seo[] = [
         '@type': 'FAQPage',
         mainEntity: RECEPTIONIST_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
-      crumbs([['AI receptionist in Pakistan', '/ai-receptionist-pakistan']]),
+      crumbs([['Voice AI in Pakistan', '/ai-receptionist-pakistan']]),
     ],
   },
   ...OFFERS.map((o): Seo => {
@@ -610,6 +624,42 @@ const STATIC: Seo[] = [
     title: 'Contact DualSync: a founder replies within one business day',
     description: 'Two questions and your email. A founder replies within one business day.',
     schema: [webPage('/contact', 'Contact', 'Two questions and your email. A founder replies within one business day.', 'ContactPage'), crumbs([['Contact', '/contact']])],
+  },
+  {
+    path: '/restaurants',
+    title: 'Own Your Orders | Restaurant Apps by DualSync',
+    description: 'Own your restaurant brand and orders. DualSync builds identity, 3D visuals, ordering site, app and POS, plus social. Rawalpindi team. Free commission check.',
+    schema: [
+      webPage(
+        '/restaurants',
+        'Restaurants, cafés and bakeries',
+        'Brand identity, 3D food visuals, your own ordering website, app and POS, and social that brings customers back. One DualSync team in Rawalpindi.',
+      ),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Restaurant brand, ordering and POS systems',
+        serviceType: 'Restaurant branding, ordering website and app, POS and social',
+        description:
+          'DualSync builds brand identity, 3D food visuals, ordering websites and apps, POS and social for restaurants, cafés, bakeries and food brands in Pakistan. No DualSync per-order commission. Fixed quote after Week 0. Client owns code and data.',
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'Country', name: 'Pakistan' },
+        audience: {
+          '@type': 'BusinessAudience',
+          audienceType: 'Restaurants, cafés, bakeries, cloud kitchens and food retail brands',
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: RESTAURANT_FAQ.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
+      crumbs([['Restaurants', '/restaurants']]),
+    ],
   },
   {
     path: '/leak-check',
@@ -661,7 +711,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/about': [
     'Team: Founder-Led, Zero Handoffs | DualSync, Pakistan',
-    'Meet DualSync: founder Muhammad Haseeb, backend developer Muhammad Siddique, Kiran Haroon and Sajid Rahim. A remote studio in Rawalpindi, Pakistan.'
+    'Meet DualSync: founder Muhammad Haseeb, brand designer Zahid Rahim, Sajid Rahim, Kiran Haroon and backend developer Muhammad Siddique. Rawalpindi studio.'
   ],
   '/journal': [
     'Journal: Engineering Notes on AI, SaaS and ERP | DualSync',
@@ -674,6 +724,10 @@ const META: Record<string, [string, string]> = {
   '/contact': [
     'Contact DualSync: a founder replies within one business day',
     'Tell us what is breaking: two questions and your email. A founder replies within one business day. Based in Rawalpindi, Pakistan, working worldwide.'
+  ],
+  '/restaurants': [
+    'Own Your Orders | Restaurant Apps by DualSync',
+    'Own your restaurant brand and orders. DualSync builds identity, 3D visuals, ordering site, app and POS, plus social. Rawalpindi team. Free commission check.',
   ],
   '/leak-check': [
     'Sales Leak Check for Distributors | DualSync',
@@ -697,7 +751,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/ai-automations': [
     'Custom AI Agent Development in Pakistan | DualSync',
-    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, AI receptionists and reports. People in control.',
+    'DualSync builds AI agents and n8n automations for Pakistani businesses: lead triage, WhatsApp updates, voice agents and reports. People in control.',
   ],
   '/mobile-app-development-pakistan': [
     'Mobile App Development in Pakistan | DualSync',
@@ -720,8 +774,8 @@ const META: Record<string, [string, string]> = {
     'Hire DualSync for self-hosted n8n in Pakistan: custom nodes, lead routing, WhatsApp and ERP hooks, with a human in the loop.',
   ],
   '/ai-receptionist-pakistan': [
-    'AI Receptionist in Pakistan | DualSync',
-    'DualSync builds AI receptionists for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
+    'Voice AI Agent in Pakistan | DualSync',
+    'DualSync builds voice agents to order for clinics in Pakistan. Try the labelled dental demo call. Founder reply within one business day.',
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',

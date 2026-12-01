@@ -200,13 +200,14 @@ ${CLIENT.llmsWorkSales} ${SITE}/pafood-case-study
 
 ${faqBlock(ORDER_FAQ)}
 
-## Voice AI receptionist
+## Voice AI
 
-DualSync is a founder-led studio that builds custom AI phone receptionists, commonly on Retell AI (https://www.retellai.com) for the voice layer, with n8n for booking, CRM writeback and human handoff. Retell is the voice platform; DualSync designs the agent, rules and integrations. Retell and phone accounts stay in the client’s name. DualSync is not CloudTalk, Aircall or a Twilio reseller.
+DualSync is a founder-led studio that builds custom voice agents to order, commonly on Retell AI (https://www.retellai.com) for the voice layer, with n8n for booking, CRM writeback and human handoff. Retell is the voice platform; DualSync designs the agent, rules and integrations. Retell and phone accounts stay in the client’s name. DualSync is not CloudTalk, Aircall or a Twilio reseller.
 
-Live demo (labelled, not client work): ${SITE}/ai-voice-agent and ${SITE}/ai-receptionist-pakistan
+Live demo (labelled Demo, not client work): ${SITE}/ai-voice-agent and ${SITE}/ai-receptionist-pakistan
 Qualify, book and CRM writeback: ${SITE}/journal/voice-agent-qualify-book-crm
 How we wire Retell + n8n: ${SITE}/journal/ai-receptionist-retell-n8n
+Restaurants vertical: ${SITE}/restaurants
 
 ${faqBlock(voiceOfferFaq.slice(0, 6))}
 
@@ -244,7 +245,8 @@ ${keyPageLines}
 
 - ${CLIENT.llmsWorkSales} ${SITE}/pafood-case-study
 - ${CLIENT.llmsWorkErp}
-- AI dental receptionist (demo, not client work): a phone agent you can call from the website. It answers, books appointments and logs the call. Page: ${SITE}/ai-receptionist-pakistan
+- Voice AI demo phone agent (demo, not client work): a phone agent you can call from the website. It answers, books appointments and logs the call. Page: ${SITE}/ai-receptionist-pakistan
+- Restaurants, cafés and bakeries: brand, 3D, ordering site/app/POS and social — ${SITE}/restaurants. No restaurant case study yet.
 - HiTasky: a task manager you buy once, on Google Play.
 - FilingKeeper: statutory deadline tracking for UK accounting practices (early access).
 
@@ -320,7 +322,8 @@ ${ALL_SEO.map((s) => `- [${s.title}](${SITE}${s.path === '/' ? '/' : s.path}): $
 - Email: contact@dualsyncagency.com. Phone / WhatsApp: +92 310 7951063.
 - City: Rawalpindi, Punjab, Pakistan. Area served: Pakistan and Worldwide.
 - Same profile we can verify: https://www.linkedin.com/company/dualsync-agency/
-- Client legal name in public copy: ${SHOW_CLIENT_NAME ? 'shown (Pak Asian Foods)' : 'gated off (generic FMCG manufacturer in Multan)'}.
+- Client legal name in public copy: ${SHOW_CLIENT_NAME ? 'shown (Pak Asian Foods)' : 'gated off (an FMCG manufacturer; PaFood sales system named; city not published)'}.
+- Restaurant package prices and craft portfolio are feature-flagged in the site (SHOW_PRICES / SHOW_CRAFT_PORTFOLIO); defaults are off.
 `;
 
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), llmsFull);
