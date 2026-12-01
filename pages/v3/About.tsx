@@ -4,7 +4,6 @@ import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
-import Monogram from '../../components/v3/Monogram';
 import TeamLinks from '../../components/v3/TeamLinks';
 import { Hl, Em, Note } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
@@ -58,23 +57,20 @@ const About: React.FC = () => {
         <div className="sx-wrap sx-crew">
           <div className="sx-label">With</div>
           <div className="sx-crew-row v3-crew-three">
-            <div className="sx-crew-i sx-reveal">
-              <div className="sx-crew-img sx-cimg-sid" role="img" aria-label={siddique.name} />
-              <div>
-                <div className="sx-crew-name">{siddique.name}</div>
-                <div className="sx-crew-role">{siddique.role}</div>
-                {siddique.blurb && <p className="sx-crew-bio">{siddique.blurb}</p>}
-                <TeamLinks links={siddique.links} name={siddique.name} />
-              </div>
-            </div>
-            {[sajid, kiran].map((m) => (
-              <div key={m.id} className="sx-crew-i sx-reveal">
-                <Monogram letters={m.monogram} label={m.name} className="v3-mono-crew" />
+            {(
+              [
+                { member: siddique, face: 'sx-cimg-sid' },
+                { member: sajid, face: 'sx-cimg-saj' },
+                { member: kiran, face: 'sx-cimg-kir' },
+              ] as const
+            ).map(({ member, face }) => (
+              <div key={member.id} className="sx-crew-i sx-reveal">
+                <div className={`sx-crew-img ${face}`} role="img" aria-label={member.name} />
                 <div>
-                  <div className="sx-crew-name">{m.name}</div>
-                  <div className="sx-crew-role">{m.role}</div>
-                  {m.blurb && <p className="sx-crew-bio">{m.blurb}</p>}
-                  <TeamLinks links={m.links} name={m.name} />
+                  <div className="sx-crew-name">{member.name}</div>
+                  <div className="sx-crew-role">{member.role}</div>
+                  {member.blurb && <p className="sx-crew-bio">{member.blurb}</p>}
+                  <TeamLinks links={member.links} name={member.name} />
                 </div>
               </div>
             ))}

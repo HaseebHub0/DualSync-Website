@@ -253,11 +253,13 @@ const Restaurants: React.FC = () => {
                   {i > 0 && <div className="v3-rest-eco-join" aria-hidden="true" />}
                   <article className="v3-rest-eco-card" role="listitem">
                     {c.member.id === 'zahid' ? (
-                      <div
-                        className="v3-rest-eco-face sx-cimg-zah"
-                        role="img"
-                        aria-label={who}
-                      />
+                      <div className="v3-rest-eco-face sx-cimg-zah" role="img" aria-label={who} />
+                    ) : c.member.id === 'sajid' ? (
+                      <div className="v3-rest-eco-face sx-cimg-saj" role="img" aria-label={who} />
+                    ) : c.member.id === 'kiran' ? (
+                      <div className="v3-rest-eco-face sx-cimg-kir" role="img" aria-label={who} />
+                    ) : c.member.id === 'haseeb' ? (
+                      <div className="v3-rest-eco-face sx-cimg-has" role="img" aria-label={who} />
                     ) : (
                       <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
                     )}
