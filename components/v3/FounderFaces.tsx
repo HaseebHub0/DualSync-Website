@@ -10,7 +10,7 @@ type Props = {
  * Compact founder photos for contact and CTA areas — faces build trust.
  */
 const FounderFaces: React.FC<Props> = ({
-  line = 'Haseeb and Siddique read every brief. No account manager in between.',
+  line = 'Haseeb reads every brief. No account manager in between.',
   className = '',
 }) => (
   <div className={`v3-faces ${className}`.trim()}>
@@ -21,7 +21,7 @@ const FounderFaces: React.FC<Props> = ({
     <div className="v3-faces-copy">
       <p className="v3-faces-names">
         <span className="sr-only">Founders: </span>
-        Muhammad Haseeb · Muhammad Siddique
+        Founder: Muhammad Haseeb
       </p>
       <p className="v3-faces-line">{line}</p>
     </div>

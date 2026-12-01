@@ -15,7 +15,7 @@ const MeetFounders: React.FC = () => (
         Meet the <Em>founders.</Em>
       </h2>
       <p className="v3-founders-lead">
-        Muhammad Haseeb (founder) and Muhammad Siddique (backend) scope, build and run the work — no account-manager handoff.
+        Muhammad Haseeb, the founder, scopes and ships the work with a small team — brand, 3D, social and backend — and no account-manager handoff.
       </p>
 
       <div className="v3-founders-row">

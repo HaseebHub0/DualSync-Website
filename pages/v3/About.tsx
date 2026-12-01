@@ -4,16 +4,20 @@ import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
+import Monogram from '../../components/v3/Monogram';
+import TeamLinks from '../../components/v3/TeamLinks';
 import { Hl, Em, Note } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { TEAM } from '../../data/team';
 
-/* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/about"]). */
 const About: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   useSEO(seoProps('/about'));
   useV3Motion(root);
+
+  const { haseeb, siddique, zahid, sajid, kiran } = TEAM;
 
   return (
     <div ref={root} className="sx-page">
@@ -23,52 +27,74 @@ const About: React.FC = () => {
         <div className="sx-ph-ring sx-ph-ring-b" />
         <div className="sx-ph-inner">
           <div className="sx-ph-label">The team</div>
-          <h1 className="sx-ph-title">Most agencies sell you a team. <span className="sx-green">We sell you two people.</span></h1>
-          <p className="sx-ph-lead">The two people who will still be on the call when something breaks at 2 a.m.</p>
+          <h1 className="sx-ph-title">
+            Founder-led. <span className="sx-green">Zero handoffs.</span>
+          </h1>
+          <p className="sx-ph-lead">
+            You talk to the people doing the work — engineering, brand, 3D and social — from the first call to launch day.
+          </p>
         </div>
       </section>
+
       <section className="sx-paper">
         <div className="sx-wrap sx-founders">
           <div className="sx-founder sx-reveal">
             <div className="sx-founder-img sx-fimg-has" />
-            <div className="sx-founder-name">Muhammad Haseeb</div>
-            <div className="sx-founder-role">Founder &amp; CEO</div>
-            <p className="sx-founder-p">AI and product design. Scopes every project, designs the systems and builds the ERP and agent layers.</p>
+            <div className="sx-founder-name">{haseeb.name}</div>
+            <div className="sx-founder-role">{haseeb.role}</div>
+            <p className="sx-founder-p">{haseeb.blurb}</p>
+            <TeamLinks links={haseeb.links} name={haseeb.name} />
           </div>
           <div className="sx-founder sx-founder-low sx-reveal">
             <div className="sx-founder-img sx-fimg-sid" />
-            <div className="sx-founder-name">Muhammad Siddique</div>
-            <div className="sx-founder-role">Backend developer</div>
-            <p className="sx-founder-p">Django and high-performance database engineering. Makes sure the data layer holds when the orders pile up.</p>
+            <div className="sx-founder-name">{siddique.name}</div>
+            <div className="sx-founder-role">{siddique.role}</div>
+            <p className="sx-founder-p">{siddique.blurb}</p>
+            <TeamLinks links={siddique.links} name={siddique.name} />
           </div>
         </div>
+
+        <div className="sx-wrap v3-zahid-feature sx-reveal">
+          <Monogram letters={zahid.monogram} label={zahid.name} className="v3-mono-lg" />
+          <div>
+            <div className="sx-label">Brand &amp; identity</div>
+            <h2 className="sx-h2">{zahid.name}</h2>
+            <div className="sx-founder-role">{zahid.role}</div>
+            <p className="sx-founder-p">{zahid.blurb}</p>
+            <TeamLinks links={zahid.links} name={zahid.name} />
+          </div>
+        </div>
+
         <div className="sx-wrap sx-crew">
           <div className="sx-label">With</div>
           <div className="sx-crew-row">
-            <div className="sx-crew-i sx-reveal">
-              <div className="sx-crew-img sx-cimg-kir" />
-              <div>
-                <div className="sx-crew-name">Kiran Haroon</div>
-                <div className="sx-crew-role">Video &amp; social</div>
+            {[sajid, kiran].map((m) => (
+              <div key={m.id} className="sx-crew-i sx-reveal">
+                <Monogram letters={m.monogram} label={m.name} className="v3-mono-crew" />
+                <div>
+                  <div className="sx-crew-name">{m.name}</div>
+                  <div className="sx-crew-role">{m.role}</div>
+                  {m.blurb && <p className="sx-crew-bio">{m.blurb}</p>}
+                  <TeamLinks links={m.links} name={m.name} />
+                </div>
               </div>
-            </div>
-            <div className="sx-crew-i sx-reveal">
-              <div className="sx-crew-img sx-cimg-saj" />
-              <div>
-                <div className="sx-crew-name">Sajid Rahim</div>
-                <div className="sx-crew-role">3D artist &amp; animator</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
+
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">How we work</div>
-          <h2 className="sx-h2">Five <Hl>principles.</Hl><Note>Written down, kept</Note></h2>
+          <h2 className="sx-h2">
+            Five <Hl>principles.</Hl>
+            <Note>Written down, kept</Note>
+          </h2>
           <div className="v3-bento">
             <div className="v3-cell v3-c-5 v3-cell-mist">
-              <span className="v3-cell-ic"><Icon name="spark" /></span>
+              <span className="v3-cell-ic">
+                <Icon name="spark" />
+              </span>
               <div className="v3-cell-t">AI-accelerated, human-decided.</div>
               <p className="v3-cell-p">We use AI to move fast and people to decide what is right.</p>
             </div>
@@ -78,31 +104,45 @@ const About: React.FC = () => {
               <p className="v3-cell-p">The schema comes first, because everything else sits on it.</p>
             </div>
             <div className="v3-cell v3-c-5 v3-cell-sky">
-              <span className="v3-cell-ic"><Icon name="person" /></span>
+              <span className="v3-cell-ic">
+                <Icon name="person" />
+              </span>
               <div className="v3-cell-t">You talk to the builder.</div>
               <p className="v3-cell-p">No relay, no lost context, no account managers.</p>
             </div>
             <div className="v3-cell v3-c-5">
-              <span className="v3-cell-ic"><Icon name="calendar" /></span>
+              <span className="v3-cell-ic">
+                <Icon name="calendar" />
+              </span>
               <div className="v3-cell-t">Weekly and clickable.</div>
               <p className="v3-cell-p">A working build every Friday, not a status report.</p>
             </div>
             <div className="v3-cell v3-c-7 v3-cell-mist">
-              <span className="v3-cell-ic"><Icon name="globe" /></span>
+              <span className="v3-cell-ic">
+                <Icon name="globe" />
+              </span>
               <div className="v3-cell-t">Remote, and deliberate about it.</div>
-              <p className="v3-cell-p">Based in Rawalpindi, working with clients worldwide since 2025. Long stretches of deep work, short sharp calls, everything written down.</p>
+              <p className="v3-cell-p">
+                Based in Rawalpindi, working with clients worldwide since 2025. Long stretches of deep work, short sharp
+                calls, everything written down.
+              </p>
             </div>
           </div>
         </div>
       </section>
+
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />
         <div className="sx-cta-inner">
           <div className="sx-label sx-label-ink">Meet us</div>
-          <h2 className="sx-cta-title">Both of us. <Em>One call.</Em></h2>
-          <p className="sx-cta-p">Tell us what you need built. The two people you meet are the two people who build it.</p>
-          <Link to="/contact" className="sx-btn-ink">Start a project<span className="sx-btn-dot-g">→</span></Link>
+          <h2 className="sx-cta-title">
+            Talk to the people who <Em>build it.</Em>
+          </h2>
+          <p className="sx-cta-p">Tell us what you need built. A founder replies within one business day.</p>
+          <Link to="/contact" className="sx-btn-ink">
+            Start a project<span className="sx-btn-dot-g">→</span>
+          </Link>
         </div>
       </section>
       <Footer />
