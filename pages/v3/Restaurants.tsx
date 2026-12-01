@@ -62,140 +62,163 @@ const Restaurants: React.FC = () => {
   useV3Motion(root);
 
   return (
-    <div ref={root} className="sx-page">
-      <section className="sx-ph">
+    <div ref={root} className="sx-page v3-rest-page">
+      <section className="sx-ph v3-rest-hero">
         <Nav />
         <div className="sx-ph-ring sx-ph-ring-a" />
         <div className="sx-ph-ring sx-ph-ring-b" />
-        <div className="sx-ph-inner">
-          <div className="sx-ph-label">For restaurants, cafés, bakeries and food brands</div>
-          <h1 className="sx-ph-title">
-            Own your brand. <span className="sx-green">Own your orders.</span>
-          </h1>
-          <p className="sx-ph-lead">
-            Brand identity, 3D food visuals, your own ordering website, app and POS, and the social team that brings
-            customers back. One team in Rawalpindi, working across Pakistan.
-          </p>
-          <div className="v3-offer-cta">
-            <a
-              href="#lead"
-              className="sx-btn-ink"
-              onClick={() => track('cta_click', 'Restaurants: commission check hero')}
-            >
-              Get a free commission check<span className="sx-btn-dot-g" />
-            </a>
-            <a href="#proof" className="v3-inline-link">
-              See the demo store <span className="v3-demo-tag">Demo</span>
-            </a>
+        <div className="v3-rest-hero-grid">
+          <div className="v3-rest-hero-copy">
+            <div className="sx-ph-label">For restaurants, cafés, bakeries and food brands</div>
+            <h1 className="sx-ph-title v3-rest-hero-title">
+              Own your brand. <span className="sx-green">Own your orders.</span>
+            </h1>
+            <p className="sx-ph-lead">
+              Brand identity, 3D food visuals, your own ordering website, app and POS, and the social team that brings
+              customers back. One team in Rawalpindi, working across Pakistan.
+            </p>
+            <div className="v3-offer-cta">
+              <a
+                href="#lead"
+                className="sx-btn-ink"
+                onClick={() => track('cta_click', 'Restaurants: commission check hero')}
+              >
+                Get a free commission check<span className="sx-btn-dot-g" />
+              </a>
+              <a href="#proof" className="v3-inline-link v3-rest-hero-sec">
+                See the demo store <span className="v3-demo-tag">Demo</span>
+              </a>
+            </div>
+            <ul className="v3-promise-pills" aria-label="Our promises">
+              <li>Fixed quote in week 1</li>
+              <li>Working build every Friday</li>
+              <li>You own the code</li>
+            </ul>
           </div>
-          <div className="v3-rest-demo-slot" aria-hidden="false">
-            <img
-              src="/images/restaurants/demo-store.png"
-              width={720}
-              height={480}
-              alt="Demo restaurant ordering screen, labelled Demo"
-              loading="lazy"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                const fallback = e.currentTarget.nextElementSibling;
-                if (fallback instanceof HTMLElement) fallback.hidden = false;
-              }}
-            />
-            <div className="v3-rest-demo-ph" hidden>
-              <span className="v3-demo-tag">Demo</span>
-              <p>Demo restaurant ordering screen — asset placeholder until the demo store ships.</p>
+          <div className="v3-rest-hero-visual">
+            <div className="v3-rest-device">
+              <span className="v3-demo-tag v3-rest-device-badge">Demo</span>
+              <div className="v3-rest-device-chrome" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <img
+                src="/images/restaurants/demo-store.png"
+                width={720}
+                height={480}
+                alt="Demo restaurant ordering screen, labelled Demo"
+                loading="eager"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const fallback = e.currentTarget.nextElementSibling;
+                  if (fallback instanceof HTMLElement) fallback.hidden = false;
+                }}
+              />
+              <div className="v3-rest-demo-ph" hidden>
+                <span className="v3-demo-tag">Demo</span>
+                <p>Demo restaurant ordering screen — asset placeholder until the demo store ships.</p>
+              </div>
             </div>
           </div>
-          <ul className="v3-promise-pills" aria-label="Our promises">
-            <li>Fixed quote in week 1</li>
-            <li>Working build every Friday</li>
-            <li>You own the code</li>
-          </ul>
         </div>
       </section>
 
-      <section className="sx-paper">
-        <div className="sx-wrap sx-split">
-          <div className="sx-label">The commission problem</div>
-          <h2 className="sx-statement">
-            You pay for the same customer <Hl>again and again.</Hl>
-          </h2>
-          <p className="v3-prose">
-            Foodpanda&apos;s CEO told Dawn in 2025 the average commission is about 25%. That&apos;s fair for a new
-            customer. On the tenth order from the same family, it&apos;s rent.
-          </p>
-          <ul className="v3-rest-sources">
-            <li>
-              Reported average ~25%, varies with volume:{' '}
-              <a href="https://www.dawn.com/news/1941812" target="_blank" rel="noopener noreferrer">
-                Dawn, 14 Sep 2025
-              </a>
-            </li>
-            <li>
-              Earlier four-tier range of about 22–30%, with single-branch restaurants often in the highest tier:{' '}
-              <a href="https://www.dawn.com/news/1652493" target="_blank" rel="noopener noreferrer">
-                Dawn, 17 Oct 2021
-              </a>
-            </li>
-            <li>
-              Foodpanda does not publish a single public rate; the exact package is shown at sign-up:{' '}
-              <a
-                href="https://partner.foodpanda.pk/en?countryIsoCode=PK&language=en_US"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                partner.foodpanda.pk
-              </a>
-            </li>
-          </ul>
-
-          <div className="v3-table-wrap">
-            <table className="v3-table">
-              <caption>
-                Illustration only, using the 25% average reported to Dawn in 2025. Your rate is set in your own
-                aggregator agreement. Payment providers charge their own fees on card or wallet payments. DualSync does
-                not take a per-order commission.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">PKR 1,000 order</th>
-                  <th scope="col">Aggregator order (reported 25%)</th>
-                  <th scope="col">Direct order on your own site</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Commission to the platform</th>
-                  <td>PKR 250</td>
-                  <td>PKR 0 from DualSync</td>
-                </tr>
-                <tr>
-                  <th scope="row">Left for the restaurant</th>
-                  <td>PKR 750</td>
-                  <td>PKR 1,000, minus any payment-provider fee</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="sx-label" style={{ marginTop: 36 }}>
-            Commission check
-          </div>
-          <h2 className="sx-h2">
-            Run it with <Em>your numbers.</Em>
-          </h2>
-          <CommissionCalc />
-        </div>
-      </section>
-
-      <section className="v3-sec v3-sec-paper" id="lead">
+      <section className="sx-paper v3-rest-commission">
         <div className="sx-wrap">
+          <div className="v3-rest-comm-head">
+            <div className="sx-label">The commission problem</div>
+            <h2 className="sx-statement">
+              You pay for the same customer <Hl>again and again.</Hl>
+            </h2>
+            <p className="v3-prose">
+              Foodpanda&apos;s CEO told Dawn in 2025 the average commission is about 25%. That&apos;s fair for a new
+              customer. On the tenth order from the same family, it&apos;s rent.
+            </p>
+            <ul className="v3-rest-sources">
+              <li>
+                Reported average ~25%, varies with volume:{' '}
+                <a href="https://www.dawn.com/news/1941812" target="_blank" rel="noopener noreferrer">
+                  Dawn, 14 Sep 2025
+                </a>
+              </li>
+              <li>
+                Earlier four-tier range of about 22–30%, with single-branch restaurants often in the highest tier:{' '}
+                <a href="https://www.dawn.com/news/1652493" target="_blank" rel="noopener noreferrer">
+                  Dawn, 17 Oct 2021
+                </a>
+              </li>
+              <li>
+                Foodpanda does not publish a single public rate; the exact package is shown at sign-up:{' '}
+                <a
+                  href="https://partner.foodpanda.pk/en?countryIsoCode=PK&language=en_US"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  partner.foodpanda.pk
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="v3-rest-compare" role="group" aria-label="Commission comparison for a PKR 1,000 order">
+            <article className="v3-rest-compare-col v3-rest-compare-agg">
+              <div className="v3-rest-compare-k">Aggregator order</div>
+              <div className="v3-rest-compare-sub">Reported 25%</div>
+              <dl>
+                <div>
+                  <dt>Commission to the platform</dt>
+                  <dd>PKR 250</dd>
+                </div>
+                <div>
+                  <dt>Left for the restaurant</dt>
+                  <dd>PKR 750</dd>
+                </div>
+              </dl>
+            </article>
+            <article className="v3-rest-compare-col v3-rest-compare-own">
+              <div className="v3-rest-compare-k">Direct on your site</div>
+              <div className="v3-rest-compare-sub">No DualSync commission</div>
+              <dl>
+                <div>
+                  <dt>Commission to the platform</dt>
+                  <dd>PKR 0 from DualSync</dd>
+                </div>
+                <div>
+                  <dt>Left for the restaurant</dt>
+                  <dd>PKR 1,000, minus any payment-provider fee</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <p className="v3-rest-compare-cap">
+            Illustration only, using the 25% average reported to Dawn in 2025. Your rate is set in your own aggregator
+            agreement. Payment providers charge their own fees on card or wallet payments. DualSync does not take a
+            per-order commission.
+          </p>
+
+          <div className="v3-rest-calc-panel">
+            <div className="sx-label">Commission check</div>
+            <h2 className="sx-h2">
+              Run it with <Em>your numbers.</Em>
+            </h2>
+            <CommissionCalc />
+          </div>
+        </div>
+      </section>
+
+      <section className="v3-sec v3-sec-paper v3-rest-lead" id="lead">
+        <div className="sx-wrap v3-rest-lead-inner">
           <div className="sx-label">Free commission check</div>
           <h2 className="sx-h2">
             Get a free <Em>commission check.</Em>
           </h2>
+          <p className="v3-prose">
+            Answer a few questions. We&apos;ll open WhatsApp with a message ready to send. Nothing is saved on our
+            server.
+          </p>
           <RestaurantLeadForm />
-          <div className="v3-offer-cta" style={{ marginTop: 28 }}>
+          <div className="v3-offer-cta v3-rest-lead-cta">
             <a
               href={COMMISSION_WA}
               className="sx-btn-ink"
@@ -211,34 +234,39 @@ const Restaurants: React.FC = () => {
 
       <section className="sx-dark v3-rest-eco">
         <div className="sx-wrap">
-          <div className="sx-label sx-label-ink">The ecosystem</div>
-          <h2 className="sx-h2" style={{ color: '#f4f7f2' }}>
-            One roof. Four crafts. <Em>Zero handoffs.</Em>
-          </h2>
-          <p className="v3-rest-eco-line">
-            You talk to the people doing the work. One WhatsApp group from kickoff to launch day.
-          </p>
-          <div className="v3-rest-eco-grid">
-            {ECO.map((c) => {
+          <div className="v3-rest-eco-head">
+            <div className="sx-label sx-label-ink">The ecosystem</div>
+            <h2 className="sx-h2 v3-rest-eco-title">
+              One roof. Four crafts. <Em>Zero handoffs.</Em>
+            </h2>
+            <p className="v3-rest-eco-line">
+              You talk to the people doing the work. One WhatsApp group from kickoff to launch day.
+            </p>
+          </div>
+          <div className="v3-rest-eco-rail" role="list">
+            {ECO.map((c, i) => {
               const who = 'whoLabel' in c && c.whoLabel ? c.whoLabel : c.member.name;
               const role = 'roleOverride' in c && c.roleOverride ? c.roleOverride : c.member.role;
               const links = 'links' in c && c.links ? c.links : c.member.links;
               return (
-                <article key={c.layer} className="v3-rest-eco-card">
-                  <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
-                  <div className="v3-rest-eco-layer">{c.layer}</div>
-                  <h3 className="v3-rest-eco-who">{who}</h3>
-                  <div className="v3-rest-eco-role">{role}</div>
-                  <p>{c.deliverable}</p>
-                  <TeamLinks links={links} name={who} className="v3-team-links-on-dark" />
-                </article>
+                <React.Fragment key={c.layer}>
+                  {i > 0 && <div className="v3-rest-eco-join" aria-hidden="true" />}
+                  <article className="v3-rest-eco-card" role="listitem">
+                    <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
+                    <div className="v3-rest-eco-layer">{c.layer}</div>
+                    <h3 className="v3-rest-eco-who">{who}</h3>
+                    <div className="v3-rest-eco-role">{role}</div>
+                    <p>{c.deliverable}</p>
+                    <TeamLinks links={links} name={who} className="v3-team-links-on-dark" />
+                  </article>
+                </React.Fragment>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="v3-sec" id="packages">
+      <section className="v3-sec v3-rest-packs-sec" id="packages">
         <div className="sx-wrap">
           <div className="sx-label">Packages</div>
           <h2 className="sx-h2">
@@ -304,8 +332,7 @@ const Restaurants: React.FC = () => {
             <div className="v3-cell v3-c-6 v3-cell-white">
               <div className="v3-cell-t">Engineering proof</div>
               <p className="v3-cell-p">
-                PaFood: a 7-module FMCG sales system with offline booking and sync. An ERP for an FMCG manufacturer. We
-                do not name the client.{' '}
+                PaFood: a 7-module FMCG sales system with offline booking and sync. {CLIENT.erp} for {CLIENT.legal}.{' '}
                 <Link to="/pafood-case-study" className="v3-inline-link">
                   {CLIENT.proofLink}
                 </Link>
@@ -326,11 +353,21 @@ const Restaurants: React.FC = () => {
                 {SHOW_CRAFT_PORTFOLIO ? (
                   <>
                     Branding by{' '}
-                    <a href={TEAM.zahid.links.behance} target="_blank" rel="noopener noreferrer" className="v3-inline-link">
+                    <a
+                      href={TEAM.zahid.links.behance}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="v3-inline-link"
+                    >
                       Zahid on Behance
                     </a>
                     . 3D by{' '}
-                    <a href={TEAM.sajid.links.behance} target="_blank" rel="noopener noreferrer" className="v3-inline-link">
+                    <a
+                      href={TEAM.sajid.links.behance}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="v3-inline-link"
+                    >
                       Sajid on Behance
                     </a>
                     .
