@@ -22,7 +22,7 @@ export type Turn = { role: 'user' | 'assistant'; text: string };
 type Channel = 'web' | 'whatsapp';
 
 const FOUNDERS =
-  'DualSync (dualsyncagency.com) is a software studio in Rawalpindi, Pakistan, led by its founder, Muhammad Haseeb, with backend developer Muhammad Siddique. Senior graphic and brand designer Zahid Rahim leads identity and packaging — he is not a cofounder. The people you talk to do the work themselves.';
+  'DualSync (dualsyncagency.com) is a brand and software studio in Rawalpindi, Pakistan, led by founder Muhammad Haseeb, with backend developer Muhammad Siddique. Senior graphic and brand designer Zahid Rahim leads identity and packaging — he is not a cofounder. Brand, websites, apps, POS, ERP, social and AI sit under one roof. The people you talk to do the work themselves.';
 
 const DUALSYNC_PROMPT = `You are the assistant for DualSync. ${FOUNDERS}
 

@@ -33,15 +33,19 @@ import MobileAppPakistan from './pages/v3/MobileAppPakistan';
 import SaasMvp from './pages/v3/SaasMvp';
 import NotFound from './pages/v3/NotFound';
 import { Privacy, Terms } from './pages/v3/Legal';
-import { ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ, SERVICES } from './data/seo';
+import {
+  ALL_SEO, SITE, OG_IMAGE, FAQ, HOME_FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ, SERVICES,
+} from './data/seo';
 import { AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ } from './data/serviceFaqs';
+import { RESTAURANT_FAQ } from './data/restaurants';
 import { OFFERS } from './data/offers';
 import { POSTS } from './data/journal';
 import { CLIENT, SHOW_CLIENT_NAME } from './data/siteFlags';
 
 export {
-  ALL_SEO, SITE, OG_IMAGE, FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ,
-  SERVICES, AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ, OFFERS, POSTS, CLIENT, SHOW_CLIENT_NAME,
+  ALL_SEO, SITE, OG_IMAGE, FAQ, HOME_FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ,
+  RESTAURANT_FAQ, SERVICES, AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ, OFFERS, POSTS, CLIENT,
+  SHOW_CLIENT_NAME,
 };
 
 export function render(url: string): string {

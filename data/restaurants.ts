@@ -1,4 +1,5 @@
 /** Copy and options for /restaurants. No invented prices as claims; flags gate display. */
+import { CLIENT } from './siteFlags';
 
 export const RESTAURANT_FAQ: { q: string; a: string }[] = [
   {
@@ -19,7 +20,15 @@ export const RESTAURANT_FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What proof do you have in restaurants?',
-    a: 'We do not have a restaurant case study yet. We have built PaFood, a 7-module FMCG sales system with offline booking and sync, and an ERP for an FMCG manufacturer. You can also walk through a demo store labelled Demo. Our first restaurant case studies are in progress.',
+    a: `We do not have a restaurant case study yet. We have built PaFood, a 7-module FMCG sales system with offline booking and sync, and ${CLIENT.erp} for ${CLIENT.legal}. You can also walk through a demo store labelled Demo. Our first restaurant case studies are in progress.`,
+  },
+  {
+    q: 'What does DualSync build for restaurants in Pakistan?',
+    a: 'Brand identity and menus (Zahid Rahim), 3D food visuals (Sajid Rahim), your own ordering website and app, POS / KDS, and social that brings customers back — one Rawalpindi team, no DualSync per-order commission. Fixed quote after week one.',
+  },
+  {
+    q: 'How do I get a free commission check?',
+    a: 'Use the form on dualsyncagency.com/restaurants. It only prefills a WhatsApp message to +92 310 7951063; nothing is saved on DualSync’s server. You can also message that number directly.',
   },
 ];
 

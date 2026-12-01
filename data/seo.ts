@@ -27,6 +27,7 @@ const organization = {
   email: 'contact@dualsyncagency.com',
   telephone: '+92-310-7951063',
   image: OG_IMAGE,
+  logo: OG_IMAGE,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Rawalpindi',
@@ -38,8 +39,30 @@ const organization = {
     { '@type': 'Place', name: 'Worldwide' },
   ],
   founder: { '@type': 'Person', name: 'Muhammad Haseeb', jobTitle: 'Founder' },
+  employee: [
+    {
+      '@type': 'Person',
+      name: 'Zahid Rahim',
+      jobTitle: 'Senior graphic and brand designer',
+      sameAs: ['https://www.linkedin.com/in/thezahid/', 'https://www.behance.net/thezahid'],
+    },
+    { '@type': 'Person', name: 'Muhammad Siddique', jobTitle: 'Backend developer' },
+  ],
+  knowsAbout: [
+    'Custom ERP software',
+    'Brand identity and graphic design',
+    'Offline-first field sales apps',
+    'Restaurant ordering websites and POS',
+    'Voice AI agents built to order',
+    'WhatsApp Business API automation',
+    'n8n workflow automation',
+    'Custom SaaS MVP development',
+  ],
+  slogan: 'Brand to systems under one roof.',
+  description:
+    'Founder-led studio in Rawalpindi that builds brand identity, websites, apps, POS, ERP, social and AI agents for businesses in Pakistan and worldwide. Clients own the code and data.',
   disambiguatingDescription:
-    'DualSync is a founder-led software studio in Rawalpindi, Pakistan that builds custom ERP, AI agents and SaaS. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com).',
+    'DualSync is a founder-led software and brand studio in Rawalpindi, Pakistan that builds custom ERP, field apps, AI agents and identity systems. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com). Zahid Rahim is the senior brand designer, not a cofounder.',
   sameAs: ['https://www.linkedin.com/company/dualsync-agency/'],
 };
 
@@ -109,7 +132,7 @@ export const PK_FAQ: { q: string; a: string }[] = [
 ];
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: 'Who will I actually work with?', a: 'Muhammad Haseeb, the founder, with a small team for brand, 3D, social and backend. There are no account managers: you talk to the people doing the work, from the first call to launch day and after.' },
+  { q: 'Who will I actually work with?', a: 'Muhammad Haseeb, the founder, with specialists for brand (Zahid Rahim — not a cofounder), 3D, social and backend. There are no account managers: you talk to the people doing the work, from the first call to launch day and after.' },
   { q: 'How soon will I see working software?', a: 'In week one we map how your business runs and give you a written scope and a fixed quote. In week two you get clickable screens and a build plan. From week three you get a working build you can try every Friday.' },
   { q: 'How is the price decided?', a: 'After the first week. Once the scope is written down you get a fixed quote, so you know the cost before the build starts.' },
   { q: 'Who owns the code and the data?', a: 'You do. Source code, infrastructure, accounts and data are yours from day one.' },
@@ -120,14 +143,24 @@ export const FAQ: { q: string; a: string }[] = [
 
 /** Questions answered on the home page (visible there, mirrored as FAQPage). */
 export const HOME_FAQ: { q: string; a: string }[] = [
-  { q: 'What does DualSync build?', a: 'Custom ERP systems, AI agents and Voice AI, SaaS platforms, and mobile apps for businesses — plus restaurant branding and ordering systems. Each engagement is founder-led by Muhammad Haseeb with specialists for brand, 3D, social and backend.' },
+  {
+    q: 'What does DualSync build?',
+    a: 'Brand identity and graphic design, websites, mobile apps, POS, custom ERP, social, and AI agents — under one roof. Founder Muhammad Haseeb leads engineering; Zahid Rahim leads brand and graphics (he is not a cofounder). You own the code and data.',
+  },
+  {
+    q: 'Does DualSync do branding as well as software?',
+    a: 'Yes. Brand identity, packaging, menus and print are a first-class service led by Zahid Rahim, alongside ERP, apps, POS and AI. See /services and /restaurants.',
+  },
   PK_FAQ[1],
   FAQ[0],
   FAQ[1],
   FAQ[2],
   FAQ[3],
   FAQ[4],
-  { q: 'Can I message you on WhatsApp?', a: 'Yes. Message us on WhatsApp at +92 310 7951063, use the contact form, or email contact@dualsyncagency.com. A founder replies within one business day.' },
+  {
+    q: 'Can I message you on WhatsApp?',
+    a: 'Yes. Message us on WhatsApp at +92 310 7951063, use the contact form, or email contact@dualsyncagency.com. A founder replies within one business day.',
+  },
 ];
 
 /** FAQs for /order-booker-app (also the FAQPage JSON-LD). Nothing here promises a price or a result. */
@@ -233,15 +266,24 @@ const postSchema = (p: Post) => [
 const STATIC: Seo[] = [
   {
     path: '/',
-    title: 'DualSync | Custom ERP, AI agents and SaaS, built by a founder-led team in Pakistan',
-    description: 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.',
+    title: 'DualSync | Brand, ERP, Apps and AI Studio in Pakistan',
+    description:
+      'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
     schema: [
       organization,
-      webPage('/', 'DualSync — AI & SaaS engineering studio', 'AI agents, SaaS platforms and ERP systems, designed and engineered end to end by the founder you actually talk to.'),
+      webPage(
+        '/',
+        'DualSync — brand to systems studio',
+        'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
+      ),
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: HOME_FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        mainEntity: HOME_FAQ.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
       },
     ],
   },
@@ -705,8 +747,8 @@ export const POST_SEO: Seo[] = POSTS.map((p) => ({
  */
 const META: Record<string, [string, string]> = {
   '/': [
-    'DualSync | Custom ERP, AI Agents & SaaS Studio in Pakistan',
-    'DualSync builds custom ERP, AI agents and SaaS platforms, designed and run by the founder you talk to. Based in Rawalpindi, Pakistan, working worldwide.'
+    'DualSync | Brand, ERP, Apps & AI Studio | Pakistan',
+    'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
   ],
   '/services': [
     'Services: Brand, ERP, Apps and AI | DualSync',
@@ -742,7 +784,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/restaurants': [
     'Own Your Orders | Restaurant Apps by DualSync',
-    'Own your restaurant brand and orders. DualSync builds identity, 3D visuals, ordering site, app and POS, plus social. Rawalpindi team. Free commission check.',
+    'Own your restaurant brand and orders. DualSync builds identity, 3D, ordering site, app and POS, plus social. Rawalpindi. Free commission check.',
   ],
   '/leak-check': [
     'Sales Leak Check for Distributors | DualSync',
