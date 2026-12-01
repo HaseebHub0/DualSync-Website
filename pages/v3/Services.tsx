@@ -46,9 +46,11 @@ const Services: React.FC = () => {
                 <p className="sx-svc-desc">Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.</p>
                 <Link to="/ai-automations" className="v3-inline-link">See the workflows we built</Link>
                 {' · '}
-                <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>
+                <Link to="/ai-voice-agent" className="v3-inline-link">Voice AI</Link>
                 {' · '}
                 <Link to="/whatsapp-automation" className="v3-inline-link">WhatsApp AI assistant</Link>
+                {' · '}
+                <Link to="/restaurants" className="v3-inline-link">Restaurants &amp; cafés</Link>
               </div>
               <ul role="list" className="sx-svc-list">
                 <li className="sx-svc-li">LLM fine-tuning and retrieval on your data</li>
@@ -61,14 +63,14 @@ const Services: React.FC = () => {
               <div className="sx-svc-num">02</div>
               <div>
                 <h2 className="sx-svc-title">Voice AI</h2>
-                <p className="sx-svc-desc">Phone agents that answer every call, qualify, book and write it all back to your systems.</p>
-                <Link to="/ai-voice-agent" className="v3-inline-link">AI voice receptionist</Link>
+                <p className="sx-svc-desc">Voice agents, built to order, that answer every call, qualify, book and write it all back to your systems.</p>
+                <Link to="/ai-voice-agent" className="v3-inline-link">Voice AI demo</Link>
                 {' · '}
-                <Link to="/ai-receptionist-pakistan" className="v3-inline-link">AI receptionist in Pakistan</Link>
+                <Link to="/ai-receptionist-pakistan" className="v3-inline-link">Voice agent in Pakistan</Link>
               </div>
               <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">Inbound support and reception</li>
-                <li className="sx-svc-li">Outbound sales and qualification</li>
+                <li className="sx-svc-li">Inbound support and booking</li>
+                <li className="sx-svc-li">Outbound qualification</li>
                 <li className="sx-svc-li">Voice cloning</li>
                 <li className="sx-svc-li">CRM and ERP integration</li>
               </ul>
@@ -156,6 +158,13 @@ const Services: React.FC = () => {
               <div className="v3-cell-k">Creative</div>
               <div className="v3-cell-t">3D &amp; motion</div>
               <p className="v3-cell-p">Product renders, character animation and Unreal environments by Sajid Rahim.</p>
+            </div>
+            <div className="v3-cell v3-cell-mist">
+              <span className="v3-cell-ic"><Icon name="pen" /></span>
+              <div className="v3-cell-k">Brand</div>
+              <div className="v3-cell-t">Identity &amp; packaging</div>
+              <p className="v3-cell-p">Brand identity, menus and packaging led by Zahid Rahim — including restaurant and retail systems.</p>
+              <Link to="/restaurants" className="v3-inline-link">Restaurants offer</Link>
             </div>
             <div className="v3-cell v3-cell-white">
               <span className="v3-cell-ic"><Icon name="flask" /></span>

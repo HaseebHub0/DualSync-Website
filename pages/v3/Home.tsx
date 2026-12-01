@@ -227,6 +227,26 @@ const Home: React.FC = () => {
         </div>
       </section>
       <BeforeAfterOrders />
+      <section className="ds-sec" aria-labelledby="home-restaurants-h">
+        <div className="ds-sec-head">
+          <div>
+            <div className="ds-eyebrow">Restaurants, cafés and bakeries</div>
+            <h2 className="ds-h2" id="home-restaurants-h">
+              Own your brand. <Em>Own your orders.</Em>
+            </h2>
+            <p className="v3-leak-home-p">
+              Your own ordering website, brand and social, so repeat customers can skip the commission.
+            </p>
+          </div>
+          <Link
+            to="/restaurants"
+            className="ds-btn-green"
+            onClick={() => track('cta_click', 'Home: restaurants door')}
+          >
+            See the restaurant offer
+          </Link>
+        </div>
+      </section>
       <section className="v3-sec" id="week-0" aria-labelledby="week0-home-h">
         <div className="sx-wrap">
           <div className="sx-label">Start here</div>
@@ -285,7 +305,7 @@ const Home: React.FC = () => {
             </Link>
             <Link to="/ai-voice-agent#demo" className="ds-work-card">
               <div className="ds-eyebrow">Voice AI · live demo</div>
-              <div className="ds-work-name">AI dental receptionist (demo)</div>
+              <div className="ds-work-name">Voice AI demo phone agent</div>
               <p className="ds-work-p">A demo phone agent you can call from your browser. It answers, books appointments and logs the call.</p>
             </Link>
           </div>
