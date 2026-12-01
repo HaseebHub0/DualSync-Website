@@ -2,7 +2,7 @@
  * Site-wide feature flags. Flip SHOW_CLIENT_NAME to true only when written
  * permission to publish the legal client name is confirmed, then redeploy.
  */
-export const SHOW_CLIENT_NAME = false;
+export const SHOW_CLIENT_NAME = true;
 
 /** Flip when a real 60s founders intro video URL is set in MeetFounders. */
 export const SHOW_FOUNDER_VIDEO = false;
