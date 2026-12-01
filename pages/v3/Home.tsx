@@ -85,8 +85,8 @@ const Home: React.FC = () => {
               <div className="ds-card-huge">Offline</div>
               <div className="ds-card-text">Works without signal, syncs when back online.</div>
             </div>
-            <div className="ds-card ds-c5 ds-card-photo-b">
-              <div className="ds-photo-tag">Siddique · Backend developer</div>
+            <div className="ds-card ds-c5 ds-card-mono-zah">
+              <div className="ds-photo-tag">Zahid · Brand designer</div>
             </div>
             <div className="ds-card ds-card-dark ds-c6">
               <div className="ds-card-label ds-on-dark">AI agent · example</div>
@@ -123,8 +123,8 @@ const Home: React.FC = () => {
                 <div className="ds-card-huge">Offline</div>
                 <div className="ds-card-text">Works without signal, syncs when back online.</div>
               </div>
-              <div className="ds-card v3-arc-dup ds-c5 ds-card-photo-b">
-                <div className="ds-photo-tag">Siddique · Backend developer</div>
+              <div className="ds-card v3-arc-dup ds-c5 ds-card-mono-zah">
+                <div className="ds-photo-tag">Zahid · Brand designer</div>
               </div>
               <div className="ds-card v3-arc-dup ds-card-dark ds-c6">
                 <div className="ds-card-label ds-on-dark">AI agent · example</div>
@@ -153,7 +153,13 @@ const Home: React.FC = () => {
       </section>
       <section className="ds-about">
         <div className="ds-eyebrow">About DualSync</div>
-        <p className="ds-statement">We're two engineers who <Hl>design, build and run</Hl><Note>Founder-led</Note> the software behind growing businesses. <span className="ds-statement-soft">No account managers, no handoffs. You talk to the people writing the code.</span></p>
+        <p className="ds-statement">
+          We <Hl>design, build and run</Hl>
+          <Note>One roof</Note> the stack growing businesses need — brand, websites, apps, POS, ERP and social.{' '}
+          <span className="ds-statement-soft">
+            Founder-led engineering with a senior brand designer on the same team. No account managers, no handoffs.
+          </span>
+        </p>
       </section>
       <section className="ds-bento-wrap">
         <div className="ds-bento">
@@ -165,8 +171,8 @@ const Home: React.FC = () => {
           </div>
           <div className="ds-tile ds-tile-grey">
             <div className="ds-tile-small">What we do</div>
-            <div className="ds-tile-num">9 services</div>
-            <div className="ds-tile-foot">Five core engineering services and four supporting crafts.</div>
+            <div className="ds-tile-num">End to end</div>
+            <div className="ds-tile-foot">Brand, web, app, POS / ERP, social and AI under one roof.</div>
           </div>
           <div className="ds-tile ds-tile-green">
             <div className="ds-tile-small ds-ink">{CLIENT.salesLabel}</div>
@@ -175,8 +181,10 @@ const Home: React.FC = () => {
           </div>
           <div className="ds-tile ds-tile-dark ds-tile-wide">
             <div className="ds-tile-small ds-on-dark">Our promise</div>
-            <p className="ds-tile-quote">You talk to the two people who build your system, from the first call to launch day and after.</p>
-            <div className="ds-tile-foot ds-on-dark">Haseeb &amp; Siddique</div>
+            <p className="ds-tile-quote">
+              You talk to the people who build your system and brand it — from the first call to launch day and after.
+            </p>
+            <div className="ds-tile-foot ds-on-dark">Founder-led · Brand on the same team</div>
           </div>
           <div className="ds-tile ds-tile-grey ds-tile-narrow">
             <div className="ds-tile-small">Reply time</div>
@@ -185,43 +193,121 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+      <section className="v3-sec v3-e2e-sec" aria-labelledby="home-e2e-h">
+        <div className="sx-wrap">
+          <div className="sx-label">The stack</div>
+          <h2 className="ds-h2" id="home-e2e-h">
+            One team for the <Em>whole system.</Em>
+          </h2>
+          <p className="v3-e2e-lead">
+            Branding through social, with the software in the middle — so you are not stitching five vendors together.
+          </p>
+          <ol className="v3-e2e-track">
+            <li>
+              <Link to="/services#brand" className="v3-e2e-step">
+                <span className="v3-e2e-n">01</span>
+                <span className="v3-e2e-name">Brand</span>
+                <span className="v3-e2e-p">Identity, packaging, print</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/services#web-mobile" className="v3-e2e-step">
+                <span className="v3-e2e-n">02</span>
+                <span className="v3-e2e-name">Website</span>
+                <span className="v3-e2e-p">Ordering sites and storefronts</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/mobile-app-development-pakistan" className="v3-e2e-step">
+                <span className="v3-e2e-n">03</span>
+                <span className="v3-e2e-name">App</span>
+                <span className="v3-e2e-p">Offline-first field and customer apps</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/erp-software-pakistan" className="v3-e2e-step">
+                <span className="v3-e2e-n">04</span>
+                <span className="v3-e2e-name">POS / ERP</span>
+                <span className="v3-e2e-p">Stock, sales, production, finance</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/restaurants" className="v3-e2e-step">
+                <span className="v3-e2e-n">05</span>
+                <span className="v3-e2e-name">Social</span>
+                <span className="v3-e2e-p">Content, ads, repeat-order pushes</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/ai-automations" className="v3-e2e-step">
+                <span className="v3-e2e-n">06</span>
+                <span className="v3-e2e-name">AI agents</span>
+                <span className="v3-e2e-p">Voice, WhatsApp, back-office</span>
+              </Link>
+            </li>
+          </ol>
+        </div>
+      </section>
       <section className="ds-sec">
         <div className="ds-sec-head">
           <div>
             <div className="ds-eyebrow">Services</div>
-            <h2 className="ds-h2">What we <Em>build</Em><Note tilt="r">5 core services</Note></h2>
+            <h2 className="ds-h2">
+              What we <Em>build</Em>
+              <Note tilt="r">Systems + brand</Note>
+            </h2>
           </div>
-          <Link to="/services" className="ds-btn-green">All services</Link>
+          <Link to="/services" className="ds-btn-green">
+            All services
+          </Link>
         </div>
         <div className="ds-svc-list">
-          <Link to="/ai-automations" className="ds-svc">
+          <Link to="/services#brand" className="ds-svc">
             <div className="ds-svc-n">01</div>
+            <div className="ds-svc-name">Brand &amp; graphics</div>
+            <div className="ds-svc-desc">
+              Identity, packaging, menus and print led by Zahid Rahim — so the brand matches the product you ship.
+            </div>
+            <div className="ds-svc-arrow">→</div>
+          </Link>
+          <Link to="/ai-automations" className="ds-svc">
+            <div className="ds-svc-n">02</div>
             <div className="ds-svc-name">AI agents</div>
-            <div className="ds-svc-desc">Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.</div>
+            <div className="ds-svc-desc">
+              Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.
+            </div>
             <div className="ds-svc-arrow">→</div>
           </Link>
           <Link to="/ai-voice-agent" className="ds-svc">
-            <div className="ds-svc-n">02</div>
+            <div className="ds-svc-n">03</div>
             <div className="ds-svc-name">Voice AI</div>
-            <div className="ds-svc-desc">Phone agents that answer every call, qualify, book and write it all back to your systems.</div>
+            <div className="ds-svc-desc">
+              Phone agents that answer every call, qualify, book and write it all back to your systems.
+            </div>
             <div className="ds-svc-arrow">→</div>
           </Link>
           <Link to="/saas-mvp-development" className="ds-svc">
-            <div className="ds-svc-n">03</div>
+            <div className="ds-svc-n">04</div>
             <div className="ds-svc-name">Custom SaaS</div>
-            <div className="ds-svc-desc">Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.</div>
+            <div className="ds-svc-desc">
+              Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.
+            </div>
             <div className="ds-svc-arrow">→</div>
           </Link>
           <Link to="/erp-software-pakistan" className="ds-svc">
-            <div className="ds-svc-n">04</div>
+            <div className="ds-svc-n">05</div>
             <div className="ds-svc-name">ERP &amp; enterprise</div>
-            <div className="ds-svc-desc">Inventory, production, sales and finance in one system your whole team actually uses.</div>
+            <div className="ds-svc-desc">
+              Inventory, production, sales and finance in one system your whole team actually uses.
+            </div>
             <div className="ds-svc-arrow">→</div>
           </Link>
           <Link to="/mobile-app-development-pakistan" className="ds-svc">
-            <div className="ds-svc-n">05</div>
+            <div className="ds-svc-n">06</div>
             <div className="ds-svc-name">Mobile apps</div>
-            <div className="ds-svc-desc">React Native and Flutter apps that work offline and sync when the signal comes back.</div>
+            <div className="ds-svc-desc">
+              React Native and Flutter apps that work offline and sync when the signal comes back.
+            </div>
             <div className="ds-svc-arrow">→</div>
           </Link>
         </div>

@@ -185,15 +185,20 @@ export const PRICE_FAQ: { q: string; a: string }[] = [
 ];
 
 export const SERVICES: [string, string][] = [
+  [
+    'Brand identity and graphic design',
+    'Identity, packaging, menus and print led by Zahid Rahim — so the brand matches the product you ship.',
+  ],
   ['AI agents', 'Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.'],
   ['Voice AI', 'Phone agents that answer every call, qualify, book and write it all back to your systems.'],
   ['Custom SaaS', 'Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.'],
-  ['ERP and enterprise systems', 'Inventory, production, sales and finance in one system your whole team actually uses.'],
-  ['Mobile apps', 'React Native and Flutter apps that work offline and sync when the signal comes back.'],
+  ['ERP and enterprise systems', 'Inventory, production, sales, finance and POS in one system your whole team actually uses.'],
+  ['Web and mobile apps', 'Ordering sites, offline-first field apps and storefronts that sync when the signal comes back.'],
   ['n8n automation', 'Custom nodes, lead routing, invoices and reports, self-hosted on AWS or Hetzner.'],
   ['WhatsApp systems', 'Order and shipping updates, routing, a shared inbox and broadcasts on the official Cloud API.'],
   ['Product design', 'Prototypes, dashboards and mobile-first user journeys in Figma.'],
   ['3D and motion', 'Product renders, character animation and Unreal environments.'],
+  ['Social content and ads', 'Calendars, Meta ads and loyalty pushes paired with brand and ordering work.'],
 ];
 
 const person = (name: string, jobTitle: string, image: string) => ({
@@ -242,10 +247,15 @@ const STATIC: Seo[] = [
   },
   {
     path: '/services',
-    title: 'Services: AI agents, Voice AI, custom SaaS and ERP | DualSync',
-    description: 'Offer menu of what DualSync can build: AI agents, Voice AI, SaaS, ERP and mobile apps. Not a list of shipped case studies.',
+    title: 'Services: brand, ERP, apps and AI | DualSync',
+    description:
+      'Brand identity, websites, apps, POS, ERP, social and AI under one roof. DualSync offer menu — not shipped case studies.',
     schema: [
-      webPage('/services', 'Services', 'Offer menu of what DualSync can build: AI agents, Voice AI, SaaS, ERP and mobile apps. Not a list of shipped case studies.'),
+      webPage(
+        '/services',
+        'Services',
+        'Brand identity, websites, apps, POS, ERP, social and AI under one roof. DualSync offer menu — not shipped case studies.',
+      ),
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -322,19 +332,24 @@ const STATIC: Seo[] = [
   {
     path: '/about',
     title: 'Team: founder-led, zero handoffs | DualSync',
-    description: 'Founder-led, zero handoffs. Meet DualSync including Zahid Rahim, creative designer.',
+    description: 'Founder-led studio. Meet Haseeb, brand designer Zahid Rahim, and the DualSync craft team.',
     schema: [
       {
-        ...webPage('/about', 'Team', 'Founder-led, zero handoffs. Meet the DualSync team including Zahid Rahim.', 'AboutPage'),
+        ...webPage(
+          '/about',
+          'Team',
+          'Founder-led studio. Meet Muhammad Haseeb, senior brand designer Zahid Rahim, and the DualSync team.',
+          'AboutPage',
+        ),
         mainEntity: {
           '@id': ORG_ID,
           '@type': 'Organization',
           employee: [
             person('Muhammad Haseeb', 'Founder', '/assets/haseeb-720.webp'),
+            person('Zahid Rahim', 'Senior graphic and brand designer', '/assets/zahid-400.webp'),
             person('Muhammad Siddique', 'Backend Developer', '/assets/siddique-720.webp'),
-            person('Kiran Haroon', 'Video and social', '/assets/kiran-400.webp'),
             person('Sajid Rahim', '3D artist and animator', '/assets/sajid-400.webp'),
-            person('Zahid Rahim', 'Creative designer', '/assets/zahid-400.webp'),
+            person('Kiran Haroon', 'Social media manager', '/assets/kiran-400.webp'),
           ],
         },
       },
@@ -694,8 +709,8 @@ const META: Record<string, [string, string]> = {
     'DualSync builds custom ERP, AI agents and SaaS platforms, designed and run by the founder you talk to. Based in Rawalpindi, Pakistan, working worldwide.'
   ],
   '/services': [
-    'Services: AI Agents, Voice AI, SaaS and ERP | DualSync',
-    'Offer menu: AI agents, Voice AI, SaaS, ERP, mobile apps, n8n and WhatsApp. What DualSync can build. Not shipped case studies.',
+    'Services: Brand, ERP, Apps and AI | DualSync',
+    'Brand identity, websites, apps, POS, ERP, social and AI under one roof. DualSync offer menu — not shipped case studies.',
   ],
   '/projects': [
     'Work: ERP, Field Apps, AI and SaaS in Production | DualSync',
