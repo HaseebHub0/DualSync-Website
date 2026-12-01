@@ -40,30 +40,15 @@ const About: React.FC = () => {
       <section className="sx-paper">
         <div className="sx-wrap sx-founders">
           <div className="sx-founder sx-reveal">
-            <div className="sx-founder-img sx-fimg-has" />
+            <div className="sx-founder-img sx-fimg-has" role="img" aria-label={haseeb.name} />
             <div className="sx-founder-name">{haseeb.name}</div>
             <div className="sx-founder-role">{haseeb.role}</div>
             <p className="sx-founder-p">{haseeb.blurb}</p>
             <TeamLinks links={haseeb.links} name={haseeb.name} />
           </div>
           <div className="sx-founder sx-founder-low sx-reveal">
-            <div className="sx-founder-img sx-fimg-sid" />
-            <div className="sx-founder-name">{siddique.name}</div>
-            <div className="sx-founder-role">{siddique.role}</div>
-            <p className="sx-founder-p">{siddique.blurb}</p>
-            <TeamLinks links={siddique.links} name={siddique.name} />
-          </div>
-        </div>
-
-        <div className="sx-wrap v3-zahid-feature sx-reveal">
-          <div
-            className="sx-founder-img sx-fimg-zah v3-zahid-photo"
-            role="img"
-            aria-label={zahid.name}
-          />
-          <div>
-            <div className="sx-label">Brand &amp; identity</div>
-            <h2 className="sx-h2">{zahid.name}</h2>
+            <div className="sx-founder-img sx-fimg-zah" role="img" aria-label={zahid.name} />
+            <div className="sx-founder-name">{zahid.name}</div>
             <div className="sx-founder-role">{zahid.role}</div>
             <p className="sx-founder-p">{zahid.blurb}</p>
             <TeamLinks links={zahid.links} name={zahid.name} />
@@ -72,7 +57,16 @@ const About: React.FC = () => {
 
         <div className="sx-wrap sx-crew">
           <div className="sx-label">With</div>
-          <div className="sx-crew-row">
+          <div className="sx-crew-row v3-crew-three">
+            <div className="sx-crew-i sx-reveal">
+              <div className="sx-crew-img sx-cimg-sid" role="img" aria-label={siddique.name} />
+              <div>
+                <div className="sx-crew-name">{siddique.name}</div>
+                <div className="sx-crew-role">{siddique.role}</div>
+                {siddique.blurb && <p className="sx-crew-bio">{siddique.blurb}</p>}
+                <TeamLinks links={siddique.links} name={siddique.name} />
+              </div>
+            </div>
             {[sajid, kiran].map((m) => (
               <div key={m.id} className="sx-crew-i sx-reveal">
                 <Monogram letters={m.monogram} label={m.name} className="v3-mono-crew" />

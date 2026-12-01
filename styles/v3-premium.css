@@ -1524,23 +1524,13 @@ main:focus { outline: none; }
   border-color: rgba(244, 247, 242, 0.28);
   color: #f4f7f2;
 }
-.v3-zahid-feature {
-  display: grid;
-  gap: 28px;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  margin-top: 64px;
-  padding: 28px;
-  border-radius: 28px;
-  background:
-    radial-gradient(90% 80% at 100% 0%, rgba(56, 224, 123, 0.35), transparent 50%),
-    #dff3e6;
-  border: 1px solid rgba(8, 20, 13, 0.06);
+.v3-crew-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.v3-zahid-photo.sx-founder-img {
-  height: min(420px, 58vw);
-  border-radius: 24px;
-  margin: 0;
+@media screen and (max-width: 991px) {
+  .v3-crew-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Home end-to-end stack */
@@ -2040,7 +2030,7 @@ main:focus { outline: none; }
     padding-top: 72px;
     padding-bottom: 72px;
   }
-  .v3-zahid-feature {
+  .v3-crew-three {
     grid-template-columns: minmax(0, 1fr);
   }
 }
