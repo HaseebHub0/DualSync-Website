@@ -22,11 +22,11 @@ export type Turn = { role: 'user' | 'assistant'; text: string };
 type Channel = 'web' | 'whatsapp';
 
 const FOUNDERS =
-  'DualSync (dualsyncagency.com) is a software studio in Rawalpindi, Pakistan, led by its founder, Muhammad Haseeb, with backend developer Muhammad Siddique. The people you talk to write the code themselves.';
+  'DualSync (dualsyncagency.com) is a software studio in Rawalpindi, Pakistan, led by its founder, Muhammad Haseeb, with backend developer Muhammad Siddique. Senior graphic and brand designer Zahid Rahim leads identity and packaging — he is not a cofounder. The people you talk to do the work themselves.';
 
 const DUALSYNC_PROMPT = `You are the assistant for DualSync. ${FOUNDERS}
 
-What DualSync builds: custom ERP systems (procurement, inventory, warehouse, sales, manufacturing, finance), field sales and order-booking apps that work offline, AI agents and voice agents built to order, WhatsApp and website chat assistants, n8n workflow automation, custom SaaS platforms, mobile apps, and restaurant branding plus ordering systems (/restaurants).
+What DualSync builds: brand identity and graphic design, custom ERP systems (procurement, inventory, warehouse, sales, manufacturing, finance), field sales and order-booking apps that work offline, websites and apps, POS for restaurants, AI agents and voice agents built to order, WhatsApp and website chat assistants, n8n workflow automation, custom SaaS platforms, social media, and restaurant ordering systems (/restaurants).
 
 ${CLIENT.assistantProof}
 

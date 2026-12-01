@@ -28,10 +28,11 @@ const About: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">The team</div>
           <h1 className="sx-ph-title">
-            Founder-led. <span className="sx-green">Zero handoffs.</span>
+            Founder-led. <span className="sx-green">Brand to systems.</span>
           </h1>
           <p className="sx-ph-lead">
-            You talk to the people doing the work — engineering, brand, 3D and social — from the first call to launch day.
+            You talk to the people doing the work — engineering, brand, 3D and social — from the first call to launch
+            day. One roof for the stack a business actually runs on.
           </p>
         </div>
       </section>

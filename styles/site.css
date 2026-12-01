@@ -80,6 +80,29 @@ figure { margin: 0 0 10px; }
 .ds-card-green { background-color: rgb(227, 248, 235); }
 .ds-card-photo-a { background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/haseeb-720.webp"); background-position: 50% 20%; background-size: cover; }
 .ds-card-photo-b { background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/siddique-720.webp"); background-position: 50% 20%; background-size: cover; }
+/* Zahid hero arc tile — monogram on brand paper (no portrait yet; not a founder card). */
+.ds-card-mono-zah {
+  color: rgb(14, 21, 17);
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(56, 224, 123, 0.22), transparent 55%),
+    linear-gradient(165deg, #f4f7f2 0%, #e8efe8 48%, #dfe8e0 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.ds-card-mono-zah::before {
+  content: "ZR";
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(8, 20, 13, 0.14);
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  pointer-events: none;
+}
 .ds-photo-tag { color: rgb(14, 21, 17); background-color: rgba(255, 255, 255, 0.94); border-radius: 10px; padding: 8px 10px; font-size: 11px; font-weight: 600; position: absolute; bottom: 10px; left: 10px; right: 10px; }
 .ds-card-label { color: rgb(91, 98, 94); font-size: 11px; line-height: 14px; }
 .ds-on-dark { color: rgb(154, 166, 160); }
