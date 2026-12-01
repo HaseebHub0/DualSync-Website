@@ -85,7 +85,7 @@ const Home: React.FC = () => {
               <div className="ds-card-huge">Offline</div>
               <div className="ds-card-text">Works without signal, syncs when back online.</div>
             </div>
-            <div className="ds-card ds-c5 ds-card-mono-zah">
+            <div className="ds-card ds-c5 ds-card-photo-zah">
               <div className="ds-photo-tag">Zahid · Brand designer</div>
             </div>
             <div className="ds-card ds-card-dark ds-c6">
@@ -123,7 +123,7 @@ const Home: React.FC = () => {
                 <div className="ds-card-huge">Offline</div>
                 <div className="ds-card-text">Works without signal, syncs when back online.</div>
               </div>
-              <div className="ds-card v3-arc-dup ds-c5 ds-card-mono-zah">
+              <div className="ds-card v3-arc-dup ds-c5 ds-card-photo-zah">
                 <div className="ds-photo-tag">Zahid · Brand designer</div>
               </div>
               <div className="ds-card v3-arc-dup ds-card-dark ds-c6">

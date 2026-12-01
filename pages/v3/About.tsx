@@ -56,7 +56,11 @@ const About: React.FC = () => {
         </div>
 
         <div className="sx-wrap v3-zahid-feature sx-reveal">
-          <Monogram letters={zahid.monogram} label={zahid.name} className="v3-mono-lg" />
+          <div
+            className="sx-founder-img sx-fimg-zah v3-zahid-photo"
+            role="img"
+            aria-label={zahid.name}
+          />
           <div>
             <div className="sx-label">Brand &amp; identity</div>
             <h2 className="sx-h2">{zahid.name}</h2>

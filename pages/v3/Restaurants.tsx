@@ -252,7 +252,15 @@ const Restaurants: React.FC = () => {
                 <React.Fragment key={c.layer}>
                   {i > 0 && <div className="v3-rest-eco-join" aria-hidden="true" />}
                   <article className="v3-rest-eco-card" role="listitem">
-                    <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
+                    {c.member.id === 'zahid' ? (
+                      <div
+                        className="v3-rest-eco-face sx-cimg-zah"
+                        role="img"
+                        aria-label={who}
+                      />
+                    ) : (
+                      <Monogram letters={c.member.monogram} label={who} className="v3-mono-on-dark" />
+                    )}
                     <div className="v3-rest-eco-layer">{c.layer}</div>
                     <h3 className="v3-rest-eco-who">{who}</h3>
                     <div className="v3-rest-eco-role">{role}</div>

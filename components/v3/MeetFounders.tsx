@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Em } from './Type';
-import Monogram from './Monogram';
 import { SHOW_FOUNDER_VIDEO } from '../../data/siteFlags';
 import { TEAM } from '../../data/team';
 
@@ -31,7 +30,7 @@ const MeetFounders: React.FC = () => {
             <p className="v3-founder-role">{haseeb.role}</p>
           </article>
           <article className="v3-founder-card">
-            <Monogram letters={zahid.monogram} label={zahid.name} className="v3-mono-lg v3-founder-mono" />
+            <div className="sx-founder-img sx-fimg-zah v3-founder-avatar" role="img" aria-label={zahid.name} />
             <h3 className="v3-founder-name">{zahid.name}</h3>
             <p className="v3-founder-role">{zahid.role}</p>
           </article>
