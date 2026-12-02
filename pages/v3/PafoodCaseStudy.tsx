@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { FMCG_FLOW } from '../../data/workflows';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Hl, Em } from '../../components/v3/Type';
@@ -136,6 +138,7 @@ const PafoodCaseStudy: React.FC = () => {
             office releases it. The full engineering story is in{' '}
             <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>.
           </p>
+          <WorkflowViz flow={FMCG_FLOW} />
         </div>
       </section>
       <section className="v3-sec v3-sec-paper">

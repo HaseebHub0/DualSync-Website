@@ -38,12 +38,135 @@ const Services: React.FC = () => {
       </section>
       <section className="sx-paper">
         <div className="sx-wrap">
-          <div className="sx-label">What we deliver</div>
+          <h2 className="sx-label sx-svc-group-h">Core engineering — the systems a business runs on</h2>
           <div className="sx-svc-rows">
-            <div className="sx-svc-row sx-reveal" id="brand">
+            <div className="sx-svc-row sx-reveal" id="erp">
               <div className="sx-svc-num">01</div>
               <div>
-                <h2 className="sx-svc-title">Brand identity &amp; graphic design</h2>
+                <h3 className="sx-svc-title">Enterprise systems</h3>
+                <p className="sx-svc-desc">
+                  ERP, CRM and POS that match how your team actually works, not how a template thinks it should.
+                </p>
+                <Link to="/erp-software-pakistan" className="v3-inline-link">
+                  ERP in production
+                </Link>
+                {' · '}
+                <Link to="/erp-software-price-pakistan" className="v3-inline-link">
+                  What an ERP costs
+                </Link>
+                {' · '}
+                <Link to="/restaurants" className="v3-inline-link">
+                  Restaurant POS / ordering
+                </Link>
+              </div>
+              <ul role="list" className="sx-svc-list">
+                <li className="sx-svc-li">Logistics and distribution ERP</li>
+                <li className="sx-svc-li">Inventory and production platforms</li>
+                <li className="sx-svc-li">POS and kitchen display</li>
+                <li className="sx-svc-li">Legacy modernisation</li>
+              </ul>
+            </div>
+            <div className="sx-svc-row sx-reveal">
+              <div className="sx-svc-num">02</div>
+              <div>
+                <h3 className="sx-svc-title">AI agents</h3>
+                <p className="sx-svc-desc">
+                  Agents that handle support, lead routing and back-office work, with a human in the loop where it
+                  matters.
+                </p>
+                <Link to="/ai-automations" className="v3-inline-link">
+                  See the workflows we built
+                </Link>
+                {' · '}
+                <Link to="/ai-voice-agent" className="v3-inline-link">
+                  Voice AI
+                </Link>
+                {' · '}
+                <Link to="/whatsapp-automation" className="v3-inline-link">
+                  WhatsApp AI assistant
+                </Link>
+              </div>
+              <ul role="list" className="sx-svc-list">
+                <li className="sx-svc-li">LLM fine-tuning and retrieval on your data</li>
+                <li className="sx-svc-li">Autonomous support agents</li>
+                <li className="sx-svc-li">Workflow automation</li>
+                <li className="sx-svc-li">Data science and computer vision</li>
+              </ul>
+            </div>
+            <div className="sx-svc-row sx-reveal">
+              <div className="sx-svc-num">03</div>
+              <div>
+                <h3 className="sx-svc-title">Voice AI</h3>
+                <p className="sx-svc-desc">
+                  Voice agents, built to order, that answer every call, qualify, book and write it all back to your
+                  systems.
+                </p>
+                <Link to="/ai-voice-agent" className="v3-inline-link">
+                  Voice AI demo
+                </Link>
+                {' · '}
+                <Link to="/ai-receptionist-pakistan" className="v3-inline-link">
+                  Voice agent in Pakistan
+                </Link>
+              </div>
+              <ul role="list" className="sx-svc-list">
+                <li className="sx-svc-li">Inbound support and booking</li>
+                <li className="sx-svc-li">Outbound qualification</li>
+                <li className="sx-svc-li">Voice cloning</li>
+                <li className="sx-svc-li">CRM and ERP integration</li>
+              </ul>
+            </div>
+            <div className="sx-svc-row sx-reveal">
+              <div className="sx-svc-num">04</div>
+              <div>
+                <h3 className="sx-svc-title">Custom SaaS</h3>
+                <p className="sx-svc-desc">
+                  Products you can sell: multi-tenant, billing-ready and fast from the first customer.
+                </p>
+                <Link to="/saas-mvp-development" className="v3-inline-link">
+                  SaaS MVP development
+                </Link>
+              </div>
+              <ul role="list" className="sx-svc-list">
+                <li className="sx-svc-li">Dashboards and admin panels</li>
+                <li className="sx-svc-li">Serverless and scalable back ends</li>
+                <li className="sx-svc-li">Roles, billing and audit logs</li>
+                <li className="sx-svc-li">Performance tuning</li>
+              </ul>
+            </div>
+            <div className="sx-svc-row sx-reveal" id="web-mobile">
+              <div className="sx-svc-num">05</div>
+              <div>
+                <h3 className="sx-svc-title">Web &amp; mobile</h3>
+                <p className="sx-svc-desc">
+                  Field apps that work without signal and web front ends that load before your client blinks.
+                </p>
+                <Link to="/order-booker-app" className="v3-inline-link">
+                  Order booker app
+                </Link>
+                {' · '}
+                <Link to="/mobile-app-development-pakistan" className="v3-inline-link">
+                  Mobile app development
+                </Link>
+                {' · '}
+                <Link to="/restaurants" className="v3-inline-link">
+                  Ordering websites
+                </Link>
+              </div>
+              <ul role="list" className="sx-svc-list">
+                <li className="sx-svc-li">Offline-first mobile apps</li>
+                <li className="sx-svc-li">Real-time sync</li>
+                <li className="sx-svc-li">Inventory and field tools</li>
+                <li className="sx-svc-li">Marketing sites and storefronts</li>
+              </ul>
+            </div>
+          </div>
+          <h2 className="sx-label sx-svc-group-h">Brand &amp; creative — supporting the product you ship</h2>
+          <div className="sx-svc-rows">
+            <div className="sx-svc-row sx-reveal" id="brand">
+              <div className="sx-svc-num">06</div>
+              <div>
+                <h3 className="sx-svc-title">Brand identity &amp; graphic design</h3>
                 <p className="sx-svc-desc">
                   Led by {TEAM.zahid.name}: identity systems, packaging, menus, in-store print and digital brand kits —
                   so the look matches the product you run.
@@ -72,130 +195,10 @@ const Services: React.FC = () => {
                 <li className="sx-svc-li">Digital brand kits for ads and social</li>
               </ul>
             </div>
-            <div className="sx-svc-row sx-reveal">
-              <div className="sx-svc-num">02</div>
-              <div>
-                <h2 className="sx-svc-title">AI agents</h2>
-                <p className="sx-svc-desc">
-                  Agents that handle support, lead routing and back-office work, with a human in the loop where it
-                  matters.
-                </p>
-                <Link to="/ai-automations" className="v3-inline-link">
-                  See the workflows we built
-                </Link>
-                {' · '}
-                <Link to="/ai-voice-agent" className="v3-inline-link">
-                  Voice AI
-                </Link>
-                {' · '}
-                <Link to="/whatsapp-automation" className="v3-inline-link">
-                  WhatsApp AI assistant
-                </Link>
-              </div>
-              <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">LLM fine-tuning and retrieval on your data</li>
-                <li className="sx-svc-li">Autonomous support agents</li>
-                <li className="sx-svc-li">Workflow automation</li>
-                <li className="sx-svc-li">Data science and computer vision</li>
-              </ul>
-            </div>
-            <div className="sx-svc-row sx-reveal">
-              <div className="sx-svc-num">03</div>
-              <div>
-                <h2 className="sx-svc-title">Voice AI</h2>
-                <p className="sx-svc-desc">
-                  Voice agents, built to order, that answer every call, qualify, book and write it all back to your
-                  systems.
-                </p>
-                <Link to="/ai-voice-agent" className="v3-inline-link">
-                  Voice AI demo
-                </Link>
-                {' · '}
-                <Link to="/ai-receptionist-pakistan" className="v3-inline-link">
-                  Voice agent in Pakistan
-                </Link>
-              </div>
-              <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">Inbound support and booking</li>
-                <li className="sx-svc-li">Outbound qualification</li>
-                <li className="sx-svc-li">Voice cloning</li>
-                <li className="sx-svc-li">CRM and ERP integration</li>
-              </ul>
-            </div>
-            <div className="sx-svc-row sx-reveal">
-              <div className="sx-svc-num">04</div>
-              <div>
-                <h2 className="sx-svc-title">Custom SaaS</h2>
-                <p className="sx-svc-desc">
-                  Products you can sell: multi-tenant, billing-ready and fast from the first customer.
-                </p>
-                <Link to="/saas-mvp-development" className="v3-inline-link">
-                  SaaS MVP development
-                </Link>
-              </div>
-              <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">Dashboards and admin panels</li>
-                <li className="sx-svc-li">Serverless and scalable back ends</li>
-                <li className="sx-svc-li">Roles, billing and audit logs</li>
-                <li className="sx-svc-li">Performance tuning</li>
-              </ul>
-            </div>
-            <div className="sx-svc-row sx-reveal">
-              <div className="sx-svc-num">05</div>
-              <div>
-                <h2 className="sx-svc-title">Enterprise systems</h2>
-                <p className="sx-svc-desc">
-                  ERP, CRM and POS that match how your team actually works, not how a template thinks it should.
-                </p>
-                <Link to="/erp-software-pakistan" className="v3-inline-link">
-                  ERP in production
-                </Link>
-                {' · '}
-                <Link to="/erp-software-price-pakistan" className="v3-inline-link">
-                  What an ERP costs
-                </Link>
-                {' · '}
-                <Link to="/restaurants" className="v3-inline-link">
-                  Restaurant POS / ordering
-                </Link>
-              </div>
-              <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">Logistics and distribution ERP</li>
-                <li className="sx-svc-li">Inventory and production platforms</li>
-                <li className="sx-svc-li">POS and kitchen display</li>
-                <li className="sx-svc-li">Legacy modernisation</li>
-              </ul>
-            </div>
-            <div className="sx-svc-row sx-reveal" id="web-mobile">
-              <div className="sx-svc-num">06</div>
-              <div>
-                <h2 className="sx-svc-title">Web &amp; mobile</h2>
-                <p className="sx-svc-desc">
-                  Field apps that work without signal and web front ends that load before your client blinks.
-                </p>
-                <Link to="/order-booker-app" className="v3-inline-link">
-                  Order booker app
-                </Link>
-                {' · '}
-                <Link to="/mobile-app-development-pakistan" className="v3-inline-link">
-                  Mobile app development
-                </Link>
-                {' · '}
-                <Link to="/restaurants" className="v3-inline-link">
-                  Ordering websites
-                </Link>
-              </div>
-              <ul role="list" className="sx-svc-list">
-                <li className="sx-svc-li">Offline-first mobile apps</li>
-                <li className="sx-svc-li">Real-time sync</li>
-                <li className="sx-svc-li">Inventory and field tools</li>
-                <li className="sx-svc-li">Marketing sites and storefronts</li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>
-      <section className="v3-sec">
+      <section className="v3-sec" id="crafts">
         <div className="sx-wrap">
           <div className="sx-label">Supporting crafts</div>
           <h2 className="sx-h2">

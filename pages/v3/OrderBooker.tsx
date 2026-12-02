@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { FMCG_FLOW } from '../../data/workflows';
 import FaqList from '../../components/v3/FaqList';
 import Icon from '../../components/v3/Icon';
 import { Em, Hl } from '../../components/v3/Type';
@@ -157,6 +159,7 @@ const OrderBooker: React.FC = () => {
               <p className="v3-cell-p">Shops and orders created with no signal show as not yet synced, so nothing seems to vanish.</p>
             </div>
           </div>
+          <WorkflowViz flow={FMCG_FLOW} />
           <p className="v3-flow-note">The engineering behind it: <Link to="/journal/offline-first-field-app-no-signal" className="v3-inline-link">{CLIENT.offlineJournalLink}</Link>.</p>
         </div>
       </section>
@@ -226,13 +229,44 @@ const OrderBooker: React.FC = () => {
           <div className="v3-table-wrap">
             <table className="v3-table">
               <thead>
-                <tr><th scope="col"> </th><th scope="col">A ready-made monthly app</th><th scope="col">A custom build</th></tr>
+                <tr>
+                  <th scope="col"> </th>
+                  <th scope="col">Ready-made monthly app</th>
+                  <th scope="col">Cloud CRM mobile (Salesforce, etc.)</th>
+                  <th scope="col">Custom build (DualSync)</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Best when</th><td>A small distributor with a standard workflow.</td><td>You have your own approval desk, your own rules, or an ERP to connect to.</td></tr>
-                <tr><th scope="row">How it fits</th><td>You adapt your work to the app.</td><td>The app is built around how your distribution already runs.</td></tr>
-                <tr><th scope="row">You pay</th><td>A monthly fee for as long as you use it.</td><td>A one-time build plus support. A fixed quote, agreed before any build starts.</td></tr>
-                <tr><th scope="row">The code</th><td>Belongs to the vendor.</td><td>Belongs to you, along with your data.</td></tr>
+                <tr>
+                  <th scope="row">Best when</th>
+                  <td>A small distributor with a standard workflow.</td>
+                  <td>Reps live inside a cloud CRM with steady 4G/Wi-Fi.</td>
+                  <td>You need offline-first reliability, a KPO check, your own rules, or an ERP link.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Offline signal</th>
+                  <td>Varies; often caches catalogues but limits custom offline rules.</td>
+                  <td>Weak in dead zones; built around live API calls.</td>
+                  <td>Saves visits, orders and payments on the phone first; syncs idempotently.</td>
+                </tr>
+                <tr>
+                  <th scope="row">How it fits</th>
+                  <td>You adapt your work to the vendor’s screens.</td>
+                  <td>Heavy CRM configuration for basic route orders.</td>
+                  <td>Built around how your distribution and KPO desk already run.</td>
+                </tr>
+                <tr>
+                  <th scope="row">You pay</th>
+                  <td>A monthly fee per user for as long as you use it.</td>
+                  <td>Per-seat CRM licenses plus setup costs.</td>
+                  <td>A one-time build plus support. Fixed quote after a 1-week scope.</td>
+                </tr>
+                <tr>
+                  <th scope="row">The code</th>
+                  <td>Belongs to the vendor.</td>
+                  <td>Belongs to the CRM vendor.</td>
+                  <td>Belongs to you, along with your data.</td>
+                </tr>
               </tbody>
             </table>
           </div>

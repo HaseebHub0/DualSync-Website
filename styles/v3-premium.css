@@ -357,6 +357,7 @@ a.v3-cell:focus-visible { outline: 3px solid var(--v3-deep); outline-offset: 4px
   font-family: "JetBrains Mono", monospace; font-size: 0.85em;
   padding: 2px 7px; border-radius: 6px; background: var(--v3-mist); color: var(--v3-deep);
 }
+.v3-article .v3-table-wrap { margin: 28px 0 32px; }
 .v3-article blockquote {
   margin: 40px 0; padding: 0; border: 0;
   font-family: "Instrument Serif", Georgia, serif; font-style: italic;

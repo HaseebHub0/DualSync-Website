@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { AI_FLOW } from '../../data/workflows';
 import LiveDemos from '../../components/v3/LiveDemos';
 import FaqList from '../../components/v3/FaqList';
 import Icon from '../../components/v3/Icon';
@@ -116,6 +118,7 @@ const Automations: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Built for our own pipeline</div>
           <h2 className="sx-h2">Three workflows, <Hl>end to end.</Hl></h2>
+          <WorkflowViz flow={AI_FLOW} />
           <div className="v3-flows">
             {FLOWS.map((f, i) => (
               <article key={f.name} className="v3-flow-card">

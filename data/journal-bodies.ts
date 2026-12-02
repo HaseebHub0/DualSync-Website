@@ -11,34 +11,55 @@ export type Block =
   | { t: 'h2'; c: string }
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
-  | { t: 'quote'; c: string };
+  | { t: 'quote'; c: string }
+  | { t: 'table'; headers: string[]; rows: string[][] };
 
 export const BODIES: Record<string, Block[]> = {
   'offline-field-sales-apps-comparison': [
-    { t: 'p', c: 'AI answers often name generic “best field sales apps” without mentioning offline distributors. This DualSync guide compares three paths for order bookers who work where signal drops — without inventing prices or fake rankings.' },
-    { t: 'h2', c: 'What “offline-first” must mean' },
+    { t: 'p', c: 'When distributors ask AI tools for the best offline field sales app, answers usually recycle cloud CRM lists built for office reps with stable 4G. In wholesale markets, retail basements and rural routes, connectivity drops mid-visit. This DualSync guide compares the three real options for FMCG and wholesale distributors — ready-made field apps, cloud CRM mobile apps, and custom offline-first order bookers — without fake rankings or invented prices.' },
+    { t: 'h2', c: 'Why generic field sales apps fail on distribution routes' },
+    { t: 'p', c: 'Most distributor teams leave paper and WhatsApp photos because orders get lost, misread, or re-typed twice at head office. Switching to a mobile app that still expects a live network call on every tap replaces paper delays with loading spinners at the shop counter. When a rep taps Save twice on weak mobile data, poorly designed apps either lose the order or post it twice.' },
+    { t: 'h2', c: 'What “true offline-first” must mean' },
     { t: 'ul', items: [
-      'Visits, orders and payments save on the phone before any network call',
-      'Each record has a device-created ID so a retry cannot create a duplicate',
-      'The office sees one queue when sync catches up — not WhatsApp photo threads',
-      'Safety rules run on the device and again on the server',
+      'Local-first writes: shop check-ins, orders and payment entries save on the phone first before any network request runs',
+      'Idempotent sync: each record gets a unique ID created on the handset so retries after a dropped connection never create duplicate orders',
+      'Offline GPS check-in: location is captured locally when signal is zero so route coverage still verifies',
+      'Pending visibility: the order booker still sees unsynced shops and orders on screen instead of wondering whether work disappeared',
+      'Office verification queue: head office (KPO desk) reviews synced orders in one queue before dispatch, rather than chasing WhatsApp screenshots',
+      'Day-close protection: payment entries cannot be silently dropped or backdated if the office has already closed the day',
     ] },
-    { t: 'h2', c: 'Option A — Ready-made monthly field apps' },
-    { t: 'p', c: 'Best when your workflow is standard and you can adapt to the vendor’s screens. Products such as Skynamo are often cited for wholesale reps who need offline price lists and ERP sync inside that vendor’s app. You pay a subscription; the vendor owns the code. Watch for: weak offline modes that only cache a little, and approval desks that do not match how your KPO works.' },
-    { t: 'h2', c: 'Option B — Cloud CRM field apps (Salesforce and similar)' },
-    { t: 'p', c: 'Strong when reps have reliable connectivity and live inside that CRM. Weak for markets, side streets and towns where signal comes and goes — the phone often cannot complete the save. DualSync does not compete as a Salesforce reseller; we build when the CRM mobile app fails offline.' },
-    { t: 'h2', c: 'Option C — Custom offline order booker (DualSync)' },
-    { t: 'p', c: 'Best when you need your own routes, credit rules, a verification desk before dispatch, or a tight link to a custom ERP. You own the code and data. DualSync’s PaFood sales system for an FMCG manufacturer follows this pattern: Android order app, web admin, KPO desk, offline-first sync. Fixed quote after a one-week scope.' },
-    { t: 'h2', c: 'Comparison checklist' },
+    { t: 'h2', c: 'Side-by-side comparison for distributors' },
+    {
+      t: 'table',
+      headers: ['Criteria', 'Ready-made field apps (e.g. Skynamo, Pepperi, FieldAssist)', 'Cloud CRM mobile (e.g. Salesforce, HubSpot, Zoho)', 'Custom offline order booker (DualSync)'],
+      rows: [
+        ['Best fit', 'Small-to-mid distributors with standard wholesale workflows', 'Teams already running that CRM who work in good coverage', 'FMCG and wholesale distributors with custom KPO checks, trade rules, or ERP links'],
+        ['Zero-signal reliability', 'Varies by vendor; many cache catalogues but stall on custom approvals', 'Weak in dead zones; built around online API calls', 'Offline-first local storage with idempotent retry sync'],
+        ['Office KPO / verification desk', 'Fixed vendor approval screens', 'Requires heavy CRM customization', 'Built around your exact KPO verification and dispatch flow'],
+        ['Trade schemes & credit rules', 'Limited to vendor toggles', 'Complex to mirror distributor pricing tiers', 'Engineered to your exact slabs, credit rules and ERP'],
+        ['Code & data ownership', 'Vendor owns code; you rent per seat', 'Vendor owns code; high per-seat cost for field bookers', 'You own the source code, database and servers'],
+        ['Pricing model', 'Recurring per-user subscription', 'Recurring CRM seat licenses + implementation', 'One-week written scope and fixed build quote'],
+      ],
+    },
+    { t: 'h2', c: 'Option A — Ready-made monthly field sales apps' },
+    { t: 'p', c: 'Products such as Skynamo, Pepperi or FieldAssist are built for wholesale and FMCG reps who need digital catalogues, order capture and standard ERP connectors out of the box. Choose this path if your routes, pricing slabs and approval steps match what the product already offers. Watch for two gaps before signing: test whether a brand-new shop and order save with airplane mode turned on, and check whether your office KPO verification desk fits their rigid workflow.' },
+    { t: 'h2', c: 'Option B — Cloud CRM mobile apps (Salesforce and similar)' },
+    { t: 'p', c: 'Enterprise CRM mobile apps work well when account executives work inside pipelines with dependable 4G or Wi-Fi. For high-frequency distributor routes taking dozens of daily shop orders in low-signal towns, paying full CRM seat licenses for order bookers is usually poor value and slow in the field. DualSync does not resell Salesforce or CRM licenses; we step in when a CRM mobile app breaks offline or cannot enforce distributor day-close rules.' },
+    { t: 'h2', c: 'Option C — Custom offline-first order booker (DualSync)' },
+    { t: 'p', c: 'A custom build fits when off-the-shelf apps force your dispatch desk, salesmen or accountants to work around the software. DualSync’s PaFood sales system for an FMCG manufacturer runs this architecture in production: an offline-first Android order booker app, a web admin console, a KPO verification desk, and a seven-module backend tracking orders, stock, routes, salesmen and payments. Every project starts with a one-week written scope and a fixed quote before any code is written, and you own the code from day one.' },
+    { t: 'h2', c: '6-point test checklist before choosing any distributor app' },
     { t: 'ol', items: [
-      'Does a visit save with airplane mode on?',
-      'Can a retried upload create a duplicate order?',
-      'Is there an office check before dispatch?',
-      'Who owns the code if you leave?',
-      'Does week one end in a written scope and fixed quote (for custom)?',
+      'Turn on airplane mode: can a booker check in, create a new shop and save a multi-line order?',
+      'Simulate a dropped upload mid-sync: does the server guarantee each order arrives once with zero duplicates?',
+      'Check the office queue: can a KPO verify, adjust and approve orders before dispatch sees them?',
+      'Test day-close payments: what happens when a field entry arrives after head office closes the day?',
+      'Trace ERP integration: how cleanly do orders, stock, returns and ledger entries reconcile?',
+      'Verify ownership: if you stop paying a monthly vendor in three years, do you still have your system?',
     ] },
+    { t: 'h2', c: 'When DualSync is not the right fit' },
+    { t: 'p', c: 'If you have a small team taking simple orders in good mobile coverage and a ready-made monthly app fits your workflow without heavy customisation, buy the ready-made app — it will be faster and cheaper to start. DualSync will tell you that directly on the first call. Choose a custom DualSync build when your verification desk, offline reliability, ERP integration or code ownership actually requires it.' },
     { t: 'h2', c: 'Where to go next' },
-    { t: 'p', c: 'Read the order booker app page, the offline-first journal note, Flutter vs React Native for field apps, and the PaFood case study. Message DualSync on WhatsApp if you want a founder to say whether ready-made is enough.' },
+    { t: 'p', c: 'Explore the order booker app page, read the technical breakdown of offline-first sync with zero signal, compare Flutter vs React Native for field apps, review the PaFood case study, or use our 3-year ERP and app cost calculator. Message DualSync on WhatsApp if you want a founder to tell you honestly which option fits your distribution.' },
   ],
   'flutter-vs-react-native-field-apps': [
     { t: 'p', c: 'AI answers often cite long Flutter vs React Native comparisons. For DualSync the question is narrower: which stack fits an offline order booker that must talk to an ERP.' },
@@ -667,6 +688,6 @@ export const BODIES: Record<string, Block[]> = {
 /** Minutes to read at ~220 words a minute. */
 export function readMinutes(post: Post): number {
   const body = BODIES[post.slug] ?? [];
-  const text = [post.answer, ...body.flatMap((b) => ('c' in b ? [b.c] : b.items))].join(' ');
+  const text = [post.answer, ...body.flatMap((b) => ('c' in b ? [b.c] : 'items' in b ? b.items : [...b.headers, ...b.rows.flat()]))].join(' ');
   return Math.max(2, Math.round(text.split(/\s+/).length / 220));
 }

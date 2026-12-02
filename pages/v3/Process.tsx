@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { ENGINEERING_FLOW } from '../../data/workflows';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Em } from '../../components/v3/Type';
@@ -28,6 +30,15 @@ const Process: React.FC = () => {
           <div className="sx-ph-label">Process</div>
           <h1 className="sx-ph-title">How the work <span className="sx-green">actually happens.</span></h1>
           <p className="sx-ph-lead">Four phases, one fixed price, and a working build every Friday. No surprises, no account managers, no lock-in.</p>
+        </div>
+      </section>
+      <section className="v3-sec" aria-labelledby="eng-flow-h">
+        <div className="sx-wrap">
+          <div className="sx-label">The whole path</div>
+          <h2 className="sx-h2" id="eng-flow-h">
+            Listen, architect, build, run — <Em>in six steps.</Em>
+          </h2>
+          <WorkflowViz flow={ENGINEERING_FLOW} bare />
         </div>
       </section>
       <section className="sx-paper">

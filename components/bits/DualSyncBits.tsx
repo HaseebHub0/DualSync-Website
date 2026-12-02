@@ -1,15 +1,15 @@
-import React, { lazy, Suspense, type CSSProperties, type ReactNode } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import FadeContent from '../FadeContent';
 import AnimatedContent from '../AnimatedContent';
-import BlurText from '../BlurText';
 import GradientText from '../GradientText';
 import BorderGlow from '../BorderGlow';
-import CountUp from '../CountUp';
 import ScrollReveal from '../ScrollReveal';
 
 const Aurora = lazy(() => import('../Aurora'));
+// motion/react is only needed by BlurText; keep it out of the main chunk.
+const BlurText = lazy(() => import('../BlurText'));
 const LightRays = lazy(() => import('../LightRays'));
 
 /** DualSync sky / mint — never purple. */
@@ -78,6 +78,7 @@ export const BitsBlurLine: React.FC<{
   const reduced = usePrefersReducedMotion();
   if (reduced) return <p className={className}>{text}</p>;
   return (
+    <Suspense fallback={<p className={className}>{text}</p>}>
     <BlurText
       text={text}
       className={className}
@@ -91,6 +92,7 @@ export const BitsBlurLine: React.FC<{
       trigger="view"
       threshold={0.2}
     />
+    </Suspense>
   );
 };
 
@@ -143,7 +145,11 @@ export const BitsScrollReveal: React.FC<Kids & { className?: string; textClassNa
   );
 };
 
-/** Count-up for stats tiles. */
+/**
+ * Count-up for stats tiles. Dependency-free: one rAF loop that runs once,
+ * only after the number scrolls into view. Server HTML and reduced motion
+ * show the final value, so crawlers and screen readers never see "0".
+ */
 export const BitsCountUp: React.FC<{
   to: number;
   suffix?: string;
@@ -152,25 +158,50 @@ export const BitsCountUp: React.FC<{
   duration?: number;
 }> = ({ to, suffix = '', prefix = '', className, duration = 1.4 }) => {
   const reduced = usePrefersReducedMotion();
-  if (reduced) {
-    return (
-      <span className={className}>
+  const ref = useRef<HTMLSpanElement>(null);
+  const [val, setVal] = useState(to);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (reduced || !el || typeof IntersectionObserver === 'undefined') return;
+    let raf = 0;
+    let started = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || started) return;
+        started = true;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / (duration * 1000));
+          setVal(Math.round(to * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        setVal(0);
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [to, duration, reduced]);
+
+  return (
+    <span ref={ref} className={className}>
+      <span aria-hidden="true">
+        {prefix}
+        {val}
+        {suffix}
+      </span>
+      <span className="sr-only">
         {prefix}
         {to}
         {suffix}
       </span>
-    );
-  }
-  return (
-    <CountUp
-      to={to}
-      prefix={prefix}
-      suffix={suffix}
-      className={className}
-      duration={duration}
-      trigger="view"
-      easing="easeOut"
-    />
+    </span>
   );
 };
 

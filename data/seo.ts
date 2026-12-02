@@ -15,19 +15,25 @@ import { RESTAURANT_FAQ } from './restaurants';
 export const SITE = 'https://dualsyncagency.com';
 export const OG_IMAGE = `${SITE}/og-image.png`;
 const ORG_ID = `${SITE}/#organization`;
+const FOUNDER_ID = `${SITE}/#founder`;
 
-/** One public entity. Wordmark stays DualSync; DualSync Agency is the alternate name. */
+/**
+ * The one public entity. Declared once per page (site-wide, injected by the
+ * prerender script); every other schema block points at it by @id. Only
+ * facts the site already states. Unconfirmed facts (founding year, Behance
+ * profile) are deliberately left out until the owner confirms them.
+ */
 const organization = {
   '@context': 'https://schema.org',
-  '@type': ['ProfessionalService', 'Organization'],
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
   name: 'DualSync',
   alternateName: 'DualSync Agency',
-  url: SITE,
+  url: `${SITE}/`,
   email: 'contact@dualsyncagency.com',
   telephone: '+92-310-7951063',
   image: OG_IMAGE,
-  logo: OG_IMAGE,
+  logo: { '@type': 'ImageObject', url: `${SITE}/favicon.png`, width: 1024, height: 1024 },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Rawalpindi',
@@ -38,7 +44,13 @@ const organization = {
     { '@type': 'Country', name: 'Pakistan' },
     { '@type': 'Place', name: 'Worldwide' },
   ],
-  founder: { '@type': 'Person', name: 'Muhammad Haseeb', jobTitle: 'Founder' },
+  founder: {
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: 'Muhammad Haseeb',
+    jobTitle: 'Founder & CEO',
+    sameAs: ['https://www.linkedin.com/in/muhammad-haseeb-739884317'],
+  },
   employee: [
     {
       '@type': 'Person',
@@ -46,25 +58,58 @@ const organization = {
       jobTitle: 'Senior graphic and brand designer',
       sameAs: ['https://www.linkedin.com/in/thezahid/', 'https://www.behance.net/thezahid'],
     },
-    { '@type': 'Person', name: 'Muhammad Siddique', jobTitle: 'Backend developer' },
+    {
+      '@type': 'Person',
+      name: 'Muhammad Siddique',
+      jobTitle: 'Backend developer',
+      sameAs: ['https://www.linkedin.com/in/muhammad-siddique-88aa98284/'],
+    },
   ],
   knowsAbout: [
     'Custom ERP software',
-    'Brand identity and graphic design',
-    'Offline-first field sales apps',
-    'Restaurant ordering websites and POS',
+    'Manufacturing and FMCG ERP',
+    'Offline-first field sales and order booking apps',
+    'AI agents and business process automation',
     'Voice AI agents built to order',
     'WhatsApp Business API automation',
     'n8n workflow automation',
     'Custom SaaS MVP development',
+    'Mobile app development (React Native, Flutter)',
+    'Restaurant ordering websites and POS',
+    'Brand identity and graphic design',
+    'Django',
+    'React',
+    'PostgreSQL',
   ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: 'contact@dualsyncagency.com',
+    telephone: '+92-310-7951063',
+    availableLanguage: ['English', 'Urdu'],
+  },
   slogan: 'Brand to systems under one roof.',
   description:
     'Founder-led studio in Rawalpindi that builds brand identity, websites, apps, POS, ERP, social and AI agents for businesses in Pakistan and worldwide. Clients own the code and data.',
   disambiguatingDescription:
     'DualSync is a founder-led software and brand studio in Rawalpindi, Pakistan that builds custom ERP, field apps, AI agents and identity systems. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com). Zahid Rahim is the senior brand designer, not a cofounder.',
-  sameAs: ['https://www.linkedin.com/company/dualsync-agency/'],
+  sameAs: ['https://www.linkedin.com/company/dualsync-agency/', 'https://www.instagram.com/dualsync.agency/'],
 };
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: `${SITE}/`,
+  name: 'DualSync',
+  alternateName: 'DualSync Agency',
+  description: 'Custom ERP, field sales apps, AI agents and SaaS from a founder-led studio in Rawalpindi, Pakistan.',
+  publisher: { '@id': ORG_ID },
+  inLanguage: 'en',
+};
+
+/** Site-wide JSON-LD, emitted exactly once in every page's <head>. */
+export const SITE_SCHEMA = [organization, website];
 
 export type Seo = {
   path: string;
@@ -234,8 +279,9 @@ export const SERVICES: [string, string][] = [
   ['Social content and ads', 'Calendars, Meta ads and loyalty pushes paired with brand and ordering work.'],
 ];
 
-const person = (name: string, jobTitle: string, image: string) => ({
+const person = (name: string, jobTitle: string, image: string, extra: Record<string, unknown> = {}) => ({
   '@type': 'Person',
+  ...extra,
   name,
   jobTitle,
   image: `${SITE}${image}`,
@@ -257,7 +303,12 @@ const postSchema = (p: Post) => [
     image: OG_IMAGE,
     inLanguage: 'en',
     mainEntityOfPage: `${SITE}/journal/${p.slug}`,
-    author: POST_AUTHORS.map((name) => ({ '@type': 'Person', name, worksFor: { '@id': ORG_ID } })),
+    author: POST_AUTHORS.map((name) => ({
+      '@type': 'Person',
+      ...(name === 'Muhammad Haseeb' ? { '@id': FOUNDER_ID } : {}),
+      name,
+      worksFor: { '@id': ORG_ID },
+    })),
     publisher: { '@id': ORG_ID },
   },
   crumbs([['Journal', '/journal'], [p.title, `/journal/${p.slug}`]]),
@@ -270,7 +321,6 @@ const STATIC: Seo[] = [
     description:
       'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
     schema: [
-      organization,
       webPage(
         '/',
         'DualSync — brand to systems studio',
@@ -387,7 +437,10 @@ const STATIC: Seo[] = [
           '@id': ORG_ID,
           '@type': 'Organization',
           employee: [
-            person('Muhammad Haseeb', 'Founder', '/assets/haseeb-v2-720.webp'),
+            person('Muhammad Haseeb', 'Founder & CEO', '/assets/haseeb-v2-720.webp', {
+              '@id': FOUNDER_ID,
+              sameAs: ['https://www.linkedin.com/in/muhammad-haseeb-739884317'],
+            }),
             person('Zahid Rahim', 'Senior graphic and brand designer', '/assets/zahid-720.webp'),
             person('Muhammad Siddique', 'Backend Developer', '/assets/siddique-720.webp'),
             person('Sajid Rahim', '3D artist and animator', '/assets/sajid-400.webp'),
