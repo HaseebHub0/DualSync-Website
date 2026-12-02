@@ -10,6 +10,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import './styles/site.css';
 import './styles/v3-premium.css';
 import './styles/v3-workflows.css';
+import './styles/v3-bits.css';
 import App from './App';
 import { installErrorReporter } from './lib/errorReporter';
 import { installClickTracking } from './lib/analytics';

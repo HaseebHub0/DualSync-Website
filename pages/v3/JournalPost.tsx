@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
@@ -10,6 +10,37 @@ import { POSTS, POST_AUTHORS, getPost } from '../../data/journal';
 import { BODIES, readMinutes, type Block } from '../../data/journal-bodies';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { TOPIC_ICON, formatDate } from './Journal';
+import { track } from '../../lib/analytics';
+import { Client, MC, MPeekRating } from '../../components/bits/Micro';
+import { TocSidebar } from '../../components/v3/Showcase';
+
+/** “Was this useful?” — the rating goes to our own analytics only; nothing is shown publicly. */
+const ArticleRating: React.FC<{ slug: string }> = ({ slug }) => {
+  const [rated, setRated] = useState(0);
+  return (
+    <Client fallback={null}>
+      <div className="v3-rate">
+        <p className="v3-rate-q" id={`rate-${slug}`}>
+          {rated ? 'Thanks. That helps us decide what to write next.' : 'Was this article useful?'}
+        </p>
+        <MPeekRating
+          value={rated}
+          onChange={(v) => {
+            setRated(v);
+            if (v) track('cta_click', `Article rating ${v}/5: ${slug}`);
+          }}
+          ariaLabel="Rate this article"
+          labels={['Not useful', 'A little', 'Useful', 'Very useful', 'Exactly what I needed']}
+          activeColor={MC.deep}
+          idleColor="#c9d6ce"
+          tipColor={MC.ink}
+          tipTextColor={MC.paper}
+          size={30}
+        />
+      </div>
+    </Client>
+  );
+};
 
 /** Stable anchor ids for article headings (used by the table of contents). */
 const slugify = (t: string) =>
@@ -131,6 +162,9 @@ const Article: React.FC<{ slug: string }> = ({ slug }) => {
             {toc.length > 2 && (
               <nav className="v3-toc" aria-label="In this article">
                 <div className="v3-toc-k">In this article</div>
+                <TocSidebar
+                  items={toc.map((h) => ({ label: h.c, id: slugify(h.c) }))}
+                  fallback={
                 <ol>
                   {toc.map((h) => (
                     <li key={h.c}>
@@ -138,6 +172,8 @@ const Article: React.FC<{ slug: string }> = ({ slug }) => {
                     </li>
                   ))}
                 </ol>
+                  }
+                />
               </nav>
             )}
             {body.map((b, i) => <BlockView key={i} b={b} />)}
@@ -163,6 +199,8 @@ const Article: React.FC<{ slug: string }> = ({ slug }) => {
               </ul>
             </div>
           </aside>
+
+          <ArticleRating slug={slug} />
 
           <div className="v3-article-end">
             <div className="v3-cell v3-cell-mist v3-article-cta">

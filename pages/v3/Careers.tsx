@@ -5,6 +5,7 @@ import { Em } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { TeamBounce } from '../../components/v3/Showcase3';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/careers"]). */
 const Careers: React.FC = () => {
@@ -21,9 +22,10 @@ const Careers: React.FC = () => {
         <div className="sx-ph-inner">
           <div className="sx-ph-label">Careers</div>
           <h1 className="sx-ph-title">We hire <span className="sx-green">rarely.</span></h1>
-          <p className="sx-ph-lead">Four people, fully remote, deep work over standups. When we do hire, this is what we look for.</p>
+          <p className="sx-ph-lead">Five people, fully remote, deep work over standups. When we do hire, this is what we look for.</p>
         </div>
       </section>
+      <TeamBounce />
       <section className="sx-paper">
         <div className="sx-wrap">
           <div className="sx-traits">

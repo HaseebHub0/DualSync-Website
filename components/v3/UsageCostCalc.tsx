@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import { Client, MC, MScrubField } from '../bits/Micro';
 
 type Kind = 'voice' | 'whatsapp';
 
@@ -32,6 +33,35 @@ const Field: React.FC<{
   );
 };
 
+/** Whole-number field the visitor can drag (React Bits ScrubField) or type into. */
+const Scrub: React.FC<{
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (v: string) => void;
+  suffix?: string;
+  max: number;
+  step: number;
+}> = ({ label, hint, value, onChange, suffix, max, step }) => (
+  <Client fallback={<Field label={label} hint={hint} value={value} onChange={onChange} suffix={suffix} />}>
+    <div className="v3-calc-f v3-calc-scrub">
+      <MScrubField
+        label={label}
+        suffix={suffix ?? ''}
+        value={Number(value) || 0}
+        min={0}
+        max={max}
+        step={step}
+        size="lg"
+        accent={MC.deep}
+        chipColor={MC.white}
+        onChange={(n) => onChange(n > 0 ? String(Math.round(n)) : '')}
+      />
+      {hint && <span className="v3-calc-hint">{hint}</span>}
+    </div>
+  </Client>
+);
+
 const fmt = (n: number, currency: string) =>
   n > 0 ? `${currency} ${Math.round(n).toLocaleString('en-US')}` : '—';
 
@@ -61,11 +91,14 @@ const UsageCostCalc: React.FC<Props> = ({ kind }) => {
       <div className="v3-calc">
         <fieldset className="v3-calc-col">
           <legend>{isVoice ? 'Call minutes' : 'Meta conversations'}</legend>
-          <Field
+          <Scrub
             label={isVoice ? 'Minutes per month' : 'Conversations per month'}
             hint={isVoice ? 'From your call logs or estimate' : 'From Meta Business Manager'}
             value={volume}
             onChange={setVolume}
+            suffix={isVoice ? 'min' : 'conv'}
+            max={100000}
+            step={50}
           />
           <Field
             label={isVoice ? 'Your voice provider rate' : 'Your Meta rate per conversation'}
@@ -81,17 +114,21 @@ const UsageCostCalc: React.FC<Props> = ({ kind }) => {
         </fieldset>
         <fieldset className="v3-calc-col">
           <legend>DualSync quote (optional)</legend>
-          <Field
+          <Scrub
             label="One-time setup from your quote"
             hint="Leave blank until you have a fixed quote"
             value={setup}
             onChange={setSetup}
+            max={5000000}
+            step={5000}
           />
-          <Field
+          <Scrub
             label="Monthly DualSync fee from your quote"
             hint="Allowance terms are in the quote — not guessed here"
             value={monthly}
             onChange={setMonthly}
+            max={1000000}
+            step={1000}
           />
           <div className="v3-calc-out" aria-live="polite">
             {fmt(monthTotal, 'est.')}

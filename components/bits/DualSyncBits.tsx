@@ -6,6 +6,17 @@ import AnimatedContent from '../AnimatedContent';
 import GradientText from '../GradientText';
 import BorderGlow from '../BorderGlow';
 import ScrollReveal from '../ScrollReveal';
+import SplitText from '../SplitText';
+import LogoLoop from '../LogoLoop';
+import { siDjango, siFlutter, siN8n, siPostgresql, siReact } from 'simple-icons';
+
+const BRANDS: Record<string, { path: string; hex: string }> = {
+  Django: siDjango,
+  React: siReact,
+  Flutter: siFlutter,
+  PostgreSQL: siPostgresql,
+  n8n: siN8n,
+};
 
 const Aurora = lazy(() => import('../Aurora'));
 // motion/react is only needed by BlurText; keep it out of the main chunk.
@@ -13,7 +24,7 @@ const BlurText = lazy(() => import('../BlurText'));
 const LightRays = lazy(() => import('../LightRays'));
 
 /** DualSync sky / mint — never purple. */
-export const DS_AURORA_STOPS = ['#2b7bd6', '#7eb8ea', '#38e07b'];
+export const DS_AURORA_STOPS = ['#0d7a3f', '#38e07b', '#122017'];
 export const DS_GRADIENT = ['#1a6fd4', '#38e07b', '#7eb8ea', '#0d7a3f'];
 export const DS_BORDER_GLOW = ['#7eb8ea', '#38e07b', '#2b7bd6'];
 
@@ -299,7 +310,6 @@ export const BitsAurora: React.FC<{ className?: string }> = ({ className }) => {
           opacity={0.32}
           brightness={0.9}
           glow={0.22}
-          lightMode
           mouseInteraction={false}
           className="v3-bits-aurora-canvas"
         />
@@ -336,3 +346,65 @@ export const BitsLightRays: React.FC<{ className?: string; style?: CSSProperties
     </Suspense>
   );
 };
+
+/* ======================================================================
+ * React Bits — site-wide layer (CSS variants, no Tailwind). Every wrapper
+ * renders plain, final-state markup on the server and under reduced motion.
+ * ==================================================================== */
+
+/** Staggered word/char entrance for plain-string headings. */
+export const BitsSplit: React.FC<{
+  text: string;
+  className?: string;
+  tag?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+  splitType?: 'chars' | 'words';
+  trigger?: 'view' | 'load';
+}> = ({ text, className = '', tag = 'span', splitType = 'words', trigger = 'view' }) => {
+  const reduced = usePrefersReducedMotion();
+  const Tag = tag;
+  if (reduced) return <Tag className={className}>{text}</Tag>;
+  return (
+    <SplitText
+      text={text}
+      tag={tag}
+      className={className}
+      splitType={splitType}
+      effect="rise"
+      delay={splitType === 'chars' ? 18 : 40}
+      duration={0.7}
+      ease="power3.out"
+      threshold={0.1}
+      rootMargin="-40px"
+      textAlign="left"
+      trigger={trigger}
+      mask
+    />
+  );
+};
+
+/** Infinite, pausable marquee of the stack we build with. */
+export const BitsLogoLoop: React.FC<{ items: string[]; label: string }> = ({ items, label }) => (
+  <LogoLoop
+    logos={items.map((t) => ({
+      node: (
+        <span className="ds-logo-txt v3-brand">
+          {BRANDS[t] && (
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill={`#${BRANDS[t].hex}`}>
+              <path d={BRANDS[t].path} />
+            </svg>
+          )}
+          {t}
+        </span>
+      ),
+      title: t,
+    }))}
+    speed={60}
+    gap={56}
+    logoHeight={32}
+    pauseOnHover
+    fadeOut
+    fadeOutColor="#ffffff"
+    scaleOnHover
+    ariaLabel={label}
+  />
+);

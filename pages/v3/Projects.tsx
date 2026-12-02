@@ -10,6 +10,15 @@ import { seoProps } from '../../data/seo';
 import { CLIENT, SHOW_CRAFT_PORTFOLIO } from '../../data/siteFlags';
 import { TEAM } from '../../data/team';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import DevelopShot from '../../components/v3/DevelopShot';
+import { Client, MC, MFlipCard } from '../../components/bits/Micro';
+import { WorkWall } from '../../components/v3/Showcase2';
+
+const MINIS = [
+  { k: 'FinTech · React Native', t: 'Finance Pro', p: 'A freelance ledger: invoices, expenses, client balances and tax-ready exports in one app.' },
+  { k: 'E-commerce · MERN', t: 'PakAsianShop', p: 'A high-conversion storefront built to launch the Glorynuts peanut line.' },
+  { k: 'E-commerce · Brand', t: 'Multan Munch', p: 'A brand storefront for the “Asli Crunch” snack line.' },
+] as const;
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/projects"]). */
 const Projects: React.FC = () => {
@@ -29,6 +38,7 @@ const Projects: React.FC = () => {
           <p className="sx-ph-lead">From a multi-role ERP running a food distributor to storefronts, finance apps and cinematic production.</p>
         </div>
       </section>
+      <WorkWall />
       <section className="v3-sec">
         <div className="sx-wrap">
           <h2 className="sx-label sx-label-d v3-h-label">Systems</h2>
@@ -55,7 +65,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-title">{CLIENT.salesLabel} · Admin overview</span>
               </div>
-              <img src="/assets/work/pafood-overview.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.salesLabel} admin console overview with sales performance and revenue analytics`} />
+              <DevelopShot src="/assets/work/pafood-overview.webp" width={1600} height={922} alt={`${CLIENT.salesLabel} admin console overview with sales performance and revenue analytics`} />
             </figure>
           </Link>
           {/* ERP screenshots keep money figures blurred; labels follow SHOW_CLIENT_NAME. */}
@@ -81,7 +91,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-title">{CLIENT.erpDashTitle}</span>
               </div>
-              <img src="/assets/work/erp-dashboard.webp" width={1600} height={922} loading="lazy" alt={`${CLIENT.erp} dashboard showing revenue, liquidity, stock value and production today`} />
+              <DevelopShot src="/assets/work/erp-dashboard.webp" width={1600} height={922} alt={`${CLIENT.erp} dashboard showing revenue, liquidity, stock value and production today`} />
             </figure>
           </div>
           <div className="v3-shots">
@@ -92,7 +102,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-title">{CLIENT.erp} · Stock summary</span>
               </div>
-              <img src="/assets/work/erp-stock.webp" width={1600} height={922} loading="lazy" alt="Stock summary listing raw materials with available, reserved and in-transit quantities by warehouse" />
+              <DevelopShot src="/assets/work/erp-stock.webp" width={1600} height={922} alt="Stock summary listing raw materials with available, reserved and in-transit quantities by warehouse" />
             </figure>
             <figure className="sx-dash v3-shot">
               <div className="sx-dash-top">
@@ -101,7 +111,7 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-title">{CLIENT.erp} · Inventory analytics</span>
               </div>
-              <img src="/assets/work/erp-analytics.webp" width={1600} height={922} loading="lazy" alt="Inventory analytics with stock by warehouse, allocation status and top items charts" />
+              <DevelopShot src="/assets/work/erp-analytics.webp" width={1600} height={922} alt="Inventory analytics with stock by warehouse, allocation status and top items charts" />
             </figure>
           </div>
           {/* Our own product, live on Google Play. */}
@@ -140,26 +150,54 @@ const Projects: React.FC = () => {
                 <span className="sx-dash-dot" />
                 <span className="sx-dash-title">filingkeeper.com</span>
               </div>
-              <img src="/assets/work/filingkeeper-home.webp" width={1600} height={922} loading="lazy" alt="FilingKeeper homepage: See every filing risk before it becomes a penalty" />
+              <DevelopShot src="/assets/work/filingkeeper-home.webp" width={1600} height={922} alt="FilingKeeper homepage: See every filing risk before it becomes a penalty" />
             </figure>
           </a>
-          <div className="sx-minis">
-            <div className="sx-mini">
-              <div className="sx-label sx-label-d">FinTech · React Native</div>
-              <div className="sx-mini-title">Finance Pro</div>
-              <p className="sx-mini-p">A freelance ledger: invoices, expenses, client balances and tax-ready exports in one app.</p>
+          <Client
+            fallback={
+              <div className="sx-minis">
+                {MINIS.map((m) => (
+                  <div key={m.t} className="sx-mini">
+                    <div className="sx-label sx-label-d">{m.k}</div>
+                    <div className="sx-mini-title">{m.t}</div>
+                    <p className="sx-mini-p">{m.p}</p>
+                  </div>
+                ))}
+              </div>
+            }
+          >
+            <div className="sx-minis v3-flips">
+              {MINIS.map((m) => (
+                <MFlipCard
+                  key={m.t}
+                  ariaLabel={`${m.t}: flip for details`}
+                  width={380}
+                  height={210}
+                  radius={24}
+                  background={MC.white}
+                  color={MC.ink}
+                  tilt={false}
+                  glare={false}
+                  shadow={false}
+                  draggable={false}
+                  hoverScale={1.01}
+                  front={
+                    <div className="v3-flip-face">
+                      <div className="sx-label sx-label-d">{m.k}</div>
+                      <div className="sx-mini-title">{m.t}</div>
+                      <span className="v3-flip-hint">Flip for details</span>
+                    </div>
+                  }
+                  back={
+                    <div className="v3-flip-face">
+                      <div className="sx-mini-title">{m.t}</div>
+                      <p className="sx-mini-p">{m.p}</p>
+                    </div>
+                  }
+                />
+              ))}
             </div>
-            <div className="sx-mini">
-              <div className="sx-label sx-label-d">E-commerce · MERN</div>
-              <div className="sx-mini-title">PakAsianShop</div>
-              <p className="sx-mini-p">A high-conversion storefront built to launch the Glorynuts peanut line.</p>
-            </div>
-            <div className="sx-mini">
-              <div className="sx-label sx-label-d">E-commerce · Brand</div>
-              <div className="sx-mini-title">Multan Munch</div>
-              <p className="sx-mini-p">A brand storefront for the “Asli Crunch” snack line.</p>
-            </div>
-          </div>
+          </Client>
         </div>
       </section>
       <section className="v3-sec" id="ai-demos">

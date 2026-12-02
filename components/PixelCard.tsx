@@ -2,20 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
 
-const CARD =
-  'group relative grid place-items-center w-[300px] h-[400px] overflow-hidden rounded-[var(--pixel-card-radius,24px)] isolate outline-none select-none [-webkit-tap-highlight-color:transparent] [&>:not(canvas):not([data-rim])]:relative [&>:not(canvas):not([data-rim])]:z-[1]';
-
-const SURFACE: Record<Tone, string> = {
-  dark: 'bg-[linear-gradient(180deg,#17151c_0%,#0f0e13_100%)] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.85),0_8px_18px_-10px_rgba(0,0,0,0.6)] focus-visible:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.85),0_8px_18px_-10px_rgba(0,0,0,0.6),0_0_0_3px_rgba(127,127,140,0.45)]',
-  light:
-    'bg-[linear-gradient(180deg,#ffffff_0%,#f6f6f8_100%)] shadow-[0_24px_48px_-26px_rgba(24,24,27,0.32),0_8px_18px_-12px_rgba(24,24,27,0.18)] focus-visible:shadow-[0_24px_48px_-26px_rgba(24,24,27,0.32),0_8px_18px_-12px_rgba(24,24,27,0.18),0_0_0_3px_rgba(127,127,140,0.45)]'
-};
-
-const RIM: Record<Tone, string> = {
-  dark: 'pointer-events-none absolute inset-0 z-[2] rounded-[inherit] transition-shadow duration-[260ms] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_0_rgba(255,255,255,0.06)] group-data-[active]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),inset_0_1px_0_rgba(255,255,255,0.06)]',
-  light:
-    'pointer-events-none absolute inset-0 z-[2] rounded-[inherit] transition-shadow duration-[260ms] shadow-[inset_0_0_0_1px_rgba(24,24,27,0.08),inset_0_1px_0_rgba(255,255,255,1)] group-data-[active]:shadow-[inset_0_0_0_1px_rgba(24,24,27,0.16),inset_0_1px_0_rgba(255,255,255,1)]'
-};
+import './PixelCard.css';
 
 export interface PixelCardProps {
   variant?: 'default' | 'blue' | 'yellow' | 'pink';
@@ -658,7 +645,7 @@ export default function PixelCard({
   return (
     <div
       ref={containerRef}
-      className={`${CARD} ${SURFACE[tone]} ${className}`.trim()}
+      className={`pixel-card ${className}`.trim()}
       data-theme={tone}
       data-active={active || undefined}
       style={{ '--pixel-card-radius': `${radius}px`, ...style } as CSSProperties}
@@ -666,13 +653,8 @@ export default function PixelCard({
       onBlur={focusOff ? undefined : event => engineRef.current?.onBlur(event)}
       tabIndex={focusOff ? -1 : 0}
     >
-      <canvas
-        className="pointer-events-none absolute inset-0 z-0 block h-full w-full"
-        ref={canvasRef}
-        aria-hidden="true"
-      />
+      <canvas className="pixel-card-canvas" ref={canvasRef} aria-hidden="true" />
       {children}
-      <span data-rim aria-hidden="true" className={RIM[tone]} />
     </div>
   );
 }

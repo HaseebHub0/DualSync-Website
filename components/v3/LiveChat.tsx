@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { track } from '../../lib/analytics';
+import { Client, MC, MSlingButton, MThoughtLine } from '../bits/Micro';
 
 type Msg = { role: 'user' | 'assistant'; text: string };
 
@@ -63,7 +64,13 @@ const LiveChat: React.FC<{
             {m.text}
           </div>
         ))}
-        {busy && <div className="v3-lc-msg v3-lc-assistant v3-lc-typing" aria-label="Typing">…</div>}
+        {busy && (
+          <div className="v3-lc-msg v3-lc-assistant v3-lc-typing">
+            <Client fallback={<span aria-label="Typing">…</span>}>
+              <MThoughtLine label="Thinking" working fontSize={14} color={MC.muted} glyphColor={MC.deep} shimmer collapsible={false} />
+            </Client>
+          </div>
+        )}
         <div ref={endRef} />
       </div>
       {msgs.length === 1 && (
@@ -93,7 +100,22 @@ const LiveChat: React.FC<{
           autoComplete="off"
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" className="v3-lc-send" disabled={busy || !text.trim()}>Send</button>
+        <Client fallback={<button type="submit" className="v3-lc-send" disabled={busy || !text.trim()}>Send</button>}>
+          <span className="v3-lc-sling">
+            <MSlingButton
+              onSend={() => void send(text)}
+              disabled={busy || !text.trim()}
+              ariaLabel="Send message"
+              tapSends
+              padColor={MC.ink}
+              iconColor={MC.paper}
+              accentColor={MC.signal}
+              wellColor={MC.track}
+              bandColor={MC.deep}
+              size={44}
+            />
+          </span>
+        </Client>
       </form>
       <div className="v3-lc-note">AI assistant. Replies can be wrong, so please do not share passwords or card numbers.</div>
     </div>

@@ -5,6 +5,8 @@ import Home from './pages/v3/Home';
 import { track } from './lib/analytics';
 import WhatsAppChat from './components/v3/WhatsAppChat';
 import LeakPopup from './components/v3/LeakPopup';
+import SiteFx from './components/v3/SiteFx';
+import LatticeLoader from './components/LatticeLoader';
 
 const Services = React.lazy(() => import('./pages/v3/Services'));
 const Projects = React.lazy(() => import('./pages/v3/Projects'));
@@ -44,7 +46,11 @@ const ScrollToTop: React.FC = () => {
 };
 
 /** Height-stable fallback so lazy routes cannot shift layout. */
-const RouteFallback: React.FC = () => <div style={{ minHeight: '100vh' }} role="status" aria-label="Loading page" />;
+const RouteFallback: React.FC = () => (
+  <div className="v3-route-wait">
+    <LatticeLoader label="Loading page" pattern="ripple" grid={3} color="#122017" glow={false} />
+  </div>
+);
 
 // BrowserRouter: real paths are crawlable; netlify.toml has the SPA fallback.
 const App: React.FC = () => (
@@ -94,6 +100,7 @@ const App: React.FC = () => (
     {/* Client-only (renders null until mounted), so hydration is unaffected. */}
     <WhatsAppChat />
     <LeakPopup />
+    <SiteFx />
   </BrowserRouter>
 );
 

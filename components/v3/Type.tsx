@@ -8,11 +8,7 @@ export const Hl: React.FC<{ children: React.ReactNode }> = ({ children }) => <sp
 export const Em: React.FC<{ children: React.ReactNode }> = ({ children }) => <span className="v3-em">{children}</span>;
 
 /** Small tilted annotation pill that sits beside a headline. Decorative. */
-export const Note: React.FC<{ children: React.ReactNode; tilt?: 'l' | 'r' }> = ({ children, tilt = 'l' }) => (
-  <span className={`v3-note v3-note-${tilt}`} aria-hidden="true">
-    {children}
-  </span>
-);
+export const Note: React.FC<{ children: React.ReactNode; tilt?: 'l' | 'r' }> = () => null;
 
 /** Icon chip set inline within a line of text. */
 export const Chip: React.FC<{ icon: IconName }> = ({ icon }) => (

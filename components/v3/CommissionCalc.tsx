@@ -1,4 +1,6 @@
 import React, { useId, useState } from 'react';
+import { Client, MC, MCometDial, MScrubField, MWakeSlider } from '../bits/Micro';
+import { Rupees } from './Showcase';
 
 const Field: React.FC<{
   label: string;
@@ -24,6 +26,73 @@ const Field: React.FC<{
     </label>
   );
 };
+
+
+/** Drag-to-scrub number; the plain text field is the server/no-JS version. */
+const Scrub: React.FC<{ label: string; value: string; onChange: (v: string) => void; suffix?: string; max: number; step: number }> = ({ label, value, onChange, suffix, max, step }) => (
+  <Client fallback={<Field label={label} value={value} onChange={onChange} suffix={suffix} />}>
+    <div className="v3-calc-f v3-calc-scrub">
+      <MScrubField
+        label={label}
+        suffix={suffix}
+        value={Number(value) || 0}
+        min={0}
+        max={max}
+        step={step}
+        size="lg"
+        accent={MC.deep}
+        chipColor={MC.white}
+        onChange={(n) => onChange(String(Math.round(n)))}
+      />
+    </div>
+  </Client>
+);
+
+/** Percentage as a slider whose bars swell around the thumb. */
+const Pct: React.FC<{ label: string; hint?: string; value: string; onChange: (v: string) => void; max: number }> = ({ label, hint, value, onChange, max }) => (
+  <Client fallback={<Field label={label} hint={hint} value={value} onChange={onChange} suffix="%" />}>
+    <div className="v3-calc-f v3-calc-wake">
+      <span>{label}</span>
+      {hint && <span className="v3-calc-hint">{hint}</span>}
+      <MWakeSlider
+        value={Number(value) || 0}
+        onChange={(n) => onChange(String(Math.round(n)))}
+        min={0}
+        max={max}
+        step={1}
+        height={44}
+        fillColor={MC.ink}
+        trackColor={MC.track}
+        crestColor={MC.signal}
+        showValue
+        formatValue={(n) => `${Math.round(n)}%`}
+        ariaLabel={label}
+      />
+    </div>
+  </Client>
+);
+
+/** Commission rate on a dial: drag round, or flick and let it coast. */
+const Dial: React.FC<{ label: string; value: string; onChange: (v: string) => void; max: number }> = ({ label, value, onChange, max }) => (
+  <Client fallback={<Field label={label} value={value} onChange={onChange} suffix="%" />}>
+    <div className="v3-calc-f v3-calc-dial">
+      <span>{label}</span>
+      <MCometDial
+        value={Number(value) || 0}
+        onChange={(n) => onChange(String(Math.round(n)))}
+        min={0}
+        max={max}
+        step={1}
+        unit="%"
+        label="Commission"
+        accent={MC.deep}
+        ink={MC.ink}
+        size={176}
+        thickness={5}
+      />
+    </div>
+  </Client>
+);
 
 const fmt = (n: number) => `PKR ${Math.round(n).toLocaleString('en-US')}`;
 
@@ -61,38 +130,38 @@ const CommissionCalc: React.FC = () => {
       <div className="v3-calc">
         <fieldset className="v3-calc-col">
           <legend>Your aggregator volume</legend>
-          <Field label="Aggregator orders per month" value={orders} onChange={setOrders} />
-          <Field label="Average order value" value={aov} onChange={setAov} suffix="PKR" />
-          <Field label="Commission %" value={commission} onChange={setCommission} suffix="%" />
+          <Scrub label="Aggregator orders per month" value={orders} onChange={setOrders} suffix="orders" max={20000} step={10} />
+          <Scrub label="Average order value" value={aov} onChange={setAov} suffix="PKR" max={20000} step={50} />
+          <Dial label="Commission %" value={commission} onChange={setCommission} max={50} />
         </fieldset>
         <fieldset className="v3-calc-col">
           <legend>If some orders move direct</legend>
-          <Field
+          <Pct
             label="% of orders moved to your own channel"
             hint="An assumption you choose — try 10–20%"
             value={moved}
             onChange={setMoved}
-            suffix="%"
+            max={100}
           />
-          <Field label="Own-channel monthly cost" value={ownCost} onChange={setOwnCost} suffix="PKR" />
+          <Scrub label="Own-channel monthly cost" value={ownCost} onChange={setOwnCost} suffix="PKR" max={500000} step={500} />
         </fieldset>
       </div>
 
       <div className="v3-rest-results" aria-live="polite">
         <div className="v3-calc-out">
-          {fmt(monthlyCommission)}
+          <Rupees value={monthlyCommission} text={fmt(monthlyCommission)} />
           <small>Commission per month</small>
         </div>
         <div className="v3-calc-out">
-          {fmt(yearlyCommission)}
+          <Rupees value={yearlyCommission} text={fmt(yearlyCommission)} />
           <small>Commission per year</small>
         </div>
         <div className="v3-calc-out">
-          {fmt(kept)}
+          <Rupees value={kept} text={fmt(kept)} />
           <small>Commission kept per month</small>
         </div>
         <div className="v3-calc-out">
-          {fmt(net)}
+          <Rupees value={net} text={fmt(net)} />
           <small>Net after own-channel cost{net < 0 ? ' — negative on these inputs' : ''}</small>
         </div>
       </div>

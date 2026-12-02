@@ -12,6 +12,7 @@ import {
   type LeakAnswerMap,
 } from '../../data/leakCheck';
 import { track } from '../../lib/analytics';
+import { Client, MC, MHoldButton, MJellyRadio, MSloshGauge } from '../../components/bits/Micro';
 
 /**
  * /leak-check — five one-question screens, scored in the browser only.
@@ -37,7 +38,7 @@ const LeakCheck: React.FC = () => {
     const next = { ...answers, [q.id]: optionId };
     setAnswers(next);
     track('cta_click', `Leak Check: ${q.id}=${optionId}`);
-    window.setTimeout(() => setStep((s) => s + 1), 180);
+    window.setTimeout(() => setStep((s) => s + 1), 320);
   };
 
   const restart = () => {
@@ -72,6 +73,20 @@ const LeakCheck: React.FC = () => {
           >
             <div className="v3-leak-progress-fill" style={{ width: `${progress}%` }} />
           </div>
+          <Client fallback={null}>
+            <div className="v3-leak-tank">
+              <MSloshGauge
+                value={progress}
+                ariaLabel={done ? 'Check complete' : `Question ${step + 1} of ${total}`}
+                liquidColor={MC.signal}
+                glassColor={MC.forest}
+                width={64}
+                height={150}
+                radius={18}
+                ticks={4}
+              />
+            </div>
+          </Client>
 
           {!done && q && (
             <div className="v3-leak-card">
@@ -84,27 +99,48 @@ const LeakCheck: React.FC = () => {
               >
                 {q.prompt}
               </h2>
-              <div
-                className="v3-leak-options"
-                role="radiogroup"
-                aria-labelledby="leak-step-heading"
+              <Client
+                fallback={
+                <div
+                  className="v3-leak-options"
+                  role="radiogroup"
+                  aria-labelledby="leak-step-heading"
+                >
+                  {q.options.map((opt) => {
+                    const selected = answers[q.id] === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        className={`v3-leak-opt${selected ? ' is-on' : ''}`}
+                        onClick={() => pick(opt.id)}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                }
               >
-                {q.options.map((opt) => {
-                  const selected = answers[q.id] === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      className={`v3-leak-opt${selected ? ' is-on' : ''}`}
-                      onClick={() => pick(opt.id)}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
+                <div className="v3-leak-jelly">
+                  <MJellyRadio
+                    key={q.id}
+                    items={q.options.map((opt) => ({ value: opt.id, label: opt.label }))}
+                    value={answers[q.id] ?? ''}
+                    onChange={(v) => pick(v)}
+                    ariaLabel={q.prompt}
+                    chipColor={MC.white}
+                    activeColor={MC.ink}
+                    textColor={MC.ink}
+                    activeTextColor={MC.paper}
+                    size="lg"
+                    gap={10}
+                    radius={999}
+                  />
+                </div>
+              </Client>
               {step > 0 && (
                 <button
                   type="button"
@@ -167,9 +203,31 @@ const LeakCheck: React.FC = () => {
                 </Link>
               </div>
 
-              <button type="button" className="v3-leak-back" onClick={restart}>
-                Retake the check
-              </button>
+              <Client
+                fallback={
+                  <button type="button" className="v3-leak-back" onClick={restart}>
+                    Retake the check
+                  </button>
+                }
+              >
+                <div className="v3-leak-hold">
+                  <MHoldButton
+                    onHold={() => window.setTimeout(restart, 450)}
+                    doneLabel="Starting over"
+                    backgroundColor={MC.track}
+                    fillColor={MC.ink}
+                    textColor={MC.ink}
+                    fillTextColor={MC.paper}
+                    size="md"
+                    radius={999}
+                    holdTime={1200}
+                    resetAfter={900}
+                    glow={false}
+                  >
+                    Hold to retake the check
+                  </MHoldButton>
+                </div>
+              </Client>
             </div>
           )}
         </div>

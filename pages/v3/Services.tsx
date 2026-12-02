@@ -12,6 +12,7 @@ import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 import Week0Offer from '../../components/v3/Week0Offer';
 import { TEAM } from '../../data/team';
+import { ScreenCarousel } from '../../components/v3/Showcase';
 
 const Services: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
@@ -278,6 +279,8 @@ const Services: React.FC = () => {
           </div>
         </div>
       </section>
+      <ScreenCarousel />
+
       <section className="v3-sec">
         <div className="sx-wrap">
           <YouOwnBox />

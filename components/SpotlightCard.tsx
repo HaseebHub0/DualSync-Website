@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 
+import './SpotlightCard.css';
+
 export type SpotlightShape = 'circle' | 'beam';
 
 export type SpotlightCardProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -76,9 +78,6 @@ const falloff = (color: string, softness: number) => {
   }
   return list.join(', ');
 };
-
-const CARD =
-  'relative isolate overflow-hidden rounded-3xl p-8 [background-color:var(--spotlight-card-surface)] [box-shadow:var(--spotlight-card-shadow)]';
 
 const SpotlightCard = ({
   children,
@@ -301,7 +300,7 @@ const SpotlightCard = ({
   return (
     <div
       ref={rootRef}
-      className={`${CARD}${className ? ` ${className}` : ''}`}
+      className={`spotlight-card${className ? ` ${className}` : ''}`}
       style={
         {
           '--spotlight-card-surface': palette.surface,
@@ -312,27 +311,11 @@ const SpotlightCard = ({
       }
       {...rest}
     >
-      <span
-        ref={lightRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0"
-        aria-hidden="true"
-      />
-      <span
-        ref={grainRef}
-        className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[length:160px_160px] opacity-0 mix-blend-overlay"
-        style={{ backgroundImage: NOISE }}
-        aria-hidden="true"
-      />
+      <span ref={lightRef} className="spotlight-card__light" aria-hidden="true" />
+      <span ref={grainRef} className="spotlight-card__grain" style={{ backgroundImage: NOISE }} aria-hidden="true" />
       {children}
-      <span
-        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px [background:var(--spotlight-card-border)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
-        aria-hidden="true"
-      />
-      <span
-        ref={edgeRef}
-        className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px opacity-0 [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
-        aria-hidden="true"
-      />
+      <span className="spotlight-card__border" aria-hidden="true" />
+      <span ref={edgeRef} className="spotlight-card__edge" aria-hidden="true" />
     </div>
   );
 };

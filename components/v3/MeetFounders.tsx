@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Em } from './Type';
 import { SHOW_FOUNDER_VIDEO } from '../../data/siteFlags';
 import { TEAM } from '../../data/team';
+import { TiltPhoto } from './Showcase2';
 
 /**
  * People strip: founder + brand lead. Zahid is not a cofounder.
@@ -25,12 +26,12 @@ const MeetFounders: React.FC = () => {
 
         <div className="v3-founders-row">
           <article className="v3-founder-card">
-            <div className="sx-founder-img sx-fimg-has v3-founder-avatar" role="img" aria-label={haseeb.name} />
+            <TiltPhoto src="/assets/haseeb-v2-720.webp" alt={haseeb.name} fallback={<div className="sx-founder-img sx-fimg-has v3-founder-avatar" role="img" aria-label={haseeb.name} />} />
             <h3 className="v3-founder-name">{haseeb.name}</h3>
             <p className="v3-founder-role">{haseeb.role}</p>
           </article>
           <article className="v3-founder-card">
-            <div className="sx-founder-img sx-fimg-zah v3-founder-avatar" role="img" aria-label={zahid.name} />
+            <TiltPhoto src="/assets/zahid-720.webp" alt={zahid.name} fallback={<div className="sx-founder-img sx-fimg-zah v3-founder-avatar" role="img" aria-label={zahid.name} />} />
             <h3 className="v3-founder-name">{zahid.name}</h3>
             <p className="v3-founder-role">{zahid.role}</p>
           </article>

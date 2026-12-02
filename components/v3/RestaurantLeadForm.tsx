@@ -8,6 +8,7 @@ import {
   ORDER_VOLUME,
   restaurantsWaHref,
 } from '../../data/restaurants';
+import { Client, MC, MJellyRadio } from '../bits/Micro';
 
 const TileGroup: React.FC<{
   legend: string;
@@ -18,6 +19,8 @@ const TileGroup: React.FC<{
 }> = ({ legend, options, value, onChange, name }) => (
   <fieldset className="v3-rest-tiles">
     <legend>{legend}</legend>
+    <Client
+      fallback={
     <div className="v3-rest-tile-grid" role="radiogroup" aria-label={legend}>
       {options.map((opt) => {
         const id = `${name}-${opt}`;
@@ -36,6 +39,24 @@ const TileGroup: React.FC<{
         );
       })}
     </div>
+      }
+    >
+      <div className="v3-rest-jelly">
+        <MJellyRadio
+          items={options.map((o) => ({ value: o, label: o }))}
+          value={value}
+          onChange={(v) => onChange(v)}
+          ariaLabel={legend}
+          chipColor={MC.white}
+          activeColor={MC.ink}
+          textColor={MC.ink}
+          activeTextColor={MC.paper}
+          size="md"
+          gap={8}
+          radius={999}
+        />
+      </div>
+    </Client>
   </fieldset>
 );
 
@@ -81,10 +102,6 @@ const RestaurantLeadForm: React.FC = () => {
 
   return (
     <div className="v3-rest-form">
-      <p className="v3-prose">
-        Answer a few questions. We&apos;ll open WhatsApp with a message ready to send. Nothing is saved on our server.
-      </p>
-
       {step === 1 && (
         <>
           <TileGroup legend="Business type" name="business" options={BUSINESS_TYPES} value={businessType} onChange={setBusinessType} />

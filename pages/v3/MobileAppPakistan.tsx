@@ -13,6 +13,7 @@ import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
+import { AppDecay } from '../../components/v3/Showcase3';
 
 const NUMBER = '923107951063';
 const WA = `https://wa.me/${NUMBER}?text=${encodeURIComponent('Hi DualSync, I would like to talk about mobile app development.')}`;
@@ -117,6 +118,7 @@ const MobileAppPakistan: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Proof</div>
           <h2 className="sx-h2">In production and <Em>on the store.</Em></h2>
+          <AppDecay />
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-cell-white">
               <div className="v3-cell-t">{CLIENT.salesLabel} field app</div>

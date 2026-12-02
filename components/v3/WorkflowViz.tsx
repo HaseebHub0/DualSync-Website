@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Workflow, WorkflowTone } from '../../data/workflows';
+import { BitsSplit } from '../bits/DualSyncBits';
+import { Client, MC, MRubberSegment, MSquishSwitch, Tip } from '../bits/Micro';
 
 /**
  * Explanatory workflow animation. One record ("packet") travels stage by
@@ -85,6 +87,17 @@ const WorkflowViz: React.FC<Props> = ({ flow, as: H = 'h3', bare = false, classN
     }
   };
 
+  const playBtn = (
+    <button
+      type="button"
+      className="v3-wf-btn v3-wf-play"
+      onClick={() => setPlaying((p) => !p)}
+      aria-pressed={!playing}
+      disabled={reduced}
+    >
+      {playing && !reduced ? 'Pause' : 'Play'}
+    </button>
+  );
   const s = flow.stages[active];
   const style = { '--n': n, '--a': active } as React.CSSProperties;
 
@@ -142,7 +155,7 @@ const WorkflowViz: React.FC<Props> = ({ flow, as: H = 'h3', bare = false, classN
             <span className={`v3-wf-tone v3-wf-tone-${s.tone}`}>{TONE_LABEL[s.tone]}</span>
           </div>
           <div className="v3-wf-detail-body" key={active}>
-            <div className="v3-wf-detail-t">{s.t}</div>
+            <BitsSplit text={s.t} tag="p" className="v3-wf-detail-t" trigger="load" />
             <p className="v3-wf-detail-p">{s.p}</p>
             <div className="v3-wf-chip">
               <span className="v3-wf-chip-dot" />
@@ -154,21 +167,33 @@ const WorkflowViz: React.FC<Props> = ({ flow, as: H = 'h3', bare = false, classN
 
       <div className="v3-wf-foot">
         <div className="v3-wf-ctrl">
-          <button type="button" className="v3-wf-btn" onClick={() => go(active - 1)} aria-label="Previous stage">
-            ←
-          </button>
-          <button
-            type="button"
-            className="v3-wf-btn v3-wf-play"
-            onClick={() => setPlaying((p) => !p)}
-            aria-pressed={!playing}
-            disabled={reduced}
-          >
-            {playing && !reduced ? 'Pause' : 'Play'}
-          </button>
-          <button type="button" className="v3-wf-btn" onClick={() => go(active + 1)} aria-label="Next stage">
-            →
-          </button>
+          <Tip content="Previous stage" shortcut="←">
+            <button type="button" className="v3-wf-btn" onClick={() => go(active - 1)} aria-label="Previous stage">
+              ←
+            </button>
+          </Tip>
+          <Client fallback={playBtn}>
+            <span className="v3-wf-auto">
+              <MSquishSwitch
+                checked={playing && !reduced}
+                onChange={(c) => setPlaying(c)}
+                disabled={reduced}
+                ariaLabel="Auto-play stages"
+                trackColor={MC.track}
+                trackOnColor={MC.ink}
+                thumbColor={MC.white}
+                thumbOnColor={MC.signal}
+                width={44}
+                height={26}
+              />
+              <span className="v3-wf-auto-l" aria-hidden="true">Auto-play</span>
+            </span>
+          </Client>
+          <Tip content="Next stage" shortcut="→">
+            <button type="button" className="v3-wf-btn" onClick={() => go(active + 1)} aria-label="Next stage">
+              →
+            </button>
+          </Tip>
         </div>
         <p className="v3-wf-note">{flow.note}</p>
       </div>
@@ -179,34 +204,41 @@ const WorkflowViz: React.FC<Props> = ({ flow, as: H = 'h3', bare = false, classN
 /** Several workflows behind one set of tabs (used on the home page). */
 export const WorkflowTabs: React.FC<{ flows: Workflow[] }> = ({ flows }) => {
   const [i, setI] = useState(0);
+  const nativeTabs = (
+    <div className="v3-wf-tablist" role="radiogroup" aria-label="Workflows">
+      {flows.map((f, k) => (
+        <button
+          key={f.id}
+          type="button"
+          role="radio"
+          aria-checked={k === i}
+          className="v3-wf-tab"
+          onClick={() => setI(k)}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+  );
   return (
     <div className="v3-wf-tabs">
-      <div className="v3-wf-tablist" role="tablist" aria-label="Workflows">
-        {flows.map((f, k) => (
-          <button
-            key={f.id}
-            type="button"
-            role="tab"
-            id={`wf-tab-${f.id}`}
-            aria-selected={k === i}
-            aria-controls={`wf-panel-${f.id}`}
-            tabIndex={k === i ? 0 : -1}
-            className="v3-wf-tab"
-            onClick={() => setI(k)}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-                e.preventDefault();
-                const next = (k + (e.key === 'ArrowRight' ? 1 : -1) + flows.length) % flows.length;
-                setI(next);
-                document.getElementById(`wf-tab-${flows[next].id}`)?.focus();
-              }
-            }}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" id={`wf-panel-${flows[i].id}`} aria-labelledby={`wf-tab-${flows[i].id}`}>
+      <Client fallback={nativeTabs}>
+        <div className="v3-wf-seg">
+          <MRubberSegment
+            items={flows.map((f) => ({ value: f.id, label: f.label }))}
+            value={flows[i].id}
+            onChange={(_, k) => setI(k)}
+            aria-label="Workflows"
+            trackColor={MC.track}
+            thumbColor={MC.ink}
+            textColor={MC.muted}
+            activeTextColor={MC.paper}
+            size="md"
+            radius={999}
+          />
+        </div>
+      </Client>
+      <div>
         <WorkflowViz key={flows[i].id} flow={flows[i]} />
       </div>
     </div>

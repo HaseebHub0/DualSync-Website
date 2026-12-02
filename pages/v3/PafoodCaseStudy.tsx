@@ -11,6 +11,7 @@ import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { ScreenFolder } from '../../components/v3/Showcase4';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/pafood-case-study"]). */
 const PafoodCaseStudy: React.FC = () => {
@@ -58,6 +59,7 @@ const PafoodCaseStudy: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">What we built</div>
           <h2 className="sx-h2">Three parts, <Em>one core.</Em></h2>
+          <ScreenFolder />
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-r-2 v3-cell-big v3-cell-mist">
               <Illo name="route" />

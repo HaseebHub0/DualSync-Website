@@ -16,6 +16,8 @@ import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 import Week0Offer from '../../components/v3/Week0Offer';
+import PaperShredder from '../../components/v3/PaperShredder';
+import { OrderStory } from '../../components/v3/Story';
 
 /**
  * /order-booker-app: the landing page for field-sales / order booking, and the
@@ -93,8 +95,11 @@ const OrderBooker: React.FC = () => {
         </div>
       </section>
 
+      <PaperShredder />
+
       <BeforeAfterOrders />
 
+      <OrderStory />
       <section className="v3-sec">
         <div className="sx-wrap">
           <YouOwnBox />

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Client, MC, MBranchedMenu } from '../bits/Micro';
 
 export const NAV_LINKS: [string, string][] = [
   ['/services', 'Services'],
@@ -10,6 +11,34 @@ export const NAV_LINKS: [string, string][] = [
   ['/journal', 'Journal'],
 ];
 
+/** Tree for the animated mobile menu (React Bits BranchedMenu). */
+const MENU_TREE = [
+  { label: 'Home', value: '/' },
+  {
+    label: 'Services',
+    children: [
+      { label: 'All services', value: '/services' },
+      { label: 'ERP software', value: '/erp-software-pakistan' },
+      { label: 'AI agents', value: '/ai-automations' },
+      { label: 'AI receptionist', value: '/ai-receptionist-pakistan' },
+      { label: 'WhatsApp API', value: '/whatsapp-business-api-pakistan' },
+      { label: 'n8n automation', value: '/n8n-automation-pakistan' },
+      { label: 'Mobile apps', value: '/mobile-app-development-pakistan' },
+      { label: 'SaaS MVP', value: '/saas-mvp-development' },
+    ],
+  },
+  {
+    label: 'Work',
+    children: [
+      { label: 'Projects', value: '/projects' },
+      { label: 'PaFood case study', value: '/pafood-case-study' },
+    ],
+  },
+  { label: 'Process', value: '/process' },
+  { label: 'Journal', value: '/journal' },
+  { label: 'About', value: '/about' },
+];
+
 /**
  * Hamburger + full-screen panel. Only visible below 991px (see site.css),
  * where the export hides the desktop link rail.
@@ -17,6 +46,7 @@ export const NAV_LINKS: [string, string][] = [
 const MobileMenu: React.FC = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -83,14 +113,36 @@ const MobileMenu: React.FC = () => {
           <span />
           <span />
         </button>
-        <NavLink to="/" end className="v3-menu-link">
-          Home
-        </NavLink>
-        {NAV_LINKS.map(([to, label]) => (
-          <NavLink key={to} to={to} className="v3-menu-link">
-            {label}
-          </NavLink>
-        ))}
+        <Client
+          fallback={
+            <>
+              <NavLink to="/" end className="v3-menu-link">
+                Home
+              </NavLink>
+              {NAV_LINKS.map(([to, label]) => (
+                <NavLink key={to} to={to} className="v3-menu-link">
+                  {label}
+                </NavLink>
+              ))}
+            </>
+          }
+        >
+          {open && (
+            <MBranchedMenu
+              items={MENU_TREE}
+              defaultActive={location.pathname}
+              onSelect={(to) => navigate(to)}
+              color={MC.paper}
+              accentColor={MC.signal}
+              lineColor="rgba(246,248,247,0.28)"
+              width={300}
+              fontSize={26}
+              rowHeight={48}
+              indent={34}
+              className="v3-menu-tree"
+            />
+          )}
+        </Client>
         <Link to="/contact" className="v3-menu-cta">
           Start a project
         </Link>

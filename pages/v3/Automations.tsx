@@ -15,6 +15,7 @@ import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
+import { ToolIcons } from '../../components/v3/Showcase3';
 
 /**
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
@@ -177,6 +178,7 @@ const Automations: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Tech stack and models</div>
           <h2 className="sx-h2">What we use to build <Hl>agents you can audit.</Hl></h2>
+          <ToolIcons />
           <div className="v3-bento">
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">Claude and other LLMs</div><p className="v3-cell-p">Drafting and classification with models you can swap; prompts and tools stay in your workflows.</p></div>
             <div className="v3-cell v3-c-4 v3-cell-white"><div className="v3-cell-t">n8n</div><p className="v3-cell-p">Self-hosted orchestration on AWS or Hetzner. <Link to="/n8n-automation-pakistan" className="v3-inline-link">n8n agency page</Link>.</p></div>
