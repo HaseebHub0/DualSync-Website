@@ -55,8 +55,9 @@ export function useV3Motion(rootRef: RefObject<HTMLElement>) {
         // painted from the first frame (prerendered), so it counts for LCP and
         // never blinks out when the app takes over.
         tl.from(hero.querySelector('.ds-badge'), { y: 12, opacity: 0.4 }, 0.05);
-        if (split) tl.from(split.words, { y: 16, filter: 'blur(10px)', opacity: 0.35, stagger: 0.045, duration: 0.9, clearProps: 'filter' }, 0.1);
-        tl.from(hero.querySelectorAll('.ds-hero-sub, .ds-hero-ctas'), { y: 12, filter: 'blur(6px)', opacity: 0.4, stagger: 0.1, clearProps: 'filter' }, 0.35);
+        // No filter:blur — mid-animation screenshots and slow mobiles looked broken.
+        if (split) tl.from(split.words, { y: 18, opacity: 0, stagger: 0.04, duration: 0.85, clearProps: 'opacity,transform' }, 0.1);
+        tl.from(hero.querySelectorAll('.ds-hero-sub, .ds-hero-ctas'), { y: 14, opacity: 0, stagger: 0.08, duration: 0.8, clearProps: 'opacity,transform' }, 0.32);
 
         // Cards rise one by one. `translate` composes with the CSS `transform`
         // that builds the 3D arc, so the arc geometry and :hover lift survive.
@@ -115,8 +116,8 @@ export function useV3Motion(rootRef: RefObject<HTMLElement>) {
         const title = ph.querySelector('.sx-ph-title');
         const split = title ? new SplitText(title, { type: 'words', wordsClass: 'v3-w' }) : null;
         tl.from(ph.querySelectorAll('.sx-ph-label'), { opacity: 0.4, y: 8 }, 0.05);
-        if (split) tl.from(split.words, { y: 16, filter: 'blur(10px)', opacity: 0.35, stagger: 0.045, duration: 0.9, clearProps: 'filter' }, 0.1);
-        tl.from(ph.querySelectorAll('.sx-ph-lead, .sx-promise'), { y: 12, filter: 'blur(6px)', opacity: 0.4, clearProps: 'filter' }, 0.35);
+        if (split) tl.from(split.words, { y: 16, opacity: 0, stagger: 0.04, duration: 0.85, clearProps: 'opacity,transform' }, 0.1);
+        tl.from(ph.querySelectorAll('.sx-ph-lead, .sx-promise'), { y: 12, opacity: 0, duration: 0.75, clearProps: 'opacity,transform' }, 0.32);
 
         const ringA = ph.querySelector('.sx-ph-ring-a');
         const ringB = ph.querySelector('.sx-ph-ring-b');
@@ -144,12 +145,11 @@ export function useV3Motion(rootRef: RefObject<HTMLElement>) {
         const split = new SplitText(el, { type: 'words', aria: /^H\d$/.test(el.tagName) ? 'auto' : 'none' });
         gsap.fromTo(
           split.words,
-          // Words come into focus as you scroll. Blur, not opacity: colour
-          // contrast stays at full strength in every frame (WCAG AA).
-          { filter: 'blur(6px)' },
+          { opacity: 0.25, y: 10 },
           {
-            filter: 'blur(0px)',
-            stagger: 0.08,
+            opacity: 1,
+            y: 0,
+            stagger: 0.06,
             ease: 'none',
             scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: 0.5 },
           },

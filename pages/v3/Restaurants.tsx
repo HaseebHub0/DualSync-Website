@@ -22,7 +22,8 @@ import {
   WA_DISPLAY,
   restaurantsWaHref,
 } from '../../data/restaurants';
-import { BitsAurora, BitsMagnet, BitsSpark, BitsStarCta } from '../../components/bits/DualSyncBits';
+import { BitsAurora, BitsBlurLine, BitsRise, BitsSpecularLink } from '../../components/bits/DualSyncBits';
+
 
 const ECO = [
   {
@@ -74,26 +75,22 @@ const Restaurants: React.FC = () => {
             <h1 className="sx-ph-title v3-rest-hero-title">
               Own your brand. <span className="sx-green">Own your orders.</span>
             </h1>
-            <p className="sx-ph-lead">
-              Brand identity, 3D food visuals, your own ordering website, app and POS, and the social team that brings
-              customers back. One team in Rawalpindi, working across Pakistan.
-            </p>
-            <BitsSpark className="v3-bits-spark-inline">
-              <div className="v3-offer-cta">
-                <BitsMagnet>
-                  <BitsStarCta
-                    href="#lead"
-                    className="sx-btn-ink v3-bits-star-cta"
-                    onClick={() => track('cta_click', 'Restaurants: commission check hero')}
-                  >
-                    Get a free commission check<span className="sx-btn-dot-g" />
-                  </BitsStarCta>
-                </BitsMagnet>
-                <a href="#proof" className="v3-inline-link v3-rest-hero-sec">
-                  See the demo store <span className="v3-demo-tag">Demo</span>
-                </a>
-              </div>
-            </BitsSpark>
+            <BitsBlurLine
+              className="sx-ph-lead v3-bits-blur-line"
+              text="Brand identity, 3D food visuals, your own ordering website, app and POS, and the social team that brings customers back. One team in Rawalpindi, working across Pakistan."
+            />
+            <div className="v3-offer-cta">
+              <BitsSpecularLink
+                href="#lead"
+                size="lg"
+                onClick={() => track('cta_click', 'Restaurants: commission check hero')}
+              >
+                Get a free commission check
+              </BitsSpecularLink>
+              <a href="#proof" className="v3-inline-link v3-rest-hero-sec">
+                See the demo store <span className="v3-demo-tag">Demo</span>
+              </a>
+            </div>
             <ul className="v3-promise-pills" aria-label="Our promises">
               <li>Fixed quote in week 1</li>
               <li>Working build every Friday</li>
@@ -166,36 +163,38 @@ const Restaurants: React.FC = () => {
             </ul>
           </div>
 
-          <div className="v3-rest-compare" role="group" aria-label="Commission comparison for a PKR 1,000 order">
-            <article className="v3-rest-compare-col v3-rest-compare-agg">
-              <div className="v3-rest-compare-k">Aggregator order</div>
-              <div className="v3-rest-compare-sub">Reported 25%</div>
-              <dl>
-                <div>
-                  <dt>Commission to the platform</dt>
-                  <dd>PKR 250</dd>
-                </div>
-                <div>
-                  <dt>Left for the restaurant</dt>
-                  <dd>PKR 750</dd>
-                </div>
-              </dl>
-            </article>
-            <article className="v3-rest-compare-col v3-rest-compare-own">
-              <div className="v3-rest-compare-k">Direct on your site</div>
-              <div className="v3-rest-compare-sub">No DualSync commission</div>
-              <dl>
-                <div>
-                  <dt>Commission to the platform</dt>
-                  <dd>PKR 0 from DualSync</dd>
-                </div>
-                <div>
-                  <dt>Left for the restaurant</dt>
-                  <dd>PKR 1,000, minus any payment-provider fee</dd>
-                </div>
-              </dl>
-            </article>
-          </div>
+          <BitsRise className="v3-rest-compare-rise">
+            <div className="v3-rest-compare" role="group" aria-label="Commission comparison for a PKR 1,000 order">
+              <article className="v3-rest-compare-col v3-rest-compare-agg v3-tile-lift">
+                <div className="v3-rest-compare-k">Aggregator order</div>
+                <div className="v3-rest-compare-sub">Reported 25%</div>
+                <dl>
+                  <div>
+                    <dt>Commission to the platform</dt>
+                    <dd>PKR 250</dd>
+                  </div>
+                  <div>
+                    <dt>Left for the restaurant</dt>
+                    <dd>PKR 750</dd>
+                  </div>
+                </dl>
+              </article>
+              <article className="v3-rest-compare-col v3-rest-compare-own v3-tile-lift">
+                <div className="v3-rest-compare-k">Direct on your site</div>
+                <div className="v3-rest-compare-sub">No DualSync commission</div>
+                <dl>
+                  <div>
+                    <dt>Commission to the platform</dt>
+                    <dd>PKR 0 from DualSync</dd>
+                  </div>
+                  <div>
+                    <dt>Left for the restaurant</dt>
+                    <dd>PKR 1,000, minus any payment-provider fee</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </BitsRise>
           <p className="v3-rest-compare-cap">
             Illustration only, using the 25% average reported to Dawn in 2025. Your rate is set in your own aggregator
             agreement. Payment providers charge their own fees on card or wallet payments. DualSync does not take a
@@ -346,7 +345,7 @@ const Restaurants: React.FC = () => {
             record.
           </p>
           <div className="v3-bento">
-            <div className="v3-cell v3-c-6 v3-cell-white">
+            <div className="v3-cell v3-c-6 v3-cell-white v3-tile-lift">
               <div className="v3-cell-t">Engineering proof</div>
               <p className="v3-cell-p">
                 PaFood: a 7-module FMCG sales system with offline booking and sync. {CLIENT.erp} for {CLIENT.legal}.{' '}
@@ -355,7 +354,7 @@ const Restaurants: React.FC = () => {
                 </Link>
               </p>
             </div>
-            <div className="v3-cell v3-c-6 v3-cell-mist">
+            <div className="v3-cell v3-c-6 v3-cell-mist v3-tile-lift">
               <div className="v3-cell-t">
                 Demo store <span className="v3-demo-tag">Demo</span>
               </div>
@@ -364,7 +363,7 @@ const Restaurants: React.FC = () => {
                 store is in progress, and will be marked Demo on every screen.
               </p>
             </div>
-            <div className="v3-cell v3-c-6 v3-cell-sky">
+            <div className="v3-cell v3-c-6 v3-cell-sky v3-tile-lift">
               <div className="v3-cell-t">Craft portfolio</div>
               <p className="v3-cell-p">
                 {SHOW_CRAFT_PORTFOLIO ? (
@@ -394,7 +393,7 @@ const Restaurants: React.FC = () => {
                 )}
               </p>
             </div>
-            <div className="v3-cell v3-c-6 v3-cell-white">
+            <div className="v3-cell v3-c-6 v3-cell-white v3-tile-lift">
               <div className="v3-cell-t">Pilot offer</div>
               <p className="v3-cell-p">
                 We are taking a small number of first restaurant, café or bakery projects at a reduced build price, in
