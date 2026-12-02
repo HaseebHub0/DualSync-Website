@@ -1533,6 +1533,48 @@ main:focus { outline: none; }
   }
 }
 
+/* React Bits overlays — DualSync sky / mint only */
+.v3-bits-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.7;
+  mix-blend-mode: soft-light;
+}
+.v3-bits-aurora-rest {
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+.v3-bits-aurora-canvas,
+.v3-bits-aurora canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.v3-bits-spark-inline {
+  height: auto !important;
+  width: auto !important;
+  max-width: 100%;
+  display: block;
+}
+.v3-bits-star-cta {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.v3-e2e-li { min-width: 0; }
+.v3-e2e-glare { height: 100%; }
+.v3-e2e-glare > .v3-e2e-step,
+.v3-e2e-glare a.v3-e2e-step {
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-bits-aurora { display: none; }
+}
+
 /* Home end-to-end stack */
 .v3-e2e-sec { background: #f4f7f2; }
 .v3-e2e-lead {

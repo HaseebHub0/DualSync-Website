@@ -14,6 +14,13 @@ import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import {
+  BitsAurora,
+  BitsGlare,
+  BitsMagnet,
+  BitsSpark,
+  BitsStarCta,
+} from '../../components/bits/DualSyncBits';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/"]). */
 const Home: React.FC = () => {
@@ -24,6 +31,7 @@ const Home: React.FC = () => {
   return (
     <div ref={root} className="ds-page">
       <section className="ds-hero">
+        <BitsAurora className="v3-bits-aurora" />
         <div className="ds-cloud ds-cloud-a" />
         <div className="ds-cloud ds-cloud-b" />
         <div className="ds-cloud ds-cloud-c" />
@@ -39,17 +47,31 @@ const Home: React.FC = () => {
             <Link to="/process" className="ds-nav-link">Process</Link>
             <Link to="/journal" className="ds-nav-link">Journal</Link>
           </nav>
-          <Link to="/contact" className="ds-btn-green ds-btn-sm">Start a project</Link>
+          <BitsMagnet>
+            <Link to="/contact" className="ds-btn-green ds-btn-sm">
+              Start a project
+            </Link>
+          </BitsMagnet>
           <MobileMenu />
         </header>
         <div className="ds-hero-inner">
           <div className="ds-badge"><div className="ds-dot" />Founder-led · Zero handoffs</div>
           <h1 className="ds-hero-title">Custom ERP, AI agents and SaaS from <span className="ds-hero-soft">Rawalpindi, Pakistan.</span></h1>
           <p className="ds-hero-sub">DualSync is a founder-led studio that builds systems businesses actually run on — locally and worldwide. You talk to the people writing the code.</p>
-          <div className="ds-hero-ctas">
-            <Link to="/projects" className="ds-btn-glass">See the work</Link>
-            <a href="#week-0" className="ds-btn-green">Free Week 0 call</a>
-          </div>
+          <BitsSpark className="v3-bits-spark-inline">
+            <div className="ds-hero-ctas">
+              <BitsMagnet>
+                <Link to="/projects" className="ds-btn-glass">
+                  See the work
+                </Link>
+              </BitsMagnet>
+              <BitsMagnet>
+                <BitsStarCta href="#week-0" className="ds-btn-green v3-bits-star-cta">
+                  Free Week 0 call
+                </BitsStarCta>
+              </BitsMagnet>
+            </div>
+          </BitsSpark>
           <ul className="v3-promise-pills" aria-label="Our promises">
             <li>Fixed quote in week 1</li>
             <li>Working build every Friday</li>
@@ -203,48 +225,31 @@ const Home: React.FC = () => {
             Branding through social, with the software in the middle — so you are not stitching five vendors together.
           </p>
           <ol className="v3-e2e-track">
-            <li>
-              <Link to="/services#brand" className="v3-e2e-step">
-                <span className="v3-e2e-n">01</span>
-                <span className="v3-e2e-name">Brand</span>
-                <span className="v3-e2e-p">Identity, packaging, print</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/services#web-mobile" className="v3-e2e-step">
-                <span className="v3-e2e-n">02</span>
-                <span className="v3-e2e-name">Website</span>
-                <span className="v3-e2e-p">Ordering sites and storefronts</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/mobile-app-development-pakistan" className="v3-e2e-step">
-                <span className="v3-e2e-n">03</span>
-                <span className="v3-e2e-name">App</span>
-                <span className="v3-e2e-p">Offline-first field and customer apps</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/erp-software-pakistan" className="v3-e2e-step">
-                <span className="v3-e2e-n">04</span>
-                <span className="v3-e2e-name">POS / ERP</span>
-                <span className="v3-e2e-p">Stock, sales, production, finance</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/restaurants" className="v3-e2e-step">
-                <span className="v3-e2e-n">05</span>
-                <span className="v3-e2e-name">Social</span>
-                <span className="v3-e2e-p">Content, ads, repeat-order pushes</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/ai-automations" className="v3-e2e-step">
-                <span className="v3-e2e-n">06</span>
-                <span className="v3-e2e-name">AI agents</span>
-                <span className="v3-e2e-p">Voice, WhatsApp, back-office</span>
-              </Link>
-            </li>
+            {(
+              [
+                { to: '/services#brand', n: '01', name: 'Brand', p: 'Identity, packaging, print' },
+                { to: '/services#web-mobile', n: '02', name: 'Website', p: 'Ordering sites and storefronts' },
+                {
+                  to: '/mobile-app-development-pakistan',
+                  n: '03',
+                  name: 'App',
+                  p: 'Offline-first field and customer apps',
+                },
+                { to: '/erp-software-pakistan', n: '04', name: 'POS / ERP', p: 'Stock, sales, production, finance' },
+                { to: '/restaurants', n: '05', name: 'Social', p: 'Content, ads, repeat-order pushes' },
+                { to: '/ai-automations', n: '06', name: 'AI agents', p: 'Voice, WhatsApp, back-office' },
+              ] as const
+            ).map((step) => (
+              <li key={step.n} className="v3-e2e-li">
+                <BitsGlare className="v3-e2e-glare" radius="20px">
+                  <Link to={step.to} className="v3-e2e-step">
+                    <span className="v3-e2e-n">{step.n}</span>
+                    <span className="v3-e2e-name">{step.name}</span>
+                    <span className="v3-e2e-p">{step.p}</span>
+                  </Link>
+                </BitsGlare>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
@@ -257,9 +262,11 @@ const Home: React.FC = () => {
               <Note tilt="r">Systems + brand</Note>
             </h2>
           </div>
-          <Link to="/services" className="ds-btn-green">
-            All services
-          </Link>
+          <BitsMagnet>
+            <Link to="/services" className="ds-btn-green">
+              All services
+            </Link>
+          </BitsMagnet>
         </div>
         <div className="ds-svc-list">
           <Link to="/services#brand" className="ds-svc">

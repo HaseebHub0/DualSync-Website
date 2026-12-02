@@ -22,6 +22,7 @@ import {
   WA_DISPLAY,
   restaurantsWaHref,
 } from '../../data/restaurants';
+import { BitsAurora, BitsMagnet, BitsSpark, BitsStarCta } from '../../components/bits/DualSyncBits';
 
 const ECO = [
   {
@@ -63,6 +64,7 @@ const Restaurants: React.FC = () => {
   return (
     <div ref={root} className="sx-page v3-rest-page">
       <section className="sx-ph v3-rest-hero">
+        <BitsAurora className="v3-bits-aurora v3-bits-aurora-rest" />
         <Nav />
         <div className="sx-ph-ring sx-ph-ring-a" />
         <div className="sx-ph-ring sx-ph-ring-b" />
@@ -76,18 +78,22 @@ const Restaurants: React.FC = () => {
               Brand identity, 3D food visuals, your own ordering website, app and POS, and the social team that brings
               customers back. One team in Rawalpindi, working across Pakistan.
             </p>
-            <div className="v3-offer-cta">
-              <a
-                href="#lead"
-                className="sx-btn-ink"
-                onClick={() => track('cta_click', 'Restaurants: commission check hero')}
-              >
-                Get a free commission check<span className="sx-btn-dot-g" />
-              </a>
-              <a href="#proof" className="v3-inline-link v3-rest-hero-sec">
-                See the demo store <span className="v3-demo-tag">Demo</span>
-              </a>
-            </div>
+            <BitsSpark className="v3-bits-spark-inline">
+              <div className="v3-offer-cta">
+                <BitsMagnet>
+                  <BitsStarCta
+                    href="#lead"
+                    className="sx-btn-ink v3-bits-star-cta"
+                    onClick={() => track('cta_click', 'Restaurants: commission check hero')}
+                  >
+                    Get a free commission check<span className="sx-btn-dot-g" />
+                  </BitsStarCta>
+                </BitsMagnet>
+                <a href="#proof" className="v3-inline-link v3-rest-hero-sec">
+                  See the demo store <span className="v3-demo-tag">Demo</span>
+                </a>
+              </div>
+            </BitsSpark>
             <ul className="v3-promise-pills" aria-label="Our promises">
               <li>Fixed quote in week 1</li>
               <li>Working build every Friday</li>
