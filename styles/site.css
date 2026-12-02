@@ -78,7 +78,7 @@ figure { margin: 0 0 10px; }
 .ds-c7 { transform-style: preserve-3d; transform: rotateY(-34deg) translateZ(-90px) translateY(26px); }
 .ds-card-dark { color: rgb(255, 255, 255); background-color: rgb(14, 21, 17); }
 .ds-card-green { background-color: rgb(227, 248, 235); }
-.ds-card-photo-a { background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/haseeb-720.webp"); background-position: 50% 20%; background-size: cover; }
+.ds-card-photo-a { background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/haseeb-v2-720.webp"); background-position: 50% 12%; background-size: cover; }
 .ds-card-photo-b { background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/siddique-720.webp"); background-position: 50% 20%; background-size: cover; }
 .ds-card-photo-zah {
   background-image: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)), url("/assets/zahid-720.webp");
@@ -336,7 +336,7 @@ figure { margin: 0 0 10px; }
 .sx-founder-low { margin-top: 120px; }
 .sx-founder-img { filter: grayscale() contrast(1.05); background-position: 50% 20%; background-size: cover; border-radius: 32px; width: 100%; height: 620px; transition: filter 0.6s; }
 .sx-founder-img:hover { filter: grayscale(0); }
-.sx-fimg-has { background-image: url("/assets/haseeb-720.webp"); background-position: 50% 18%; }
+.sx-fimg-has { background-image: url("/assets/haseeb-v2-720.webp"); background-position: 50% 12%; }
 .sx-fimg-sid { background-image: url("/assets/siddique-720.webp"); }
 .sx-fimg-zah { background-image: url("/assets/zahid-720.webp"); background-position: 50% 18%; }
 .sx-founder-name { letter-spacing: -0.045em; margin-top: 24px; font-size: 40px; font-weight: 500; }
@@ -350,7 +350,7 @@ figure { margin: 0 0 10px; }
 .sx-cimg-saj { background-image: url("/assets/sajid-400.webp"); background-position: 50% 18%; }
 .sx-cimg-zah { background-image: url("/assets/zahid-400.webp"); background-position: 50% 18%; }
 .sx-cimg-sid { background-image: url("/assets/siddique-720.webp"); background-position: 50% 20%; }
-.sx-cimg-has { background-image: url("/assets/haseeb-720.webp"); background-position: 50% 18%; }
+.sx-cimg-has { background-image: url("/assets/haseeb-v2-720.webp"); background-position: 50% 12%; }
 .sx-crew-name { letter-spacing: -0.03em; font-size: 24px; font-weight: 500; }
 .sx-crew-role { color: rgb(77, 92, 83); margin-top: 4px; font-size: 15px; }
 .sx-crew-bio { color: rgb(77, 92, 83); margin: 8px 0 0; font-size: 14px; line-height: 1.4; max-width: 28ch; }

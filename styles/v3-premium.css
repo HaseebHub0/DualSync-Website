@@ -1264,7 +1264,7 @@ main:focus { outline: none; }
   box-shadow: 0 0 0 2px var(--v3-paper);
 }
 .v3-faces-img + .v3-faces-img { margin-left: -12px; }
-.v3-faces-h { background-image: url("/assets/haseeb-720.webp"); }
+.v3-faces-h { background-image: url("/assets/haseeb-v2-720.webp"); background-position: 50% 12%; }
 .v3-faces-s { background-image: url("/assets/siddique-720.webp"); }
 .v3-faces-names {
   margin: 0;

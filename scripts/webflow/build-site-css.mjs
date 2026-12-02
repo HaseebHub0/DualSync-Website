@@ -7,7 +7,7 @@ const exp = JSON.parse(fs.readFileSync(path.join(root, 'dualsync-export.json'), 
 
 const IMG = {
   'dualsync-logo.png': '/logo-mark.webp',
-  'haseeb.jpeg': '/assets/haseeb-720.webp',
+  'haseeb.jpeg': '/assets/haseeb-v2-720.webp',
   'siddique.jpeg': '/assets/siddique-720.webp',
   'founders-together.jpeg': '/assets/founders-1100.webp',
   'kiran.jpeg': '/assets/kiran-400.webp',

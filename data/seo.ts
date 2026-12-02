@@ -387,7 +387,7 @@ const STATIC: Seo[] = [
           '@id': ORG_ID,
           '@type': 'Organization',
           employee: [
-            person('Muhammad Haseeb', 'Founder', '/assets/haseeb-720.webp'),
+            person('Muhammad Haseeb', 'Founder', '/assets/haseeb-v2-720.webp'),
             person('Zahid Rahim', 'Senior graphic and brand designer', '/assets/zahid-720.webp'),
             person('Muhammad Siddique', 'Backend Developer', '/assets/siddique-720.webp'),
             person('Sajid Rahim', '3D artist and animator', '/assets/sajid-400.webp'),
