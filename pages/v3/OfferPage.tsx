@@ -17,6 +17,7 @@ import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 import UsageCostCalc from '../../components/v3/UsageCostCalc';
 import Week0Offer from '../../components/v3/Week0Offer';
+import { VoiceFilm } from '../../components/v3/Story';
 
 /**
  * Landing page for one productised offer. Content and prices come from
@@ -48,6 +49,7 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
         </div>
       </section>
 
+      {path === '/ai-voice-agent' && <VoiceFilm />}
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">What it does</div>

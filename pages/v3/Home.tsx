@@ -16,11 +16,12 @@ import { BUSINESS_FLOWS } from '../../data/workflows';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
-import { BitsAurora, BitsCountUp, BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
+import { BitsCountUp, BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
 import { ServicesMenu, WorkGallery, type ServiceRow } from '../../components/v3/Showcase';
 import { ToolIcons } from '../../components/v3/Showcase3';
 import { HeroCarousel, Glow } from '../../components/v3/Showcase2';
-import { LogoStory, OrderStory } from '../../components/v3/Story';
+import { LogoStory, OrderStory, FlowFilm } from '../../components/v3/Story';
+import { GlassBand } from '../../components/v3/Showcase5';
 
 const SERVICE_ROWS: ServiceRow[] = [
   { to: '/erp-software-pakistan', name: 'ERP & enterprise', desc: 'Inventory, production, sales and finance in one system your whole team actually uses.', image: '/assets/work/erp-dashboard.webp' },
@@ -41,7 +42,6 @@ const Home: React.FC = () => {
   return (
     <div ref={root} className="ds-page">
       <section className="ds-hero">
-        <BitsAurora className="v3-bits-aurora" />
         <div className="ds-cloud ds-cloud-a" />
         <div className="ds-cloud ds-cloud-b" />
         <div className="ds-cloud ds-cloud-c" />
@@ -63,7 +63,7 @@ const Home: React.FC = () => {
           <MobileMenu />
         </header>
         <div className="ds-hero-inner">
-          <div className="ds-badge"><div className="ds-dot" />Founder-led · Zero handoffs</div>
+          <div className="v3-kicker">Founder-led. Zero handoffs.</div>
           <h1 className="ds-hero-title">
             Custom ERP, AI agents and SaaS from{' '}
             <span className="v3-hero-soft">Rawalpindi, Pakistan.</span>
@@ -206,6 +206,7 @@ const Home: React.FC = () => {
           />
         </div>
       </section>
+      <FlowFilm />
       <section className="v3-sec v3-sec-paper" aria-labelledby="home-flows-h">
         <div className="sx-wrap">
           <div className="sx-label">How it works</div>
@@ -219,6 +220,7 @@ const Home: React.FC = () => {
           <WorkflowTabs flows={BUSINESS_FLOWS} />
         </div>
       </section>
+      <GlassBand />
       <section className="ds-sec" aria-labelledby="home-doors-h">
         <div className="ds-sec-head">
           <div>

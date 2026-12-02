@@ -11,6 +11,7 @@ import { useV3Motion } from '../../hooks/useV3Motion';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 import { ErpMorph } from '../../components/v3/Showcase3';
+import { OrderStory } from '../../components/v3/Story';
 
 /**
  * /erp-software-pakistan — the page that answers "who builds custom ERP and
@@ -42,6 +43,7 @@ const ErpPakistan: React.FC = () => {
         </div>
       </section>
 
+      <OrderStory />
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">Who this is for</div>

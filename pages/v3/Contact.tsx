@@ -8,6 +8,7 @@ import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 import { Client, MC, MFuseButton, MGlideSelect, MStatusMark, MSwipeToast } from '../../components/bits/Micro';
+import { FounderId } from '../../components/v3/Showcase5';
 
 const SERVICES = ['AI agents', 'Voice AI', 'Custom SaaS', 'ERP / CRM', 'Web or mobile', 'Something else'];
 
@@ -201,6 +202,7 @@ const Contact: React.FC = () => {
           <Week0Offer />
         </div>
       </section>
+      <FounderId />
       <Footer />
     </div>
   );
