@@ -8,7 +8,7 @@ const Threads = lazy(() => import('../Threads'));
 type Slot = { el: HTMLElement; kind: 'grid' | 'threads' };
 
 const HERO = '.sx-ph';
-const CTA = '.sx-cta-sec, .ds-cta';
+const CTA = '.sx-cta-sec, .ds-cta, .ds-hero';
 
 /**
  * Client-only React Bits backgrounds. After each route renders, a layer is

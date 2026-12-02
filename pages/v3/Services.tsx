@@ -13,6 +13,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
 import Week0Offer from '../../components/v3/Week0Offer';
 import { TEAM } from '../../data/team';
 import { ScreenCarousel } from '../../components/v3/Showcase';
+import { GlassBand } from '../../components/v3/Showcase5';
 
 const Services: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
@@ -288,6 +289,7 @@ const Services: React.FC = () => {
         </div>
       </section>
 
+      <GlassBand />
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />

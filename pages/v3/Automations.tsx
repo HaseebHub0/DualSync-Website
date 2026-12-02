@@ -16,6 +16,8 @@ import { track } from '../../lib/analytics';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
 import { ToolIcons } from '../../components/v3/Showcase3';
+import { RulesBento } from '../../components/v3/Showcase5';
+import { FlowFilm, ChatStory } from '../../components/v3/Story';
 
 /**
  * /ai-automations: AI agents and n8n workflows. The three flows shown are
@@ -174,6 +176,8 @@ const Automations: React.FC = () => {
         </div>
       </section>
 
+      <FlowFilm />
+      <ChatStory />
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">Tech stack and models</div>
@@ -193,6 +197,7 @@ const Automations: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">How we build them</div>
           <h2 className="sx-h2">Four rules for <Em>automation you can trust.</Em></h2>
+          <RulesBento fallback={(
           <div className="v3-bento">
             <div className="v3-cell v3-c-6 v3-cell-white">
               <span className="v3-cell-ic"><Icon name="person" /></span>
@@ -218,6 +223,7 @@ const Automations: React.FC = () => {
               <p className="v3-cell-p">We start with the single job that wastes the most hours, prove it works, then automate the next.</p>
             </div>
           </div>
+          )} />
         </div>
       </section>
 

@@ -464,14 +464,6 @@ p a, li a, .sx-ph-lead a, .ds-hero-sub a { display: inline; }
 
 /* ---- Shimmer on buttons ---- */
 .ds-btn-green, .sx-btn-ink, .v3-door-go, .v3-post-go { position: relative; overflow: hidden; isolation: isolate; }
-.ds-btn-green::after, .sx-btn-ink::after, .v3-post-go::after,
-a[class*="v3-shim"]::before, a[class*="specular"]::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(110deg, transparent 35%, rgba(159,232,189,.55) 50%, transparent 65%);
-  background-size: 250% 100%; background-position: 150% 0; background-repeat: no-repeat;
-  animation: v3-shimmer 3.6s ease-in-out infinite;
-}
-@keyframes v3-shimmer { 0% { background-position: 150% 0; } 55%, 100% { background-position: -80% 0; } }
 
 /* ---- Shining text ---- */
 .v3-hero-soft, .ds-badge, .sx-label, .ds-eyebrow, .sx-ph-label {
@@ -490,7 +482,7 @@ a[class*="v3-shim"]::before, a[class*="specular"]::before {
 .ds-badge { background-image: none; }
 @keyframes v3-shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .ds-btn-green::after, .sx-btn-ink::after, .v3-post-go::after, a[class*="v3-shim"]::before, a[class*="specular"]::before,
+  .ds-btn-green::after, .sx-btn-ink::after, .v3-post-go::after, a.v3-shim .v3-shim-face::before, a[class*="specular"]::before,
   .v3-hero-soft, .sx-label, .ds-eyebrow, .sx-ph-label { animation: none; }
 }
 
@@ -516,3 +508,67 @@ a[class*="v3-shim"]::before, a[class*="specular"]::before {
   background-image: linear-gradient(110deg, #a9b5ad 40%, #38e07b 50%, #a9b5ad 60%);
 }
 section:has(.v3-glass-tools) .v3-bento .v3-cell { min-height: 0; justify-content: flex-start; align-self: stretch; padding-top: 24px; }
+
+/* ---- Hero: plain type instead of pills ---- */
+.v3-kicker { font-size: 15px; letter-spacing: -.01em; color: rgba(246,248,247,.62); }
+.ds-hero-title { margin-top: 20px; }
+.ds-hero .v3-promise-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; max-width: 720px; margin: 40px auto 0; padding: 18px 0 0; list-style: none; border-top: 1px solid rgba(246,248,247,.16); }
+.ds-hero .v3-promise-pills li { flex: 1 1 200px; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; padding: 0 16px; font-size: 14px; font-weight: 400; color: rgba(246,248,247,.78); }
+.ds-hero .v3-promise-pills li::before, .ds-hero .v3-promise-pills li::after { display: none; }
+.ds-hero .v3-promise-pills li + li { border-left: 1px solid rgba(246,248,247,.16); }
+@media (max-width: 600px) { .ds-hero .v3-promise-pills li { flex-basis: 100%; padding: 6px 0; } .ds-hero .v3-promise-pills li + li { border-left: 0; } }
+.ds-hero > .v3-fx { opacity: .6; }
+
+/* ---- Magic bento, ID card, lanyard, glass ---- */
+.v3-magic { margin-top: 40px; }
+.v3-magic-body h3 { margin: 0 0 8px; font-size: 20px; font-weight: 500; }
+.v3-magic-body p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; opacity: .78; }
+.v3-magic-body a { color: #38e07b; text-decoration: underline; }
+.v3-idcard { display: flex; justify-content: center; padding: 0 0 72px; }
+.v3-lanyard { height: 640px; background: #f6f8f7; }
+.v3-glassband { height: 420px; background: #122017; }
+/* Split headline words are their own boxes, so each one carries the shine. */
+.v3-hero-soft:has(.v3-w) { background: none; animation: none; }
+.v3-hero-soft .v3-w { background: linear-gradient(110deg, rgba(246,248,247,.55) 40%, #c9ffe0 50%, rgba(246,248,247,.55) 60%) 150% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: v3-shine 5s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .v3-hero-soft .v3-w { animation: none; } }
+.v3-shim .v3-shim-face { position: relative; overflow: hidden; border-radius: inherit; }
+.v3-shim { border-radius: 999px; }
+@media (max-width: 767px) { .ds-hero-ctas .v3-shim { padding: 0; } .ds-hero-ctas .v3-shim-face { width: 100%; margin: 0; } }
+.v3-magic .magic-bento { --mb-surface: #122017; }
+.v3-magic-body { margin-top: auto; }
+.v3-magic-body h3 { font-size: 17px; }
+
+/* ---- Films ---- */
+.v3-film { background: #02110a; display: flex; justify-content: center; }
+.v3-film video { display: block; width: min(100%, 1280px); height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.v3-chat-fig { margin: 32px 0 0; }
+.v3-chat-fig .v3-seq-frame { border-radius: 8px; overflow: hidden; }
+@media (min-width: 861px) { .v3-order-story .v3-story-row { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- Shimmer buttons: a light orbiting the edge and a sweep across the face ---- */
+@property --sh-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.sx-btn-ink, .ds-btn-green, .sx-submit, .v3-post-go, .v3-menu-cta, .v3-sticky-btn, .v3-voice-btn:not(.v3-voice-ghost):not(.v3-voice-end), .v3-shim .v3-shim-face { --sh-bg: #08140d; --sh-glint: rgba(255,255,255,.3); --sh-edge: rgba(56,224,123,.32); }
+.sx-ph .sx-btn-ink, .sx-cta-sec .sx-btn-ink, .ds-cta .sx-btn-ink, .ds-cta .ds-btn-green, .ds-hero .ds-btn-green, .ds-nav .ds-btn-green, .v3-shim-ink .v3-shim-face { --sh-bg: #f6f8f7; --sh-glint: rgba(56,224,123,.45); --sh-edge: rgba(13,122,63,.28); }
+.v3-menu-cta { --sh-bg: #38e07b; --sh-glint: rgba(255,255,255,.65); --sh-edge: rgba(8,20,13,.2); }
+.v3-shim-glass .v3-shim-face { --sh-bg: #122017; --sh-glint: rgba(159,232,189,.3); --sh-edge: rgba(246,248,247,.24); }
+.sx-btn-ink, .ds-btn-green, .sx-submit, .v3-post-go, .v3-menu-cta, .v3-sticky-btn, .v3-voice-btn:not(.v3-voice-ghost):not(.v3-voice-end), .v3-shim .v3-shim-face {
+  border: 2px solid transparent !important; box-shadow: none !important;
+  background-image:
+    linear-gradient(110deg, transparent 38%, var(--sh-glint) 50%, transparent 62%),
+    linear-gradient(var(--sh-bg), var(--sh-bg)),
+    conic-gradient(from var(--sh-a), var(--sh-edge) 0 62%, #38e07b 78%, #ffffff 84%, #38e07b 90%, var(--sh-edge) 100%) !important;
+  background-size: 250% 100%, 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, padding-box, border-box !important;
+  animation: v3-orbit 2.8s linear infinite;
+}
+@keyframes v3-orbit {
+  0% { --sh-a: 0deg; background-position: 150% 0, 0 0, 0 0; }
+  65%, 100% { background-position: -80% 0, 0 0, 0 0; }
+  100% { --sh-a: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) { .sx-btn-ink, .ds-btn-green, .sx-submit, .v3-post-go, .v3-menu-cta, .v3-sticky-btn, .v3-voice-btn:not(.v3-voice-ghost):not(.v3-voice-end), .v3-shim .v3-shim-face { animation: none; } }
+.sx-form .fuse-button__face { background-image: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.28) 50%, transparent 62%); background-size: 250% 100%; background-repeat: no-repeat; animation: v3-faceshine 2.8s linear infinite; }
+@keyframes v3-faceshine { 0% { background-position: 150% 0; } 65%, 100% { background-position: -80% 0; } }
+@media (prefers-reduced-motion: reduce) { .sx-form .fuse-button__face { animation: none; } }

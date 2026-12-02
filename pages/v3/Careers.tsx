@@ -6,6 +6,7 @@ import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { TeamBounce } from '../../components/v3/Showcase3';
+import { CareersLanyard } from '../../components/v3/Showcase5';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/careers"]). */
 const Careers: React.FC = () => {
@@ -52,6 +53,7 @@ const Careers: React.FC = () => {
           </div>
         </div>
       </section>
+      <CareersLanyard />
       <section className="sx-cta-sec">
         <div className="sx-ring sx-ring-l" />
         <div className="sx-ring sx-ring-r" />

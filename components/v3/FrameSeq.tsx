@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 type Props = {
   /** Files are /assets/seq/<name>-000.webp and up. */
-  name: 'logo' | 'field';
+  name: 'logo' | 'field' | 'chat';
   count: number;
   width: number;
   height: number;
