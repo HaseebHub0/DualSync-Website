@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { track } from '../../lib/analytics';
 import LiveChat from './LiveChat';
+import { Client, MC, MRubberSegment, Tip } from '../bits/Micro';
 
 /** International format, digits only, for wa.me links. */
 export const WHATSAPP_NUMBER = '923107951063';
@@ -69,19 +70,37 @@ const WhatsAppChat: React.FC = () => {
       {open && (
         <div className="v3-wa-panel" id={panelId} role="dialog" aria-label="Chat with DualSync">
           <div className="v3-wa-head">
-            <span className="v3-wa-avatar" aria-hidden="true">DS</span>
+            <span className="v3-wa-avatar" aria-hidden="true">
+              <img src="/apple-touch-icon.png" width={46} height={46} alt="" />
+              <span className="v3-wa-dot" />
+            </span>
             <div>
               <div className="v3-wa-name">DualSync</div>
-              <div className="v3-wa-status"><span className="v3-wa-dot" />AI answers now, a founder follows up</div>
+              <div className="v3-wa-status">AI now, a founder after</div>
             </div>
             <button type="button" className="v3-wa-close" aria-label="Close chat" onClick={() => { setOpen(false); toggleRef.current?.focus(); }}>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             </button>
           </div>
 
-          <div className="v3-wa-tabs" role="tablist" aria-label="How to chat">
-            <button type="button" role="tab" className="v3-wa-tab" aria-selected={mode === 'ai'} onClick={() => setMode('ai')}>Ask our AI</button>
-            <button type="button" role="tab" className="v3-wa-tab" aria-selected={mode === 'wa'} onClick={() => setMode('wa')}>WhatsApp a founder</button>
+          <div className="v3-wa-tabs">
+            <Client fallback={null}>
+              <MRubberSegment
+                items={[
+                  { value: 'ai', label: 'Ask our AI' },
+                  { value: 'wa', label: 'WhatsApp a founder' },
+                ]}
+                value={mode}
+                onChange={(v) => setMode(v as 'ai' | 'wa')}
+                aria-label="How to chat"
+                trackColor={MC.track}
+                thumbColor={MC.white}
+                textColor={MC.muted}
+                activeTextColor={MC.ink}
+                size="md"
+                radius={12}
+              />
+            </Client>
           </div>
 
           {mode === 'ai' ? (
@@ -141,6 +160,7 @@ const WhatsAppChat: React.FC = () => {
         </div>
       )}
 
+      <Tip content={open ? 'Close chat' : 'Ask our AI or message a founder'} side="left">
       <button
         ref={toggleRef}
         type="button"
@@ -153,6 +173,7 @@ const WhatsAppChat: React.FC = () => {
         <WaIcon />
         <span className="v3-wa-toggle-label">Chat on WhatsApp</span>
       </button>
+      </Tip>
     </div>
   );
 };

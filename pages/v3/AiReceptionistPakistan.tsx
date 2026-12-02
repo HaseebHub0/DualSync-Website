@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { VOICE_FLOW } from '../../data/workflows';
 import FaqList from '../../components/v3/FaqList';
 import VoiceDemo from '../../components/v3/VoiceDemo';
 import Icon from '../../components/v3/Icon';
@@ -146,6 +148,16 @@ const AiReceptionistPakistan: React.FC = () => {
             </div>
             <VoiceDemo agentId={DEMO_AGENT} label="voice-agent-pakistan-demo" />
           </div>
+        </div>
+      </section>
+
+      <section className="v3-sec" aria-labelledby="voice-flow-h">
+        <div className="sx-wrap">
+          <div className="sx-label">Under the hood</div>
+          <h2 className="sx-h2" id="voice-flow-h">
+            One call, <Em>five stages.</Em>
+          </h2>
+          <WorkflowViz flow={VOICE_FLOW} bare />
         </div>
       </section>
 

@@ -7,6 +7,9 @@ import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
+import { Client, MC, MFuseButton, MGlideSelect, MStatusMark, MSwipeToast } from '../../components/bits/Micro';
+
+const SERVICES = ['AI agents', 'Voice AI', 'Custom SaaS', 'ERP / CRM', 'Web or mobile', 'Something else'];
 
 type FormState = { name: string; email: string; projectType: string; message: string };
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -20,6 +23,9 @@ const Contact: React.FC = () => {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
   const [honeypot, setHoneypot] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
+  // Remounting the fuse button resets it (used when the form is not valid yet).
+  const [fuseKey, setFuseKey] = useState(0);
 
   const set =
     (key: keyof FormState) =>
@@ -77,20 +83,37 @@ const Contact: React.FC = () => {
           </div>
           <div className="sx-form">
             {status !== 'success' && (
-            <form name="project-enquiry" onSubmit={onSubmit} aria-busy={status === 'sending'}>
+            <form ref={formRef} name="project-enquiry" onSubmit={onSubmit} aria-busy={status === 'sending'}>
               <label htmlFor="name" className="sx-flabel">Your name</label>
               <input className="sx-input" maxLength={256} name="Name" placeholder="Ali Raza" type="text" id="name" required autoComplete="name" value={form.name} onChange={set('name')} />
               <label htmlFor="Email" className="sx-flabel">Email</label>
               <input className="sx-input" maxLength={256} name="Email" placeholder="ali@company.com" type="email" id="Email" required autoComplete="email" value={form.email} onChange={set('email')} />
-              <label htmlFor="Service" className="sx-flabel">What do you need built?</label>
-              <select id="Service" name="Service" className="sx-input" required value={form.projectType} onChange={set('projectType')}>
-                <option value="AI agents">AI agents</option>
-                <option value="Voice AI">Voice AI</option>
-                <option value="Custom SaaS">Custom SaaS</option>
-                <option value="ERP / CRM">ERP / CRM</option>
-                <option value="Web or mobile">Web or mobile</option>
-                <option value="Something else">Something else</option>
-              </select>
+              <label htmlFor="Service" className="sx-flabel" id="Service-l">What do you need built?</label>
+              <Client
+                fallback={
+                  <select id="Service" name="Service" className="sx-input" required value={form.projectType} onChange={set('projectType')}>
+                    {SERVICES.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
+                }
+              >
+                <div className="v3-glide">
+                  <MGlideSelect
+                    options={SERVICES}
+                    value={form.projectType}
+                    onChange={(v) => setForm((f) => ({ ...f, projectType: v }))}
+                    ariaLabel="What do you need built?"
+                    accentColor={MC.ink}
+                    surfaceColor={MC.white}
+                    highlightColor={MC.track}
+                    textColor={MC.ink}
+                    size="lg"
+                    radius={14}
+                  />
+                  <input type="hidden" name="Service" value={form.projectType} />
+                </div>
+              </Client>
               <label htmlFor="Message" className="sx-flabel">What is breaking?</label>
               <textarea required placeholder="A few sentences is enough. What happens today, and what should happen instead?" maxLength={5000} id="Message" name="Message" className="sx-input sx-textarea" value={form.message} onChange={set('message')} />
               {/* Honeypot: hidden from people and screen readers, filled by bots. */}
@@ -98,18 +121,75 @@ const Contact: React.FC = () => {
                 <label htmlFor="company">Company</label>
                 <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
               </div>
-              <input type="submit" className="sx-submit" value={status === 'sending' ? 'Sending…' : 'Send it'} disabled={status === 'sending'} />
+              <div className="v3-submit-row">
+                {status === 'sending' ? (
+                  <input type="submit" className="sx-submit" value="Sending…" disabled />
+                ) : (
+                  <Client fallback={<input type="submit" className="sx-submit" value="Send it" />}>
+                    <span className="v3-fuse">
+                      <MFuseButton
+                        key={fuseKey}
+                        label="Send it"
+                        undoLabel="Undo"
+                        doneLabel="Sending"
+                        icon={<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" /></svg>}
+                        commitOn="fuseEnd"
+                        undoWindow={3000}
+                        size="lg"
+                        radius={999}
+                        background={MC.ink}
+                        color={MC.paper}
+                        fuseColor={MC.signal}
+                        onPhaseChange={(ph) => {
+                          const f = formRef.current;
+                          if (ph === 'armed' && f && !f.checkValidity()) {
+                            f.reportValidity();
+                            setFuseKey((k) => k + 1);
+                          }
+                        }}
+                        onCommit={() => formRef.current?.requestSubmit()}
+                      />
+                    </span>
+                  </Client>
+                )}
+                {status === 'sending' && (
+                  <Client fallback={null}>
+                    <span className="v3-submit-mark" aria-hidden="true">
+                      <MStatusMark status="running" size={22} color={MC.ink} />
+                    </span>
+                  </Client>
+                )}
+              </div>
             </form>
             )}
             {status === 'success' && (
               <div className="sx-form-done" role="status" tabIndex={-1} ref={doneRef}>
-                <div>Thank you! Your submission has been received!</div>
+                <Client fallback={<div>Sent. A founder will reply within one business day.</div>}>
+                  <MStatusMark status="done" label="Sent. A founder will reply within one business day." size={26} fontSize={18} color={MC.ink} doneColor={MC.deep} />
+                </Client>
               </div>
             )}
             {status === 'error' && (
-              <div className="sx-form-fail" role="alert">
-                <div>Oops! Something went wrong while submitting the form.</div>
-              </div>
+              <Client
+                fallback={
+                  <div className="sx-form-fail" role="alert">
+                    <div>The message did not send. Check your connection and try again, or email contact@dualsyncagency.com.</div>
+                  </div>
+                }
+              >
+                <MSwipeToast
+                  open
+                  title="Message not sent"
+                  description="Check your connection and try again, or email contact@dualsyncagency.com."
+                  actionLabel="Try again"
+                  onAction={() => formRef.current?.requestSubmit()}
+                  onClose={() => setStatus((st) => (st === 'error' ? 'idle' : st))}
+                  background={MC.forest}
+                  color={MC.paper}
+                  fuseColor={MC.signal}
+                  duration={9000}
+                />
+              </Client>
             )}
           </div>
         </div>

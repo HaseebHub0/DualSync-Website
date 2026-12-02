@@ -10,6 +10,8 @@ import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { TEAM } from '../../data/team';
+import { CrewGrid } from '../../components/v3/Showcase3';
+import { HoloPortrait } from '../../components/v3/Showcase4';
 
 const About: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
@@ -39,14 +41,14 @@ const About: React.FC = () => {
       <section className="sx-paper">
         <div className="sx-wrap sx-founders">
           <div className="sx-founder sx-reveal">
-            <div className="sx-founder-img sx-fimg-has" role="img" aria-label={haseeb.name} />
+            <HoloPortrait src="/assets/haseeb-v2-720.webp" alt={haseeb.name} fallback={<div className="sx-founder-img sx-fimg-has" role="img" aria-label={haseeb.name} />} />
             <div className="sx-founder-name">{haseeb.name}</div>
             <div className="sx-founder-role">{haseeb.role}</div>
             <p className="sx-founder-p">{haseeb.blurb}</p>
             <TeamLinks links={haseeb.links} name={haseeb.name} />
           </div>
           <div className="sx-founder sx-founder-low sx-reveal">
-            <div className="sx-founder-img sx-fimg-zah" role="img" aria-label={zahid.name} />
+            <HoloPortrait src="/assets/zahid-720.webp" alt={zahid.name} fallback={<div className="sx-founder-img sx-fimg-zah" role="img" aria-label={zahid.name} />} />
             <div className="sx-founder-name">{zahid.name}</div>
             <div className="sx-founder-role">{zahid.role}</div>
             <p className="sx-founder-p">{zahid.blurb}</p>
@@ -56,6 +58,7 @@ const About: React.FC = () => {
 
         <div className="sx-wrap sx-crew">
           <div className="sx-label">With</div>
+          <CrewGrid fallback={
           <div className="sx-crew-row v3-crew-three">
             {(
               [
@@ -75,6 +78,7 @@ const About: React.FC = () => {
               </div>
             ))}
           </div>
+          } />
         </div>
       </section>
 

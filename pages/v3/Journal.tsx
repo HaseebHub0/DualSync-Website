@@ -8,6 +8,7 @@ import { seoProps } from '../../data/seo';
 import { POSTS } from '../../data/journal';
 import { readMinutes } from '../../data/journal-bodies';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { PixelLead } from '../../components/v3/Showcase3';
 
 export const TOPIC_ICON: Record<string, IconName> = {
   ERP: 'layers',
@@ -43,6 +44,7 @@ const Journal: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Latest entries</div>
           <div className="v3-bento">
+            <PixelLead>
             <Link to={`/journal/${lead.slug}`} className="v3-cell v3-c-12 v3-cell-big v3-cell-mist v3-post-lead">
               <div className="v3-post-top">
                 <span className="v3-cell-ic"><Icon name={TOPIC_ICON[lead.category] ?? 'spark'} /></span>
@@ -52,6 +54,7 @@ const Journal: React.FC = () => {
               <p className="v3-cell-p">{lead.description}</p>
               <span className="v3-post-go">Read the entry</span>
             </Link>
+            </PixelLead>
             {rest.map((p, i) => (
               <Link
                 key={p.slug}

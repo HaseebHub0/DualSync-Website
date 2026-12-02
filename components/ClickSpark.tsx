@@ -466,12 +466,22 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
     );
 
     return (
-      <div ref={rootRef} className={`relative isolate h-full w-full ${className}`.trim()} style={style}>
+      <div
+        ref={rootRef}
+        className={className}
+        style={{ position: 'relative', width: '100%', height: '100%', isolation: 'isolate', ...style }}
+      >
         {children}
         <span
           ref={layerRef}
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 overflow-visible ${layer === 'back' ? 'z-[-1]' : 'z-[1]'}`}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: layer === 'back' ? -1 : 1,
+            overflow: 'visible',
+            pointerEvents: 'none'
+          }}
         />
       </div>
     );

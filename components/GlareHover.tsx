@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
+import './GlareHover.css';
+
 type Variant = 'streak' | 'twin' | 'sheen';
 type Mode = 'hover' | 'follow' | 'loop' | 'click';
 
@@ -59,20 +61,6 @@ const gradient = (color: string, opacity: number, variant: Variant, softness: nu
   });
   return `linear-gradient(90deg, ${stops.join(', ')})`;
 };
-
-const RIM_MASK: CSSProperties = {
-  WebkitMaskImage: 'linear-gradient(#000 0 0), linear-gradient(#000 0 0)',
-  WebkitMaskClip: 'content-box, border-box',
-  WebkitMaskComposite: 'xor',
-  maskImage: 'linear-gradient(#000 0 0), linear-gradient(#000 0 0)',
-  maskClip: 'content-box, border-box',
-  maskComposite: 'exclude'
-};
-
-const ROOT = 'relative isolate inline-grid place-items-center overflow-hidden border border-solid align-top';
-const GLARE = 'pointer-events-none absolute inset-0 z-[2] rounded-[inherit] opacity-0';
-const BAND = 'absolute left-1/2 top-1/2 will-change-transform';
-const RIM = 'absolute inset-0 rounded-[inherit] p-px';
 
 const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 
@@ -315,22 +303,27 @@ const GlareHover = ({
   return (
     <div
       ref={rootRef}
-      className={`${ROOT} ${className}`.trim()}
-      style={{
-        width,
-        height,
-        background,
-        borderRadius,
-        borderColor,
-        ...style
-      }}
+      className={`glare-hover ${className}`.trim()}
+      style={
+        {
+          '--gh-width': width,
+          '--gh-height': height,
+          '--gh-bg': background,
+          '--gh-br': borderRadius,
+          '--gh-border': borderColor,
+          '--gh-glare': glare,
+          '--gh-rim': rim,
+          '--gh-blend': blendMode,
+          ...style
+        } as CSSProperties
+      }
     >
       {children}
-      <span ref={glareRef} className={GLARE} style={{ mixBlendMode: blendMode }} aria-hidden="true">
-        <span ref={bandRef} className={BAND} style={{ background: glare }} />
+      <span ref={glareRef} className="glare-hover__glare" aria-hidden="true">
+        <span ref={bandRef} className="glare-hover__band" />
         {rimGlint && (
-          <span className={RIM} style={RIM_MASK}>
-            <span ref={rimRef} className={BAND} style={{ background: rim }} />
+          <span className="glare-hover__rim">
+            <span ref={rimRef} className="glare-hover__band glare-hover__band--rim" />
           </span>
         )}
       </span>

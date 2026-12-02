@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
+import './ShinyText.css';
+
 type Easing = 'smooth' | 'linear' | 'snappy';
 type Trigger = 'loop' | 'hover' | 'view';
 
@@ -392,16 +394,12 @@ const ShinyText = ({
   return (
     <span
       ref={rootRef}
-      className={`relative inline-block bg-no-repeat [background-size:100%_100%] bg-clip-text [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] ${className}`}
+      className={`shiny-text${className ? ` ${className}` : ''}`}
       style={{ backgroundImage: `linear-gradient(${color}, ${color})`, ...style }}
     >
       {content}
       {glow > 0 ? (
-        <span
-          ref={glowRef}
-          className="absolute inset-0 bg-no-repeat [background-size:100%_100%] bg-clip-text [-webkit-background-clip:text] [filter:blur(0.14em)] pointer-events-none select-none"
-          aria-hidden="true"
-        >
+        <span ref={glowRef} className="shiny-text__glow" aria-hidden="true">
           {content}
         </span>
       ) : null}

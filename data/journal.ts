@@ -36,8 +36,8 @@ export const POSTS: Post[] = [
     category: 'Mobile',
     topic: 'Field sales comparison',
     published: '2026-11-30',
-    updated: '2026-11-30',
-    answer: 'For low-signal distributors, use a true offline-first app. Ready-made products (often cited: Skynamo and similar) fit a standard wholesale workflow you can adapt to. Cloud CRM field apps need reliable data. DualSync custom fits when you need a KPO check, your own rules, or an ERP you own — as with the PaFood sales system for an FMCG manufacturer. If a ready-made app is enough, DualSync will say so.',
+    updated: '2026-12-02',
+    answer: 'For low-signal distributors, pick a true offline-first app that writes orders locally with duplicate-safe sync. Ready-made tools (such as Skynamo, Pepperi or FieldAssist) suit standard wholesale workflows on a per-seat subscription. Cloud CRM mobile apps (such as Salesforce) rely on steady signal. A custom DualSync order booker fits when you need your own KPO verification desk, trade rules, or ERP ownership — as built for the PaFood sales system. If a ready-made app is enough, DualSync will say so.',
   },
   {
     slug: 'flutter-vs-react-native-field-apps',

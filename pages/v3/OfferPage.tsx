@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { VOICE_FLOW } from '../../data/workflows';
 import FaqList from '../../components/v3/FaqList';
 import { Em, Hl } from '../../components/v3/Type';
 import { useSEO } from '../../hooks/useSEO';
@@ -139,6 +141,18 @@ const OfferPage: React.FC<{ path: string }> = ({ path }) => {
           </a>
         </div>
       </section>
+
+      {o.path === '/ai-voice-agent' && (
+        <section className="v3-sec" aria-labelledby="voice-flow-h">
+          <div className="sx-wrap">
+            <div className="sx-label">Under the hood</div>
+            <h2 className="sx-h2" id="voice-flow-h">
+              One call, <Em>five stages.</Em>
+            </h2>
+            <WorkflowViz flow={VOICE_FLOW} bare />
+          </div>
+        </section>
+      )}
 
       <section className="v3-sec v3-sec-paper">
         <div className="sx-wrap">

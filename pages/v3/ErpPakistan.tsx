@@ -10,6 +10,7 @@ import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import YouOwnBox from '../../components/v3/YouOwnBox';
 import FounderFaces from '../../components/v3/FounderFaces';
+import { ErpMorph } from '../../components/v3/Showcase3';
 
 /**
  * /erp-software-pakistan — the page that answers "who builds custom ERP and
@@ -229,6 +230,8 @@ const ErpPakistan: React.FC = () => {
               <div className="v3-cell-t">Every order verified before dispatch.</div>
               <p className="v3-cell-p">Routes, targets, cash and team performance by region, branch and salesman.</p>
             </div>
+            <ErpMorph fallback={
+              <>
             <figure className="v3-cell v3-c-6 v3-cell-white">
               <img src="/assets/work/erp-stock.webp" width={1600} height={922} loading="lazy" alt="Inventory and warehouse screens in a DualSync manufacturing ERP" />
               <div className="v3-cell-t">Inventory and warehouse management</div>
@@ -239,6 +242,8 @@ const ErpPakistan: React.FC = () => {
               <div className="v3-cell-t">Reports for managers</div>
               <p className="v3-cell-p">Region, branch and salesman views without exporting five different Excel files.</p>
             </figure>
+              </>
+            } />
           </div>
           <p className="v3-flow-note">{CLIENT.erpBuiltWith}</p>
           <Link to="/pafood-case-study" className="sx-btn-ink">Read the full case study<span className="sx-btn-dot-g" /></Link>

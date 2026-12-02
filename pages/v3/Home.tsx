@@ -11,10 +11,26 @@ import MeetFounders from '../../components/v3/MeetFounders';
 import Week0Offer from '../../components/v3/Week0Offer';
 import FounderFaces from '../../components/v3/FounderFaces';
 import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
+import { WorkflowTabs } from '../../components/v3/WorkflowViz';
+import { BUSINESS_FLOWS } from '../../data/workflows';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
-import { BitsAurora, BitsBlurLine, BitsCountUp, BitsGradient, BitsSpecularLink } from '../../components/bits/DualSyncBits';
+import { BitsAurora, BitsCountUp, BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
+import { ServicesMenu, WorkGallery, type ServiceRow } from '../../components/v3/Showcase';
+import { ToolIcons } from '../../components/v3/Showcase3';
+import { HeroCarousel, Glow } from '../../components/v3/Showcase2';
+import { LogoStory, OrderStory } from '../../components/v3/Story';
+
+const SERVICE_ROWS: ServiceRow[] = [
+  { to: '/erp-software-pakistan', name: 'ERP & enterprise', desc: 'Inventory, production, sales and finance in one system your whole team actually uses.', image: '/assets/work/erp-dashboard.webp' },
+  { to: '/order-booker-app', name: 'Field sales apps', desc: 'Offline-first order booking for FMCG distributors, with an office check before dispatch.', image: '/assets/work/pafood-overview.webp' },
+  { to: '/ai-automations', name: 'AI agents & automation', desc: 'Lead triage, support and back-office work, with a human in the loop where it matters.' },
+  { to: '/ai-voice-agent', name: 'Voice AI', desc: 'Phone agents that answer every call, qualify, book and write it all back to your systems.' },
+  { to: '/saas-mvp-development', name: 'Custom SaaS', desc: 'Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.', image: '/assets/work/filingkeeper-home.webp' },
+  { to: '/mobile-app-development-pakistan', name: 'Web & mobile apps', desc: 'React Native and Flutter apps and fast web front ends that keep working when signal drops.', image: '/assets/work/hitasky-plan.webp' },
+];
+
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/"]). */
 const Home: React.FC = () => {
@@ -50,7 +66,7 @@ const Home: React.FC = () => {
           <div className="ds-badge"><div className="ds-dot" />Founder-led · Zero handoffs</div>
           <h1 className="ds-hero-title">
             Custom ERP, AI agents and SaaS from{' '}
-            <BitsGradient className="v3-hero-grad">Rawalpindi, Pakistan.</BitsGradient>
+            <span className="v3-hero-soft">Rawalpindi, Pakistan.</span>
           </h1>
           <p className="ds-hero-sub">DualSync is a founder-led studio that builds systems businesses actually run on — locally and worldwide. You talk to the people writing the code.</p>
           <div className="ds-hero-ctas">
@@ -67,101 +83,13 @@ const Home: React.FC = () => {
             <li>You own the code</li>
           </ul>
         </div>
-        <div className="ds-arc">
-          {/* Desktop: the track is display:contents, so the cards sit in the 3D arc as before.
-              Phones: the track scrolls as a strip; the aria-hidden copy makes the loop seamless. */}
-          <div className="v3-arc-track">
-            <div className="ds-card ds-c1 ds-card-ba">
-              <div className="ds-card-label">Orders · before → after</div>
-              <BeforeAfterOrders compact />
-            </div>
-            <div className="ds-card ds-card-dark ds-c2">
-              <div className="ds-card-label ds-on-dark">Voice AI</div>
-              <div className="ds-wave">
-                <div className="ds-w ds-w1" />
-                <div className="ds-w ds-w2" />
-                <div className="ds-w ds-w3" />
-                <div className="ds-w ds-w4" />
-                <div className="ds-w ds-w5" />
-                <div className="ds-w ds-w6" />
-                <div className="ds-w ds-w7" />
-              </div>
-              <div className="ds-card-text ds-white">Answers, qualifies and books every call.</div>
-            </div>
-            <div className="ds-card ds-c3 ds-card-photo-a">
-              <div className="ds-photo-tag">Haseeb · Founder</div>
-            </div>
-            <div className="ds-card ds-card-green ds-c4">
-              <div className="ds-card-label ds-ink">Order bookers</div>
-              <div className="ds-card-huge">Offline</div>
-              <div className="ds-card-text">Works without signal, syncs when back online.</div>
-            </div>
-            <div className="ds-card ds-c5 ds-card-photo-zah">
-              <div className="ds-photo-tag">Zahid · Brand designer</div>
-            </div>
-            <div className="ds-card ds-card-dark ds-c6">
-              <div className="ds-card-label ds-on-dark">AI agent · example</div>
-              <div className="ds-card-quote">A new lead, scored and routed to sales.</div>
-            </div>
-            <div className="ds-card ds-c7">
-              <div className="ds-card-label">Stack</div>
-              <div className="ds-card-big">Django · React</div>
-              <div className="ds-card-text">Flutter · Postgres · n8n</div>
-            </div>
-            <div className="v3-arc-copy" aria-hidden="true">
-              <div className="ds-card v3-arc-dup ds-c1 ds-card-ba">
-                <div className="ds-card-label">Orders · before → after</div>
-                <BeforeAfterOrders compact />
-              </div>
-              <div className="ds-card v3-arc-dup ds-card-dark ds-c2">
-                <div className="ds-card-label ds-on-dark">Voice AI</div>
-                <div className="ds-wave">
-                  <div className="ds-w ds-w1" />
-                  <div className="ds-w ds-w2" />
-                  <div className="ds-w ds-w3" />
-                  <div className="ds-w ds-w4" />
-                  <div className="ds-w ds-w5" />
-                  <div className="ds-w ds-w6" />
-                  <div className="ds-w ds-w7" />
-                </div>
-                <div className="ds-card-text ds-white">Answers, qualifies and books every call.</div>
-              </div>
-              <div className="ds-card v3-arc-dup ds-c3 ds-card-photo-a">
-                <div className="ds-photo-tag">Haseeb · Founder</div>
-              </div>
-              <div className="ds-card v3-arc-dup ds-card-green ds-c4">
-                <div className="ds-card-label ds-ink">Order bookers</div>
-                <div className="ds-card-huge">Offline</div>
-                <div className="ds-card-text">Works without signal, syncs when back online.</div>
-              </div>
-              <div className="ds-card v3-arc-dup ds-c5 ds-card-photo-zah">
-                <div className="ds-photo-tag">Zahid · Brand designer</div>
-              </div>
-              <div className="ds-card v3-arc-dup ds-card-dark ds-c6">
-                <div className="ds-card-label ds-on-dark">AI agent · example</div>
-                <div className="ds-card-quote">A new lead, scored and routed to sales.</div>
-              </div>
-              <div className="ds-card v3-arc-dup ds-c7">
-                <div className="ds-card-label">Stack</div>
-                <div className="ds-card-big">Django · React</div>
-                <div className="ds-card-text">Flutter · Postgres · n8n</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <HeroCarousel />
         <p className="ds-trust"><span className="ds-stars">●●</span>Built for FMCG, retail and service teams</p>
       </section>
       <section className="ds-strip">
-        <div className="ds-strip-track">
-          <div className="ds-logo-txt">Django</div>
-          <div className="ds-logo-txt">React</div>
-          <div className="ds-logo-txt">Flutter</div>
-          <div className="ds-logo-txt">PostgreSQL</div>
-          <div className="ds-logo-txt">n8n</div>
-          <div className="ds-logo-txt">Retell AI</div>
-          <div className="ds-logo-txt">Twilio</div>
-        </div>
+        <BitsLogoLoop label="Technologies we build with" items={['Django', 'React', 'Flutter', 'PostgreSQL', 'n8n', 'Retell AI', 'Twilio']} />
       </section>
+      <LogoStory />
       <section className="ds-about">
         <div className="ds-eyebrow">About DualSync</div>
         <p className="ds-statement">
@@ -208,125 +136,115 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
-      <section className="v3-sec v3-e2e-sec" aria-labelledby="home-e2e-h">
-        <div className="sx-wrap">
-          <div className="sx-label">The stack</div>
-          <h2 className="ds-h2" id="home-e2e-h">
-            One team for the <Em>whole system.</Em>
-          </h2>
-          <BitsBlurLine
-            className="v3-e2e-lead v3-bits-blur-line"
-            text="Branding through social, with the software in the middle — so you are not stitching five vendors together."
-          />
-          <ol className="v3-e2e-track">
-            {(
-              [
-                { to: '/services#brand', n: '01', name: 'Brand', p: 'Identity, packaging, print' },
-                { to: '/services#web-mobile', n: '02', name: 'Website', p: 'Ordering sites and storefronts' },
-                {
-                  to: '/mobile-app-development-pakistan',
-                  n: '03',
-                  name: 'App',
-                  p: 'Offline-first field and customer apps',
-                },
-                { to: '/erp-software-pakistan', n: '04', name: 'POS / ERP', p: 'Stock, sales, production, finance' },
-                { to: '/restaurants', n: '05', name: 'Social', p: 'Content, ads, repeat-order pushes' },
-                { to: '/ai-automations', n: '06', name: 'AI agents', p: 'Voice, WhatsApp, back-office' },
-              ] as const
-            ).map((step) => (
-              <li key={step.n}>
-                <Link to={step.to} className="v3-e2e-step v3-tile-lift">
-                  <span className="v3-e2e-n">{step.n}</span>
-                  <span className="v3-e2e-name">{step.name}</span>
-                  <span className="v3-e2e-p">{step.p}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="ds-sec">
+      <section className="ds-sec" aria-labelledby="home-svc-h">
         <div className="ds-sec-head">
           <div>
             <div className="ds-eyebrow">Services</div>
-            <h2 className="ds-h2">
+            <h2 className="ds-h2" id="home-svc-h">
               What we <Em>build</Em>
-              <Note tilt="r">Systems + brand</Note>
+              <Note tilt="r">Systems first</Note>
             </h2>
           </div>
           <BitsSpecularLink to="/services" tone="ink">
             All services
           </BitsSpecularLink>
         </div>
-        <div className="ds-svc-list">
-          <Link to="/services#brand" className="ds-svc">
-            <div className="ds-svc-n">01</div>
-            <div className="ds-svc-name">Brand &amp; graphics</div>
-            <div className="ds-svc-desc">
-              Identity, packaging, menus and print led by Zahid Rahim — so the brand matches the product you ship.
+        <div className="v3-svc-group-h">Core engineering <span>— the systems a business runs on</span></div>
+        <ServicesMenu
+          rows={SERVICE_ROWS}
+          fallback={
+            <div className="ds-svc-list">
+              {SERVICE_ROWS.map((r, i) => (
+                <Link key={r.to} to={r.to} className="ds-svc">
+                  <div className="ds-svc-n">{String(i + 1).padStart(2, '0')}</div>
+                  <div className="ds-svc-name">{r.name}</div>
+                  <div className="ds-svc-desc">{r.desc}</div>
+                  <div className="ds-svc-arrow" aria-hidden="true">→</div>
+                </Link>
+              ))}
             </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-          <Link to="/ai-automations" className="ds-svc">
-            <div className="ds-svc-n">02</div>
-            <div className="ds-svc-name">AI agents</div>
-            <div className="ds-svc-desc">
-              Agents that handle support, lead routing and back-office work, with a human in the loop where it matters.
-            </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-          <Link to="/ai-voice-agent" className="ds-svc">
-            <div className="ds-svc-n">03</div>
-            <div className="ds-svc-name">Voice AI</div>
-            <div className="ds-svc-desc">
-              Phone agents that answer every call, qualify, book and write it all back to your systems.
-            </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-          <Link to="/saas-mvp-development" className="ds-svc">
-            <div className="ds-svc-n">04</div>
-            <div className="ds-svc-name">Custom SaaS</div>
-            <div className="ds-svc-desc">
-              Multi-tenant platforms with billing, roles and dashboards, built to scale from day one.
-            </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-          <Link to="/erp-software-pakistan" className="ds-svc">
-            <div className="ds-svc-n">05</div>
-            <div className="ds-svc-name">ERP &amp; enterprise</div>
-            <div className="ds-svc-desc">
-              Inventory, production, sales and finance in one system your whole team actually uses.
-            </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-          <Link to="/mobile-app-development-pakistan" className="ds-svc">
-            <div className="ds-svc-n">06</div>
-            <div className="ds-svc-name">Mobile apps</div>
-            <div className="ds-svc-desc">
-              React Native and Flutter apps that work offline and sync when the signal comes back.
-            </div>
-            <div className="ds-svc-arrow">→</div>
-          </Link>
-        </div>
+          }
+        />
+        <div className="v3-svc-group-h">Brand &amp; creative <span>— so the brand matches the product you ship</span></div>
+        <ul className="v3-svc-support">
+          <li>
+            <Link to="/services#brand">
+              <strong>Brand &amp; graphics</strong>
+              <span>Identity, packaging, menus and print, led by Zahid Rahim.</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/restaurants">
+              <strong>Social &amp; ads</strong>
+              <span>Content calendars, Meta ads and repeat-order pushes.</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/services#crafts">
+              <strong>3D &amp; motion</strong>
+              <span>Product renders, motion menus and launch reels.</span>
+            </Link>
+          </li>
+        </ul>
       </section>
       <BeforeAfterOrders />
-      <section className="ds-sec" aria-labelledby="home-restaurants-h">
+      <OrderStory />
+      <section className="v3-sec v3-stack-sec" aria-labelledby="home-stack-h">
+        <div className="sx-wrap">
+          <div className="sx-label">Tech stack and models</div>
+          <h2 className="ds-h2" id="home-stack-h">What we <Em>build with.</Em></h2>
+          <ToolIcons
+            fallback={
+              <ul className="v3-tool-list">
+                <li>LLMs</li>
+                <li><Link to="/n8n-automation-pakistan">n8n</Link></li>
+                <li><Link to="/ai-voice-agent">Voice AI</Link></li>
+                <li><Link to="/whatsapp-business-api-pakistan">WhatsApp API</Link></li>
+                <li>PostgreSQL</li>
+              </ul>
+            }
+          />
+        </div>
+      </section>
+      <section className="v3-sec v3-sec-paper" aria-labelledby="home-flows-h">
+        <div className="sx-wrap">
+          <div className="sx-label">How it works</div>
+          <h2 className="ds-h2" id="home-flows-h">
+            Watch the data <Em>move.</Em>
+          </h2>
+          <p className="v3-e2e-lead">
+            Three systems we build, explained stage by stage: where each record goes, who checks it, and what your team
+            sees at the end.
+          </p>
+          <WorkflowTabs flows={BUSINESS_FLOWS} />
+        </div>
+      </section>
+      <section className="ds-sec" aria-labelledby="home-doors-h">
         <div className="ds-sec-head">
           <div>
-            <div className="ds-eyebrow">Restaurants, cafés and bakeries</div>
-            <h2 className="ds-h2" id="home-restaurants-h">
-              Own your brand. <Em>Own your orders.</Em>
+            <div className="ds-eyebrow">Specialist doors</div>
+            <h2 className="ds-h2" id="home-doors-h">
+              Two problems we <Em>see every week.</Em>
             </h2>
-            <p className="v3-leak-home-p">
+          </div>
+        </div>
+        <div className="v3-doors">
+          <Link to="/leak-check" className="v3-door v3-door-dark" onClick={() => track('cta_click', 'Home: Leak Check CTA')}>
+            <span className="v3-door-k">For distributors</span>
+            <span className="v3-door-t">Where are your orders leaking?</span>
+            <p className="v3-door-p">
+              Five questions on how orders, stock, routes and cash move today. About a minute — then a plain-English
+              reading, no fake percentages.
+            </p>
+            <span className="v3-door-go">Take the Leak Check →</span>
+          </Link>
+          <Link to="/restaurants" className="v3-door" onClick={() => track('cta_click', 'Home: restaurants door')}>
+            <span className="v3-door-k">Restaurants, cafés and bakeries</span>
+            <span className="v3-door-t">Own your brand. Own your orders.</span>
+            <p className="v3-door-p">
               Your own ordering website, brand and social, so repeat customers can skip the commission.
             </p>
-          </div>
-          <Link
-            to="/restaurants"
-            className="ds-btn-green"
-            onClick={() => track('cta_click', 'Home: restaurants door')}
-          >
-            See the restaurant offer
+            <span className="v3-door-go">See the restaurant offer →</span>
           </Link>
         </div>
       </section>
@@ -334,25 +252,7 @@ const Home: React.FC = () => {
         <div className="sx-wrap">
           <div className="sx-label">Start here</div>
           <h2 className="ds-h2" id="week0-home-h">Free Week 0 — <Em>no pitch deck required.</Em></h2>
-          <Week0Offer />
-        </div>
-      </section>
-      <section className="ds-sec v3-leak-home" aria-labelledby="leak-home-h">
-        <div className="ds-sec-head">
-          <div>
-            <div className="ds-eyebrow">For distributors</div>
-            <h2 className="ds-h2" id="leak-home-h">Where are your orders <Em>leaking?</Em></h2>
-            <p className="v3-leak-home-p">
-              Five questions on how orders, stock, routes and cash move today. About a minute — then a plain-English reading, no fake percentages.
-            </p>
-          </div>
-          <Link
-            to="/leak-check"
-            className="ds-btn-green"
-            onClick={() => track('cta_click', 'Home: Leak Check CTA')}
-          >
-            Take the Leak Check
-          </Link>
+          <Glow><Week0Offer /></Glow>
         </div>
       </section>
       <section className="ds-sec" id="live-demos">
@@ -393,6 +293,7 @@ const Home: React.FC = () => {
             </Link>
           </div>
         </div>
+        <WorkGallery />
       </section>
       <section className="ds-sec">
         <div className="ds-sec-head">

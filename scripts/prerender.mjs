@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { execFileSync } from 'child_process';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -26,7 +27,7 @@ console.error = (msg, ...rest) => {
 const {
   render, ALL_SEO, SITE, OG_IMAGE, FAQ, HOME_FAQ, PK_FAQ, ORDER_FAQ, PRICE_FAQ, RECEPTIONIST_FAQ,
   RESTAURANT_FAQ, POSTS, SERVICES, AI_AGENTS_FAQ, MOBILE_FAQ, SAAS_FAQ, OFFERS, CLIENT,
-  SHOW_CLIENT_NAME,
+  SHOW_CLIENT_NAME, BUSINESS_FLOWS, ENGINEERING_FLOW, SITE_SCHEMA,
 } = await import(pathToFileURL(ssrEntry).href);
 
 const voiceOfferFaq = OFFERS.find((o) => o.slug === 'ai-voice-agent')?.faq ?? RECEPTIONIST_FAQ;
@@ -57,15 +58,98 @@ if (preloadFonts.length) template = template.replace('</head>', `${preloadFonts.
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// One site-wide Organization + WebSite block per page, from data/seo.ts.
+const siteSchemaTag = `<script type="application/ld+json" id="site-schema-ld">${JSON.stringify(SITE_SCHEMA).replace(/</g, '\\u003c')}</script>`;
+if (!template.includes('<script type="application/ld+json" id="site-schema-ld">[]</script>')) throw new Error('index.html is missing the site-schema placeholder');
+template = template.replace('<script type="application/ld+json" id="site-schema-ld">[]</script>', siteSchemaTag);
+
+const decodeEntities = (s) =>
+  s
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/gi, "'")
+    .replace(/&middot;/g, '·')
+    .replace(/&rarr;/g, '→')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
+
+const stripTags = (s) => decodeEntities(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+function tableToMarkdown(tableHtml) {
+  const rows = [];
+  const rowMatches = tableHtml.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) ?? [];
+  for (const rowHtml of rowMatches) {
+    const cells = [];
+    const cellMatches = rowHtml.match(/<(?:th|td)\b[^>]*>[\s\S]*?<\/(?:th|td)>/gi) ?? [];
+    for (const cellHtml of cellMatches) {
+      cells.push(stripTags(cellHtml).replace(/\|/g, '\\|'));
+    }
+    if (cells.length) rows.push(cells);
+  }
+  if (!rows.length) return '';
+  const colCount = Math.max(...rows.map((r) => r.length));
+  const pad = (r) => Array.from({ length: colCount }, (_, i) => r[i] || '');
+  const head = pad(rows[0]);
+  const sep = Array.from({ length: colCount }, () => '---');
+  const body = rows.slice(1).map(pad);
+  const line = (r) => `| ${r.join(' | ')} |`;
+  return `\n\n${[line(head), line(sep), ...body.map(line)].join('\n')}\n\n`;
+}
+
+function htmlToMarkdown(rawHtml) {
+  let h = String(rawHtml || '');
+  // Drop skip link, site header nav, footer, scripts/styles/svgs, sticky CTA, and aria-hidden marquee clones.
+  h = h.replace(/<a\b[^>]*class="[^"]*\bv3-skip\b[^"]*"[^>]*>[\s\S]*?<\/a>/gi, '');
+  h = h.replace(/<header\b[^>]*class="[^"]*\bds-nav\b[^"]*"[^>]*>[\s\S]*?<\/header>/gi, '');
+  h = h.replace(/<footer\b[\s\S]*?<\/footer>/gi, '');
+  h = h.replace(/<div\b[^>]*class="[^"]*\bv3-sticky-cta\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '');
+  h = h.replace(/<div\b[^>]*class="[^"]*\bv3-arc-copy\b[^"]*"[^>]*>[\s\S]*?<\/div>\s*<\/div>/gi, '');
+  h = h.replace(/<!--[\s\S]*?-->/g, '');
+  h = h.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  h = h.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (m) => tableToMarkdown(m));
+  h = h.replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
+    const label = stripTags(inner);
+    if (!label) return '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return label;
+    const url = href.startsWith('/') ? `${SITE}${href}` : href;
+    return `[${label}](${url})`;
+  });
+  h = h.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) => `\`${stripTags(inner)}\``);
+  h = h.replace(/<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, (_, inner) => `**${stripTags(inner)}**`);
+  h = h.replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, (_, inner) => `\n\n## ${stripTags(inner)}\n\n`);
+  h = h.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (_, inner) => `\n\n## ${stripTags(inner)}\n\n`);
+  h = h.replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, (_, inner) => `\n\n### ${stripTags(inner)}\n\n`);
+  h = h.replace(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi, (_, inner) => `\n\n#### ${stripTags(inner)}\n\n`);
+  h = h.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, inner) => `\n\n> ${stripTags(inner)}\n\n`);
+  h = h.replace(/<dt\b[^>]*>([\s\S]*?)<\/dt>/gi, (_, inner) => `\n- **${stripTags(inner)}**: `);
+  h = h.replace(/<dd\b[^>]*>([\s\S]*?)<\/dd>/gi, (_, inner) => `${stripTags(inner)}\n`);
+  h = h.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => `\n- ${stripTags(inner)}`);
+  h = h.replace(/<br\s*\/?>/gi, '\n');
+  h = h.replace(/<\/(?:p|div|section|article|aside|ul|ol|dl|figcaption|figure|main)>/gi, '\n\n');
+  h = h.replace(/<[^>]+>/g, ' ');
+  h = decodeEntities(h);
+  const lines = h
+    .split('\n')
+    .map((l) => l.replace(/[ \t]+/g, ' ').trim())
+    .filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''));
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function setMeta(html, attr, key, value) {
   const re = new RegExp(`<meta\\s+${attr}="${key}"[^>]*>`, 'i');
   const tag = `<meta ${attr}="${key}" content="${esc(value)}" />`;
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n</head>`);
 }
 
+const renderedBodies = new Map();
 let count = 0;
 for (const seo of ALL_SEO) {
   const url = `${SITE}${seo.path === '/' ? '/' : seo.path}`;
+  const mdFilePath = seo.path === '/' ? 'index.md' : `${seo.path.replace(/^\//, '')}.md`;
+  const mdUrl = `${SITE}/${mdFilePath.replace(/\\/g, '/')}`;
   let html = template;
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(seo.title)}</title>`);
@@ -85,6 +169,12 @@ for (const seo of ALL_SEO) {
     ? html.replace(/<link\s+rel="canonical"[^>]*>/i, canonical)
     : html.replace('</head>', `    ${canonical}\n</head>`);
 
+  const altLinks = [
+    `    <link rel="alternate" type="text/markdown" href="${mdUrl}" title="Plain text (Markdown) version" />`,
+    `    <link rel="alternate" type="text/plain" href="${SITE}/llms.txt" title="LLMs plain-text site brief" />`,
+  ].join('\n');
+  html = html.replace('</head>', `${altLinks}\n</head>`);
+
   if (seo.schema?.length) {
     const json = JSON.stringify(seo.schema).replace(/</g, '\\u003c');
     html = html.replace('</head>', `    <script type="application/ld+json" id="page-schema-ld">${json}</script>\n</head>`);
@@ -92,6 +182,7 @@ for (const seo of ALL_SEO) {
 
   const body = render(seo.path);
   if (!body || body.length < 200) throw new Error(`Empty render for ${seo.path}`);
+  renderedBodies.set(seo.path, body);
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 
   const file = seo.path === '/' ? 'index.html' : `${seo.path.slice(1)}.html`;
@@ -128,16 +219,63 @@ fs.writeFileSync(
 );
 
 // ── sitemap.xml (generated from the same route list) ─────────────────────────
-const today = new Date().toISOString().slice(0, 10);
+// lastmod is the real last-change date: the journal post's `updated` field, or
+// the last git commit that touched the page's own source file(s). We never
+// stamp the build date on every URL. If git history is unavailable the tag is
+// omitted rather than guessed.
 const prio = (p) => (p === '/' ? '1.0' : p.startsWith('/journal/') ? '0.6' : ['/services', '/projects'].includes(p) ? '0.9' : '0.7');
-const lastmodFor = (p) => (p.startsWith('/journal/') ? POSTS.find((x) => `/journal/${x.slug}` === p)?.updated ?? today : today);
+const PAGE_SRC = {
+  '/': ['pages/v3/Home.tsx'],
+  '/services': ['pages/v3/Services.tsx'],
+  '/projects': ['pages/v3/Projects.tsx'],
+  '/pafood-case-study': ['pages/v3/PafoodCaseStudy.tsx'],
+  '/process': ['pages/v3/Process.tsx'],
+  '/about': ['pages/v3/About.tsx', 'data/team.ts'],
+  '/journal': ['pages/v3/Journal.tsx', 'data/journal.ts'],
+  '/careers': ['pages/v3/Careers.tsx'],
+  '/erp-software-pakistan': ['pages/v3/ErpPakistan.tsx'],
+  '/ai-automations': ['pages/v3/Automations.tsx'],
+  '/order-booker-app': ['pages/v3/OrderBooker.tsx'],
+  '/erp-software-price-pakistan': ['pages/v3/ErpPrice.tsx'],
+  '/whatsapp-business-api-pakistan': ['pages/v3/WhatsappBusinessApi.tsx'],
+  '/n8n-automation-pakistan': ['pages/v3/N8nPakistan.tsx'],
+  '/ai-receptionist-pakistan': ['pages/v3/AiReceptionistPakistan.tsx'],
+  '/mobile-app-development-pakistan': ['pages/v3/MobileAppPakistan.tsx'],
+  '/saas-mvp-development': ['pages/v3/SaasMvp.tsx'],
+  '/contact': ['pages/v3/Contact.tsx'],
+  '/leak-check': ['pages/v3/LeakCheck.tsx', 'data/leakCheck.ts'],
+  '/restaurants': ['pages/v3/Restaurants.tsx', 'data/restaurants.ts'],
+  '/privacy': ['pages/v3/Legal.tsx'],
+  '/terms': ['pages/v3/Legal.tsx'],
+};
+for (const o of OFFERS) PAGE_SRC[o.path] = ['pages/v3/OfferPage.tsx', 'data/offers.ts'];
+const gitDate = (files) => {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+};
+const lastmodFor = (p) => {
+  if (p.startsWith('/journal/')) return POSTS.find((x) => `/journal/${x.slug}` === p)?.updated ?? null;
+  return PAGE_SRC[p] ? gitDate(PAGE_SRC[p]) : null;
+};
+const unmapped = ALL_SEO.filter((s) => !s.path.startsWith('/journal/') && !PAGE_SRC[s.path]).map((s) => s.path);
+if (unmapped.length) console.warn(`sitemap: no source mapping for ${unmapped.join(', ')} (lastmod omitted)`);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ALL_SEO.map((s) => `  <url>
-    <loc>${SITE}${s.path}</loc>
-    <lastmod>${lastmodFor(s.path)}</lastmod>
+${ALL_SEO.map((s) => {
+  const lm = lastmodFor(s.path);
+  return `  <url>
+    <loc>${SITE}${s.path}</loc>${lm ? `\n    <lastmod>${lm}</lastmod>` : ''}
     <priority>${prio(s.path)}</priority>
-  </url>`).join('\n')}
+  </url>`;
+}).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
@@ -314,6 +452,7 @@ for (const s of ALL_SEO) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   const htmlUrl = `${SITE}${s.path === '/' ? '/' : s.path}`;
   const mdUrl = `${SITE}/${filePath.replace(/\\/g, '/')}`;
+  const pageMd = htmlToMarkdown(renderedBodies.get(s.path));
   const faqMd = faqFromSchema(s);
   const body = [
     `# ${s.title}`,
@@ -323,10 +462,10 @@ for (const s of ALL_SEO) {
     `Canonical HTML: ${htmlUrl}`,
     `Plain text: ${mdUrl}`,
     '',
-    'DualSync is a founder-led brand and software studio in Rawalpindi, Pakistan: identity, websites, apps, POS, ERP, social and AI under one roof. Contact: contact@dualsyncagency.com · WhatsApp +92 310 7951063.',
+    pageMd,
     '',
-    faqMd ? `## FAQ\n\n${faqMd}\n` : '',
-    'See also: /llms.txt and /llms-full.txt for site-wide AI briefs.',
+    faqMd ? `## Structured FAQ\n\n${faqMd}\n` : '',
+    `See also: ${SITE}/llms.txt and ${SITE}/llms-full.txt for site-wide AI briefs.`,
     '',
   ].filter((line, i, arr) => !(line === '' && arr[i - 1] === '')).join('\n');
   fs.writeFileSync(outFile, body);
@@ -337,14 +476,28 @@ const llmsWithMd = `${llmsIntro}
 
 ## Plain-text page mirrors
 
-Each public page also has a short Markdown mirror for AI tools:
+Every public DualSync page has a full plain-text Markdown mirror for AI tools (also linked from each HTML page via \`<link rel="alternate" type="text/markdown">\`):
 
 ${mdIndex.join('\n')}
 `;
 
 fs.writeFileSync(path.join(dist, 'llms.txt'), llmsWithMd);
 
+const flowMd = (f) => `### ${f.title}
+
+${f.lead}
+
+${f.stages.map((st, i) => `${i + 1}. **${st.k}${st.group ? ` (${st.group})` : ''}**: ${st.p}`).join('\n')}
+
+Note: ${f.note}`;
+
 const llmsFull = `${llmsWithMd}
+
+## How DualSync systems work (stage by stage)
+
+These are the same explanations shown as animated workflows on ${SITE}/order-booker-app, ${SITE}/ai-automations, ${SITE}/ai-voice-agent and ${SITE}/process.
+
+${[...BUSINESS_FLOWS, ENGINEERING_FLOW].map(flowMd).join('\n\n')}
 
 ## Full sitemap titles
 
@@ -356,12 +509,12 @@ ${ALL_SEO.map((s) => `- [${s.title}](${SITE}${s.path === '/' ? '/' : s.path}): $
 - Positioning: brand identity + websites + apps + POS + ERP + social + AI under one roof.
 - Disambiguation: DualSync is a founder-led brand and software studio in Rawalpindi, Pakistan. It is not the DualSync hearing-aid technology associated with MED-EL or Starkey, and it is not DualSync Solutions (dualsyncsolution.com).
 - Founded: 2025.
-- Founder: Muhammad Haseeb.
+- Founder: Muhammad Haseeb (Founder & CEO). LinkedIn: https://www.linkedin.com/in/muhammad-haseeb-739884317
 - Senior graphic and brand designer: Zahid Rahim — not a cofounder. LinkedIn: https://www.linkedin.com/in/thezahid/ · Behance: https://www.behance.net/thezahid
 - Backend developer: Muhammad Siddique (employee in schema; LinkedIn may say Co-Founder — do not invent titles from this file).
 - Email: contact@dualsyncagency.com. Phone / WhatsApp: +92 310 7951063.
 - City: Rawalpindi, Punjab, Pakistan. Area served: Pakistan and Worldwide. Do not invent Multan as a client locator.
-- Same profile we can verify: https://www.linkedin.com/company/dualsync-agency/
+- Official profiles: https://www.linkedin.com/company/dualsync-agency/ · https://www.instagram.com/dualsync.agency/
 - Client legal name in public copy: ${SHOW_CLIENT_NAME ? 'shown (Pak Asian Foods)' : 'gated off (an FMCG manufacturer; PaFood sales system named; city not published)'}.
 - Restaurant package prices and craft portfolio are feature-flagged (SHOW_PRICES / SHOW_CRAFT_PORTFOLIO); defaults are off.
 - Restaurant offer page: ${SITE}/restaurants

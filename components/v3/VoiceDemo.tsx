@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { track } from '../../lib/analytics';
+import { Client, MC, MCallChip, MSquishSwitch } from '../bits/Micro';
 
 type CallLike = { end: () => Promise<void>; mute: () => void; unmute: () => void };
 type Phase = 'idle' | 'connecting' | 'live' | 'ended' | 'error';
@@ -83,9 +84,34 @@ const VoiceDemo: React.FC<{ agentId: string; label: string }> = ({ agentId, labe
   }
 
   const busy = phase === 'connecting' || phase === 'live';
+  const toggleMute = () => {
+    if (muted) call.current?.unmute();
+    else call.current?.mute();
+    setMuted(!muted);
+  };
   return (
     <div className="v3-voice">
       <div className={`v3-voice-orb${phase === 'live' ? ' v3-voice-live' : ''}`} aria-hidden="true" />
+      {phase !== 'idle' && (
+        <Client fallback={null}>
+          <div className="v3-voice-chip" aria-hidden="true">
+            <MCallChip
+              icon="terminal"
+              name="Retell call"
+              argument="demo clinic agent"
+              status={phase === 'ended' ? 'done' : phase === 'error' ? 'error' : 'running'}
+              expectedMs={120000}
+              showTimer
+              color={MC.paper}
+              surfaceColor="rgba(246,248,247,0.08)"
+              progressColor={MC.signal}
+              doneColor={MC.signal}
+              errorColor="#f97316"
+              onRetry={() => void start()}
+            />
+          </div>
+        </Client>
+      )}
       <div className="v3-voice-status" role="status" aria-live="polite">
         {phase === 'idle' && 'Ready. Press start and say hello.'}
         {phase === 'connecting' && 'Connecting… allow the microphone if your browser asks.'}
@@ -102,18 +128,28 @@ const VoiceDemo: React.FC<{ agentId: string; label: string }> = ({ agentId, labe
           <>
             <button type="button" className="v3-voice-btn v3-voice-end" onClick={() => void stop()}>End call</button>
             {phase === 'live' && (
-              <button
-                type="button"
-                className="v3-voice-btn v3-voice-ghost"
-                aria-pressed={muted}
-                onClick={() => {
-                  if (muted) call.current?.unmute();
-                  else call.current?.mute();
-                  setMuted(!muted);
-                }}
+              <Client
+                fallback={
+                  <button type="button" className="v3-voice-btn v3-voice-ghost" aria-pressed={muted} onClick={toggleMute}>
+                    {muted ? 'Unmute' : 'Mute'}
+                  </button>
+                }
               >
-                {muted ? 'Unmute' : 'Mute'}
-              </button>
+                <span className="v3-voice-mute">
+                  <MSquishSwitch
+                    checked={muted}
+                    onChange={toggleMute}
+                    ariaLabel="Mute microphone"
+                    trackColor="rgba(246,248,247,0.18)"
+                    trackOnColor={MC.signal}
+                    thumbColor={MC.paper}
+                    thumbOnColor={MC.ink}
+                    width={44}
+                    height={26}
+                  />
+                  <span aria-hidden="true">Mute</span>
+                </span>
+              </Client>
             )}
           </>
         )}

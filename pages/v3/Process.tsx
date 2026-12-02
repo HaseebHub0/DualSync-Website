@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
+import WorkflowViz from '../../components/v3/WorkflowViz';
+import { ENGINEERING_FLOW } from '../../data/workflows';
 import Icon from '../../components/v3/Icon';
 import Illo from '../../components/v3/Illo';
 import { Em } from '../../components/v3/Type';
@@ -11,6 +13,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
 import { useSEO } from '../../hooks/useSEO';
 import { FAQ, seoProps } from '../../data/seo';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import { PhaseStack } from '../../components/v3/Showcase';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/process"]). */
 const Process: React.FC = () => {
@@ -30,9 +33,20 @@ const Process: React.FC = () => {
           <p className="sx-ph-lead">Four phases, one fixed price, and a working build every Friday. No surprises, no account managers, no lock-in.</p>
         </div>
       </section>
+      <section className="v3-sec" aria-labelledby="eng-flow-h">
+        <div className="sx-wrap">
+          <div className="sx-label">The whole path</div>
+          <h2 className="sx-h2" id="eng-flow-h">
+            Listen, architect, build, run — <Em>in six steps.</Em>
+          </h2>
+          <WorkflowViz flow={ENGINEERING_FLOW} bare />
+        </div>
+      </section>
       <section className="sx-paper">
         <div className="sx-wrap">
-          <div className="sx-pp sx-reveal">
+          <PhaseStack
+            cards={[
+              <div key="p1" className="sx-pp">
             <div className="sx-pp-n">01</div>
             <div>
               <div className="sx-pp-when">Week 0 · free</div>
@@ -43,11 +57,8 @@ const Process: React.FC = () => {
               <div className="sx-pp-get-l">You get</div>
               <div className="sx-pp-get-v">A written problem statement</div>
             </div>
-          </div>
-          <div className="v3-week0-process sx-reveal" id="week-0-process">
-            <Week0Offer />
-          </div>
-          <div className="sx-pp sx-reveal">
+          </div>,
+              <div key="p2" className="sx-pp">
             <div className="sx-pp-n">02</div>
             <div>
               <div className="sx-pp-when">Week 1</div>
@@ -58,8 +69,8 @@ const Process: React.FC = () => {
               <div className="sx-pp-get-l">You get</div>
               <div className="sx-pp-get-v">An architecture doc and a scoped plan</div>
             </div>
-          </div>
-          <div className="sx-pp sx-reveal">
+          </div>,
+              <div key="p3" className="sx-pp">
             <div className="sx-pp-n">03</div>
             <div>
               <div className="sx-pp-when">Every Friday</div>
@@ -70,8 +81,8 @@ const Process: React.FC = () => {
               <div className="sx-pp-get-l">You get</div>
               <div className="sx-pp-get-v">A working system that grows weekly</div>
             </div>
-          </div>
-          <div className="sx-pp sx-reveal">
+          </div>,
+              <div key="p4" className="sx-pp">
             <div className="sx-pp-n">04</div>
             <div>
               <div className="sx-pp-when">Ongoing</div>
@@ -82,6 +93,11 @@ const Process: React.FC = () => {
               <div className="sx-pp-get-l">You get</div>
               <div className="sx-pp-get-v">Full source and infrastructure, no lock-in</div>
             </div>
+          </div>,
+            ]}
+          />
+          <div className="v3-week0-process sx-reveal" id="week-0-process">
+            <Week0Offer />
           </div>
         </div>
       </section>
