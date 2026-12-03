@@ -13,7 +13,7 @@ import FounderFaces from '../../components/v3/FounderFaces';
 import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
 import { WorkflowTabs } from '../../components/v3/WorkflowViz';
 import { BUSINESS_FLOWS } from '../../data/workflows';
-import { CLIENT } from '../../data/siteFlags';
+import { CLIENT, SHOW_CLIENT_NAME } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
 import { BitsCountUp, BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
@@ -295,6 +295,11 @@ const Home: React.FC = () => {
             </Link>
           </div>
         </div>
+        {SHOW_CLIENT_NAME && (
+          <p className="v3-work-watch">
+            <Link to="/pafood-case-study#workflow-film" className="v3-inline-link">Watch the {CLIENT.salesLabel} workflow (3 min)</Link>
+          </p>
+        )}
         <WorkGallery />
       </section>
       <section className="ds-sec">

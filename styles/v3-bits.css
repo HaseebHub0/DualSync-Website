@@ -572,3 +572,21 @@ section:has(.v3-glass-tools) .v3-bento .v3-cell { min-height: 0; justify-content
 .sx-form .fuse-button__face { background-image: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.28) 50%, transparent 62%); background-size: 250% 100%; background-repeat: no-repeat; animation: v3-faceshine 2.8s linear infinite; }
 @keyframes v3-faceshine { 0% { background-position: 150% 0; } 65%, 100% { background-position: -80% 0; } }
 @media (prefers-reduced-motion: reduce) { .sx-form .fuse-button__face { animation: none; } }
+
+/* PaFood walkthrough: video, then screens grouped by stage */
+.v3-tour { scroll-margin-top: 24px; }
+.v3-tour-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 32px; border-radius: 12px; background: #122017; }
+.v3-tour-stage { margin-top: 56px; border-top: 1px solid rgba(18,32,23,.22); padding-top: 20px; }
+.v3-tour-stage h3 { margin: 0; font-size: 28px; font-weight: 500; color: #08140d; }
+.v3-tour-stage > p { margin: 8px 0 0; max-width: 60ch; color: #4d5c53; }
+.v3-tour-shots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; margin-top: 24px; }
+.v3-tour-shots figure { margin: 0; min-width: 0; }
+.v3-tour-shots .is-phone { flex: 0 1 240px; }
+.v3-tour-shots .is-desk { flex: 1 1 420px; }
+.v3-tour-shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(18,32,23,.14); }
+.v3-tour-shots figcaption { margin-top: 10px; font-size: 14px; color: #4d5c53; }
+@media (max-width: 767px) {
+  .v3-tour-shots .is-phone { flex-basis: calc(50% - 12px); }
+  .v3-tour-shots .is-desk { flex-basis: 100%; }
+}
+.v3-work-watch { margin: 16px 0 0; }
