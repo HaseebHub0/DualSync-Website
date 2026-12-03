@@ -11,6 +11,7 @@ import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
 import { CLIENT } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
+import PafoodTour from '../../components/v3/PafoodTour';
 import { ScreenFolder } from '../../components/v3/Showcase4';
 
 /* Rebuilt 1:1 from the Webflow export (dualsync-export.json → pages["/pafood-case-study"]). */
@@ -55,6 +56,7 @@ const PafoodCaseStudy: React.FC = () => {
           <h2 className="sx-statement">Order bookers wrote orders <Hl>on paper</Hl> and sent photos over WhatsApp. Head office re-typed every one, chased the missing ones, and had no view of where salesmen were or how close they were to target.</h2>
         </div>
       </section>
+      <PafoodTour />
       <section className="v3-sec">
         <div className="sx-wrap">
           <div className="sx-label">What we built</div>
