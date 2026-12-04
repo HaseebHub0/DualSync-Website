@@ -720,7 +720,7 @@ const STATIC: Seo[] = [
   {
     path: '/privacy',
     title: 'Privacy Policy | DualSync',
-    description: 'What DualSync collects when you use this website, why, who processes it and how to have it deleted. No tracking cookies and no third-party scripts.',
+    description: 'What DualSync collects when you use this website, why, who processes it and how to have it deleted. Google Analytics loads only if you accept it.',
     schema: [webPage('/privacy', 'Privacy Policy', 'What DualSync collects when you use this website and how to have it deleted.'), crumbs([['Privacy Policy', '/privacy']])],
   },
   {
@@ -889,7 +889,7 @@ const META: Record<string, [string, string]> = {
   ],
   '/privacy': [
     'Privacy Policy: What We Collect and Why | DualSync',
-    'What DualSync collects when you use this website, why, who processes it and how to have it deleted. No tracking cookies and no third-party scripts.'
+    'What DualSync collects when you use this website, why, who processes it and how to have it deleted. Google Analytics loads only if you accept it.'
   ],
   '/terms': [
     'Terms of Use for dualsyncagency.com | DualSync Studio',

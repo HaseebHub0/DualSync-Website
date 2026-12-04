@@ -68,14 +68,14 @@
 # dist/admin.html (Netlify maps /admin to admin.html automatically).
 
 # ── Security headers (all routes) ────────────────────────────────────────────
-# Everything is served from this origin (fonts are self-hosted), so the CSP
-# can stay 'self'. 'unsafe-inline' for styles only: prerendered markup carries
+# Everything is served from this origin (fonts are self-hosted), except Google
+# Tag Manager / Analytics, which load only after the visitor accepts cookies. 'unsafe-inline' for styles only: prerendered markup carries
 # a few style attributes. Scripts are never inline (JSON-LD blocks are data,
 # not executed).
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.retellai.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; media-src 'self'; connect-src 'self' https://api.retellai.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
