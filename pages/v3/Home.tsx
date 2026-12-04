@@ -7,20 +7,16 @@ import { useSEO } from '../../hooks/useSEO';
 import { HOME_FAQ, seoProps } from '../../data/seo';
 import FaqList from '../../components/v3/FaqList';
 import LiveDemos from '../../components/v3/LiveDemos';
-import MeetFounders from '../../components/v3/MeetFounders';
 import Week0Offer from '../../components/v3/Week0Offer';
-import FounderFaces from '../../components/v3/FounderFaces';
 import BeforeAfterOrders from '../../components/v3/BeforeAfterOrders';
-import { WorkflowTabs } from '../../components/v3/WorkflowViz';
-import { BUSINESS_FLOWS } from '../../data/workflows';
 import { CLIENT, SHOW_CLIENT_NAME } from '../../data/siteFlags';
 import { useV3Motion } from '../../hooks/useV3Motion';
 import { track } from '../../lib/analytics';
-import { BitsCountUp, BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
+import { BitsSpecularLink, BitsLogoLoop } from '../../components/bits/DualSyncBits';
 import { ServicesMenu, WorkGallery, type ServiceRow } from '../../components/v3/Showcase';
-import { ToolIcons } from '../../components/v3/Showcase3';
 import { HeroCarousel, Glow } from '../../components/v3/Showcase2';
-import { LogoStory, OrderStory, FlowFilm } from '../../components/v3/Story';
+import { ToolIcons } from '../../components/v3/Showcase3';
+import FmcgStory from '../../components/v3/FmcgStory';
 import { GlassBand } from '../../components/v3/Showcase5';
 
 const SERVICE_ROWS: ServiceRow[] = [
@@ -55,6 +51,7 @@ const Home: React.FC = () => {
             <Link to="/ai-automations" className="ds-nav-link">AI agents</Link>
             <Link to="/projects" className="ds-nav-link">Work</Link>
             <Link to="/process" className="ds-nav-link">Process</Link>
+            <Link to="/about" className="ds-nav-link">Team</Link>
             <Link to="/journal" className="ds-nav-link">Journal</Link>
           </nav>
           <BitsSpecularLink to="/contact" size="sm" className="v3-shim-nav">
@@ -89,12 +86,11 @@ const Home: React.FC = () => {
       <section className="ds-strip">
         <BitsLogoLoop label="Technologies we build with" items={['Django', 'React', 'Flutter', 'PostgreSQL', 'n8n', 'Retell AI', 'Twilio']} />
       </section>
-      <LogoStory />
       <section className="ds-about">
         <div className="ds-eyebrow">About DualSync</div>
         <p className="ds-statement">
           We <Hl>design, build and run</Hl>
-          <Note>One roof</Note> the stack growing businesses need — brand, websites, apps, POS, ERP and social.{' '}
+          <Note>One roof</Note> the software growing businesses work on — ERP, AI automation, SaaS, websites and apps.{' '}
           <span className="ds-statement-soft">
             Founder-led engineering with a senior brand designer on the same team. No account managers, no handoffs.
           </span>
@@ -105,18 +101,18 @@ const Home: React.FC = () => {
           <div className="ds-tile ds-tile-photo">
             <div className="ds-tile-float">
               <div className="ds-tile-small ds-ink">Haseeb &amp; Siddique</div>
-              <div className="ds-tile-foot">Founder &amp; backend developer · Rawalpindi, working worldwide</div>
+              <div className="ds-tile-foot">Founder &amp; backend developer · Rawalpindi, working worldwide. <Link to="/about" className="v3-tile-team">Meet the team</Link></div>
             </div>
           </div>
           <div className="ds-tile ds-tile-grey v3-tile-lift">
             <div className="ds-tile-small">What we do</div>
             <div className="ds-tile-num">End to end</div>
-            <div className="ds-tile-foot">Brand, web, app, POS / ERP, social and AI under one roof.</div>
+            <div className="ds-tile-foot">ERP, AI, web and apps, with brand and social alongside.</div>
           </div>
           <div className="ds-tile ds-tile-green v3-tile-lift">
             <div className="ds-tile-small ds-ink">{CLIENT.salesLabel}</div>
             <div className="ds-tile-num">
-              <BitsCountUp to={7} /> modules
+              7 modules
             </div>
             <div className="ds-tile-foot ds-ink">Orders, stock, salesmen, order bookers and admin dashboards.</div>
           </div>
@@ -130,9 +126,9 @@ const Home: React.FC = () => {
           <div className="ds-tile ds-tile-grey ds-tile-narrow v3-tile-lift">
             <div className="ds-tile-small">Reply time</div>
             <div className="ds-tile-num ds-tile-xl">
-              <BitsCountUp to={24} suffix="h" className="ds-tile-xl" />
+              1 day
             </div>
-            <div className="ds-tile-foot">Every brief gets a founder reply within one business day.</div>
+            <div className="ds-tile-foot">A founder replies to every brief within one business day.</div>
           </div>
         </div>
       </section>
@@ -188,7 +184,7 @@ const Home: React.FC = () => {
         </ul>
       </section>
       <BeforeAfterOrders />
-      <OrderStory />
+      <FmcgStory />
       <section className="v3-sec v3-stack-sec" aria-labelledby="home-stack-h">
         <div className="sx-wrap">
           <div className="sx-label">Tech stack and models</div>
@@ -204,20 +200,6 @@ const Home: React.FC = () => {
               </ul>
             }
           />
-        </div>
-      </section>
-      <FlowFilm />
-      <section className="v3-sec v3-sec-paper" aria-labelledby="home-flows-h">
-        <div className="sx-wrap">
-          <div className="sx-label">How it works</div>
-          <h2 className="ds-h2" id="home-flows-h">
-            Watch the data <Em>move.</Em>
-          </h2>
-          <p className="v3-e2e-lead">
-            Three systems we build, explained stage by stage: where each record goes, who checks it, and what your team
-            sees at the end.
-          </p>
-          <WorkflowTabs flows={BUSINESS_FLOWS} />
         </div>
       </section>
       <GlassBand />
@@ -267,7 +249,6 @@ const Home: React.FC = () => {
         </div>
         <LiveDemos />
       </section>
-      <MeetFounders />
       <section className="ds-sec">
         <div className="ds-sec-head">
           <div>
@@ -355,7 +336,6 @@ const Home: React.FC = () => {
           <div className="ds-cloud ds-cloud-c" />
           <h2 className="ds-cta-title">Let's build the system <Em>your business runs on.</Em></h2>
           <p className="ds-cta-sub">Tell us what's breaking. A founder replies within one business day.</p>
-          <FounderFaces className="v3-faces-on-dark" />
           <Link to="/contact" className="ds-btn-green">Start a project</Link>
         </div>
       </section>

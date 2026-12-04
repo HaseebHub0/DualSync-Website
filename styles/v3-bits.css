@@ -601,3 +601,28 @@ section:has(.v3-glass-tools) .v3-bento .v3-cell { min-height: 0; justify-content
 .v3-cookie button:focus-visible { outline: 3px solid #f6f8f7; outline-offset: 2px; }
 @media (max-width: 767px) { .v3-cookie { bottom: calc(90px + env(safe-area-inset-bottom)); } }
 .v3-linkbtn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.v3-tile-team { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* FMCG scroll story */
+.v3-fmcg-track { height: 500vh; }
+.v3-fmcg-stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 20px; width: min(100%, 1100px); margin: 0 auto; box-sizing: border-box; }
+.v3-fmcg-stick .ds-h2 { margin: 0; }
+.v3-fmcg-stick canvas { display: block; width: min(100%, calc((100svh - 300px) * 16 / 9)); min-width: min(100%, 320px); height: auto; aspect-ratio: 16 / 9; align-self: center; border-radius: 12px; background: #122017; }
+.v3-fmcg-stick .v3-story-note { margin: 0; }
+.v3-fmcg-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.v3-fmcg-steps li { border-top: 3px solid rgba(18,32,23,.16); padding-top: 10px; color: #4d5c53; font-size: 14px; line-height: 1.45; }
+.v3-fmcg-steps li strong { display: block; color: #08140d; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.v3-fmcg-steps li.is-done { border-color: #122017; }
+.v3-fmcg-steps li.is-on { border-color: #38e07b; }
+.v3-fmcg-stills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+.v3-fmcg-stills figure { margin: 0; }
+.v3-fmcg-stills img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.v3-fmcg-stills figcaption { margin-top: 12px; color: #4d5c53; }
+.v3-fmcg-stills strong { display: block; color: #08140d; font-weight: 500; }
+@media (max-width: 760px) {
+  .v3-fmcg-steps { grid-template-columns: repeat(5, 1fr); gap: 6px; position: relative; min-height: 96px; }
+  .v3-fmcg-steps li strong, .v3-fmcg-steps li span { position: absolute; left: 0; right: 0; visibility: hidden; }
+  .v3-fmcg-steps li strong { top: 16px; }
+  .v3-fmcg-steps li span { top: 42px; }
+  .v3-fmcg-steps li.is-on strong, .v3-fmcg-steps li.is-on span { visibility: visible; }
+}

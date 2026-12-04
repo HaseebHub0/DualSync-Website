@@ -20,7 +20,6 @@ const webgl2 = () => !!document.createElement('canvas').getContext('webgl2');
 const SHOTS = [
   { src: '/assets/work/pafood-overview.webp', title: 'Field sales admin', alt: `${CLIENT.salesLabel} admin console overview` },
   { src: '/assets/work/erp-dashboard.webp', title: 'ERP dashboard', alt: CLIENT.erpDashAlt },
-  { src: '/assets/founders-1100.webp', title: 'The people who build it', alt: 'Haseeb and Siddique of DualSync' },
   { src: '/assets/work/erp-stock.webp', title: 'Stock by warehouse', alt: 'Stock summary by warehouse' },
   { src: '/assets/work/filingkeeper-home.webp', title: 'FilingKeeper', alt: 'FilingKeeper homepage' },
   { src: '/assets/work/erp-analytics.webp', title: 'Inventory analytics', alt: 'Inventory analytics charts' },

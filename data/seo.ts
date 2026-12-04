@@ -190,7 +190,7 @@ export const FAQ: { q: string; a: string }[] = [
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: 'What does DualSync build?',
-    a: 'Brand identity and graphic design, websites, mobile apps, POS, custom ERP, social, and AI agents — under one roof. Founder Muhammad Haseeb leads engineering; Zahid Rahim leads brand and graphics (he is not a cofounder). You own the code and data.',
+    a: 'Custom ERP and business systems, AI agents and automation, SaaS, websites and mobile apps, with brand design and social alongside. Founder Muhammad Haseeb leads engineering; Zahid Rahim leads brand and graphics (he is not a cofounder). You own the code and data.',
   },
   {
     q: 'Does DualSync do branding as well as software?',
@@ -317,14 +317,14 @@ const postSchema = (p: Post) => [
 const STATIC: Seo[] = [
   {
     path: '/',
-    title: 'DualSync | Brand, ERP, Apps and AI Studio in Pakistan',
+    title: 'DualSync | Custom ERP, AI & Apps Studio | Pakistan',
     description:
-      'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
+      'Founder-led software studio in Rawalpindi building custom ERP, AI automation, SaaS and apps, with brand design alongside. You own the code.',
     schema: [
       webPage(
         '/',
-        'DualSync — brand to systems studio',
-        'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
+        'DualSync — founder-led software studio',
+        'Founder-led software studio in Rawalpindi building custom ERP, AI automation, SaaS and apps, with brand design alongside. You own the code.',
       ),
       {
         '@context': 'https://schema.org',
@@ -800,8 +800,8 @@ export const POST_SEO: Seo[] = POSTS.map((p) => ({
  */
 const META: Record<string, [string, string]> = {
   '/': [
-    'DualSync | Brand, ERP, Apps & AI Studio | Pakistan',
-    'Brand identity, websites, apps, POS, ERP, social and AI under one roof. Founder-led DualSync in Rawalpindi, Pakistan — you own the code.',
+    'DualSync | Custom ERP, AI & Apps Studio | Pakistan',
+    'Founder-led software studio in Rawalpindi building custom ERP, AI automation, SaaS and apps, with brand design alongside. You own the code.',
   ],
   '/services': [
     'Services: Brand, ERP, Apps and AI | DualSync',
