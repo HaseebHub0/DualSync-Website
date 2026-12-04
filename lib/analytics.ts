@@ -1,11 +1,13 @@
 /**
- * First-party, cookie-free analytics. Sends tiny beacons to the messages
+ * First-party, cookie-free analytics (Google Tag Manager is separate: see consent.ts). Sends tiny beacons to the messages
  * function (?a=event), which keeps only daily totals per page and per event.
- * No cookies, no identifiers, no third-party script (the CSP stays 'self').
+ * No cookies, no identifiers, no third-party script.
  *
  * Skipped for: localhost, the /admin inbox, automated browsers, and visitors
  * who send Do Not Track or Global Privacy Control.
  */
+import { pushToTagManager } from './consent';
+
 type EventName = 'pageview' | 'cta_click' | 'form_submit' | 'outbound_click';
 
 const disabled = (() => {
@@ -21,6 +23,8 @@ const disabled = (() => {
 
 export function track(name: EventName, label?: string) {
   if (disabled || location.pathname.startsWith('/admin')) return;
+  // Tag Manager counts page views itself; it only needs the other events.
+  if (name !== 'pageview') pushToTagManager(name, { label, path: location.pathname });
   const body = JSON.stringify({ name, label, path: location.pathname });
   try {
     if (!navigator.sendBeacon?.('/api/messages?a=event', new Blob([body], { type: 'application/json' }))) {

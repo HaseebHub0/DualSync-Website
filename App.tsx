@@ -29,6 +29,7 @@ const SaasMvp = React.lazy(() => import('./pages/v3/SaasMvp'));
 const Contact = React.lazy(() => import('./pages/v3/Contact'));
 const LeakCheck = React.lazy(() => import('./pages/v3/LeakCheck'));
 const Restaurants = React.lazy(() => import('./pages/v3/Restaurants'));
+import CookieBanner from './components/v3/CookieBanner';
 const Privacy = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = React.lazy(() => import('./pages/v3/Legal').then((m) => ({ default: m.Terms })));
 const NotFound = React.lazy(() => import('./pages/v3/NotFound'));
@@ -101,6 +102,7 @@ const App: React.FC = () => (
     <WhatsAppChat />
     <LeakPopup />
     <SiteFx />
+    <CookieBanner />
   </BrowserRouter>
 );
 

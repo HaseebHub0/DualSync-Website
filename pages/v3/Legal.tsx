@@ -4,6 +4,7 @@ import Nav from '../../components/v3/Nav';
 import Footer from '../../components/v3/Footer';
 import { useSEO } from '../../hooks/useSEO';
 import { seoProps } from '../../data/seo';
+import { resetConsent } from '../../lib/consent';
 import { useV3Motion } from '../../hooks/useV3Motion';
 
 /**
@@ -11,7 +12,7 @@ import { useV3Motion } from '../../hooks/useV3Motion';
  * They describe what this site actually does: keep them in step with
  * netlify/functions/messages.mts and any analytics you add.
  */
-export const LEGAL_UPDATED = '28 November 2026';
+export const LEGAL_UPDATED = '4 December 2026';
 
 type Section = { h: string; p?: string[]; ul?: string[] };
 
@@ -21,12 +22,13 @@ const PRIVACY: Section[] = [
     'When you use the contact form: your name, email address, the kind of project you selected and your message, with the time it was sent.',
     'Your IP address, stored with your message and used for a few minutes in a counter that limits how often one address can send messages. This protects the form from spam.',
     'If something breaks in your browser while you use the site, an error report with the page address, the error text and your browser type. It contains no form data.',
-    'Anonymous usage counts: each page view, click on a contact link or form submission adds one to a daily total for that page. We store only the totals, never your IP address, browser or any identifier, and we use no cookies. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.',
+    'Anonymous usage counts: each page view, click on a contact link or form submission adds one to a daily total for that page. We store only the totals, never your IP address, browser or any identifier, and these counts use no cookies. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.',
+    'Only if you press Accept on the cookie banner: Google Tag Manager and Google Analytics load and set cookies. Google receives information such as the pages you view, clicks on contact links and form submissions, how you reached the site, your browser and device type and your approximate location. We do not send Google your name, email or message. If you decline, or your browser sends Do Not Track or Global Privacy Control, they are not loaded.',
     'Our host keeps standard server logs (such as IP address, the page requested and the time) to run and secure the service.',
   ] },
   { h: 'What we do not do', ul: [
-    'We do not use advertising or tracking cookies, and we do not sell or rent your information.',
-    'We do not load fonts, scripts or trackers from third parties: everything on the site is served from our own domain.',
+    'We do not use advertising cookies, and we do not sell or rent your information.',
+    'We do not load Google Tag Manager or Google Analytics unless you accept. Fonts and the site’s own files are served from our own domain.',
     'We do not add you to a mailing list. We only email you to answer your message.',
   ] },
   { h: 'How we use your information', ul: [
@@ -36,6 +38,7 @@ const PRIVACY: Section[] = [
   ] },
   { h: 'Who processes it for us', ul: [
     'Netlify hosts the website, runs the contact form and stores messages. Its servers may be outside Pakistan.',
+    'Google provides Tag Manager and Analytics, only if you accept cookies.',
     'Hostinger Mail sends and receives our email, including replies to your message and our internal alert that a message arrived.',
     'If you message us on WhatsApp, that conversation is handled by WhatsApp (Meta) under its own privacy policy.',
     'If you press Start on the live voice demo, your microphone audio goes to Retell AI, which runs the demo call and may keep a recording and transcript. The microphone is used only for that call and only after you allow it in your browser.',
@@ -88,6 +91,11 @@ const LegalPage: React.FC<{ path: '/privacy' | '/terms'; title: string; lead: st
                 {s.ul && <ul>{s.ul.map((t, i) => <li key={i}>{t}</li>)}</ul>}
               </React.Fragment>
             ))}
+            {path === '/privacy' && (
+              <p>
+                <button type="button" className="v3-inline-link v3-linkbtn" onClick={resetConsent}>Change your cookie choice</button>
+              </p>
+            )}
             <p>
               Questions? <Link to="/contact" className="v3-inline-link">Contact us</Link> or email contact@dualsyncagency.com.
             </p>
@@ -100,7 +108,7 @@ const LegalPage: React.FC<{ path: '/privacy' | '/terms'; title: string; lead: st
 };
 
 export const Privacy: React.FC = () => (
-  <LegalPage path="/privacy" title="Privacy Policy" lead="What we collect when you use this site, why, and how to have it deleted. Short version: only what you send us, no tracking." sections={PRIVACY} />
+  <LegalPage path="/privacy" title="Privacy Policy" lead="What we collect when you use this site, why, and how to have it deleted. Short version: what you send us, plus Google Analytics only if you accept it." sections={PRIVACY} />
 );
 
 export const Terms: React.FC = () => (
