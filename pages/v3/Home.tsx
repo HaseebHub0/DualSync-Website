@@ -17,6 +17,7 @@ import { ServicesMenu, WorkGallery, type ServiceRow } from '../../components/v3/
 import { HeroCarousel, Glow } from '../../components/v3/Showcase2';
 import { ToolIcons } from '../../components/v3/Showcase3';
 import FmcgStory from '../../components/v3/FmcgStory';
+import { LogoStory } from '../../components/v3/Story';
 import { GlassBand } from '../../components/v3/Showcase5';
 
 const SERVICE_ROWS: ServiceRow[] = [
@@ -86,6 +87,7 @@ const Home: React.FC = () => {
       <section className="ds-strip">
         <BitsLogoLoop label="Technologies we build with" items={['Django', 'React', 'Flutter', 'PostgreSQL', 'n8n', 'Retell AI', 'Twilio']} />
       </section>
+      <LogoStory />
       <section className="ds-about">
         <div className="ds-eyebrow">About DualSync</div>
         <p className="ds-statement">
