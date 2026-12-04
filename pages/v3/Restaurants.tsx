@@ -389,7 +389,7 @@ const Restaurants: React.FC = () => {
                     .
                   </>
                 ) : (
-                  'Craft samples will appear here once cleared.'
+                  'Brand identity, packaging and menus by Zahid Rahim. 3D renders and motion by Sajid Rahim.'
                 )}
               </p>
             </div>

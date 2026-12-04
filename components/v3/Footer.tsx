@@ -4,10 +4,16 @@ import Icon from './Icon';
 import { CLIENT } from '../../data/siteFlags';
 
 const SERVICES: [string, string][] = [
-  ['AI agents', '/ai-automations'],
+  ['ERP software in Pakistan', '/erp-software-pakistan'],
+  ['ERP price guide', '/erp-software-price-pakistan'],
+  ['Order booker app', '/order-booker-app'],
+  ['AI agents & automation', '/ai-automations'],
+  ['n8n automation', '/n8n-automation-pakistan'],
   ['Voice AI', '/ai-voice-agent'],
-  ['Custom SaaS', '/saas-mvp-development'],
-  ['ERP & enterprise', '/erp-software-pakistan'],
+  ['Voice agent (Pakistan)', '/ai-receptionist-pakistan'],
+  ['WhatsApp AI assistant', '/whatsapp-automation'],
+  ['WhatsApp Business API', '/whatsapp-business-api-pakistan'],
+  ['SaaS MVP', '/saas-mvp-development'],
   ['Mobile apps', '/mobile-app-development-pakistan'],
 ];
 
@@ -23,7 +29,7 @@ const Footer: React.FC = () => (
       <div className="v3-foot-top">
         <div className="v3-foot-intro">
           <Link to="/" className="v3-foot-brand" aria-label="DualSync home">DualSync</Link>
-          <p>An AI &amp; SaaS engineering studio in Rawalpindi, Pakistan, founder-led, built by the people who write the code.</p>
+          <p>A founder-led software studio in Rawalpindi, Pakistan: custom ERP, AI automation and apps, built by the people who write the code.</p>
         </div>
         <div className="v3-foot-contact">
           <a href="mailto:contact@dualsyncagency.com" className="v3-foot-mail">contact@dualsyncagency.com</a>
@@ -46,17 +52,6 @@ const Footer: React.FC = () => (
           <div className="v3-foot-h">Work</div>
           <Link to="/projects">All work</Link>
           <Link to="/pafood-case-study">{CLIENT.footerCaseStudy}</Link>
-          <Link to="/erp-software-pakistan">ERP software in Pakistan</Link>
-          <Link to="/ai-automations">AI agents &amp; automation</Link>
-          <Link to="/order-booker-app">Order booker app</Link>
-          <Link to="/mobile-app-development-pakistan">Mobile apps</Link>
-          <Link to="/saas-mvp-development">SaaS MVP</Link>
-          <Link to="/erp-software-price-pakistan">ERP price guide</Link>
-          <Link to="/ai-voice-agent">Voice AI</Link>
-          <Link to="/whatsapp-automation">WhatsApp AI assistant</Link>
-          <Link to="/whatsapp-business-api-pakistan">WhatsApp Business API</Link>
-          <Link to="/n8n-automation-pakistan">n8n automation</Link>
-          <Link to="/ai-receptionist-pakistan">Voice agent (Pakistan)</Link>
           <Link to="/restaurants">Restaurants &amp; cafés</Link>
           <Link to="/process">How we work</Link>
         </div>

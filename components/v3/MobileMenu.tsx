@@ -8,6 +8,7 @@ export const NAV_LINKS: [string, string][] = [
   ['/ai-automations', 'AI agents'],
   ['/projects', 'Work'],
   ['/process', 'Process'],
+  ['/about', 'Team'],
   ['/journal', 'Journal'],
 ];
 
@@ -36,7 +37,7 @@ const MENU_TREE = [
   },
   { label: 'Process', value: '/process' },
   { label: 'Journal', value: '/journal' },
-  { label: 'About', value: '/about' },
+  { label: 'Team', value: '/about' },
 ];
 
 /**

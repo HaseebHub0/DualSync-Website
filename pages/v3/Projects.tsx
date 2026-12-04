@@ -226,7 +226,7 @@ const Projects: React.FC = () => {
               <div className="sx-cr-title">Social media</div>
               <p className="sx-cr-p">{CLIENT.socialReelP}</p>
             </div>
-            {SHOW_CRAFT_PORTFOLIO ? (
+            {SHOW_CRAFT_PORTFOLIO && (
               <>
                 <div className="sx-cr sx-reveal">
                   <a
@@ -257,11 +257,6 @@ const Projects: React.FC = () => {
                   <p className="sx-cr-p">Brand identity, packaging and digital media by Zahid Rahim.</p>
                 </div>
               </>
-            ) : (
-              <div className="sx-cr sx-reveal">
-                <div className="sx-cr-title">Craft portfolio</div>
-                <p className="sx-cr-p">Craft samples will appear here once cleared.</p>
-              </div>
             )}
           </div>
         </div>
